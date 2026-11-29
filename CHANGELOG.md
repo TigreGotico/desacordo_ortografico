@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.49a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.49a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.48a1...0.3.49a1)
+
+**Merged pull requests:**
+
+- fix: join euro-região at pt-PT AO1990 [\#142](https://github.com/TigreGotico/desacordo_ortografico/pull/142) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.48a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.48a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.47a1...0.3.48a1)
@@ -465,10 +473,6 @@
 ## [0.3.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.2a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.1a2...0.3.2a1)
-
-**Merged pull requests:**
-
-- fix: 1911 rule fallbacks leave loanwords and foreign names alone [\#6](https://github.com/TigreGotico/desacordo_ortografico/pull/6) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.3.1a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.1a2) (2026-11-16)
 
