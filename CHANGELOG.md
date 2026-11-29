@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.47a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.47a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a6...0.3.47a1)
+
+**Merged pull requests:**
+
+- fix: backward passes drop the 1943 circumflex of ele, dele, nele, aquele [\#139](https://github.com/TigreGotico/desacordo_ortografico/pull/139) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.46a6](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a6) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a5...0.3.46a6)
@@ -725,10 +733,6 @@
 ## [0.1.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.0a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.3a1...0.1.0a1)
-
-**Merged pull requests:**
-
-- feat: features allowlist for convert [\#4](https://github.com/TigreGotico/desacordo_ortografico/pull/4) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.3a1) (2026-11-13)
 
