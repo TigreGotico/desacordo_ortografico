@@ -82,6 +82,6 @@ def test_every_row_quotes_its_counts():
     with resources.files("desacordo_ortografico").joinpath("data/circumflex_backward.json").open(encoding="utf-8") as f:
         data = json.load(f)
     rows = [r for target in ("reforma_1911", "etymological") for r in data[target]]
-    assert len(rows) == 12
+    assert len(rows) == 18
     for row in rows:
         assert re.search(rf"{row['value']} \d+, {row['form']} \d+; .*{row['value']} \d+, {row['form']} \d+", row["source"]), row
