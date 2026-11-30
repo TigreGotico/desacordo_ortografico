@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.3.52a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.52a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.51a1...0.3.52a1)
+
+**Merged pull requests:**
+
+- fix: keep the 1945 mute c of cc toward pt\_1973 [\#145](https://github.com/TigreGotico/desacordo_ortografico/pull/145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.51a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.51a1) (2026-11-30)
 
-[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.49a1...0.3.51a1)
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.50a1...0.3.51a1)
+
+## [0.3.50a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.50a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.49a1...0.3.50a1)
 
 **Merged pull requests:**
 
