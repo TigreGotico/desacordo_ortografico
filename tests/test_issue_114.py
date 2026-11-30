@@ -15,10 +15,6 @@ _REDUCED = {
 }
 
 
-@pytest.mark.xfail(raises=AssertionError, 
-    strict=True,
-    reason="https://github.com/TigreGotico/desacordo_ortografico/issues/114: "
-           "1911-geminates drops the mute c of accionistas")
 def test_acção_family_keeps_its_mute_c():
     for word, expected in _KEPT.items():
         assert convert(word, "etymological", "pt_1973") == expected, word
@@ -28,3 +24,11 @@ def test_acção_family_keeps_its_mute_c():
     # ⟨i⟩ breaks them.
     for word, expected in _REDUCED.items():
         assert convert(word, "etymological", "pt_1973") == expected, word
+
+
+@pytest.mark.xfail(raises=AssertionError, strict=True,
+                   reason="the 1911 -> 1943 Brazilian edge does not drop the c of the pt-PT "
+                          "dual words, so they cannot join the 1945 kept set")
+def test_pt_pt_dual_words_keep_their_mute_c():
+    for word in ("perfeccionista", "interseccional"):
+        assert convert(word, "etymological", "pt_1973") == word, word

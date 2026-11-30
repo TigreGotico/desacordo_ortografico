@@ -6,7 +6,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 | pair | exact-match | token-acc |
 |------|-------------|-----------|
-| etymological->pt_1973 | 1321/1329 = 99.4% | 99.9% |
+| etymological->pt_1973 | 1323/1329 = 99.5% | 100.0% |
 | etymological->ao1990-pt | 1302/1329 = 98.0% | 99.8% |
 | etymological->ao1990-br | 1211/1329 = 91.1% | 98.4% |
 | pt_1973->ao1990-pt | 1306/1329 = 98.3% | 99.8% |
@@ -14,7 +14,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 | ao1990-pt->ao1990-br | 1208/1329 = 90.9% | 98.4% |
 | ao1990-br->ao1990-pt | 1202/1329 = 90.4% | 98.4% |
 
-**Overall: 95.4% exact-match, 99.2% token-accuracy over 9303 conversions.**
+**Overall: 95.4% exact-match, 99.3% token-accuracy over 9303 conversions.**
 
 ### Conversion accuracy by feature family
 
@@ -22,15 +22,15 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 |---------|-------------|---|
 | hyphen_rs | 84.4% | 385 |
 | silent_pt | 92.3% | 378 |
-| divergence | 93.0% | 2058 |
+| divergence | 93.1% | 2058 |
 | months | 93.8% | 357 |
 | silent_ct | 94.0% | 2688 |
 | dual | 95.5% | 1358 |
-| nasal | 95.7% | 3605 |
+| nasal | 95.8% | 3605 |
 | differential | 96.3% | 511 |
 | digraph | 96.9% | 2023 |
-| diphthong | 97.8% | 1015 |
 | ch_k | 97.9% | 567 |
+| diphthong | 97.9% | 1015 |
 | geminate | 98.0% | 1610 |
 | trema | 98.5% | 819 |
 | mn_ps | 100.0% | 336 |
@@ -56,6 +56,6 @@ Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects no
 ## Summary
 
 - conversion exact-match: **95.4%**
-- conversion token-accuracy: **99.2%**
+- conversion token-accuracy: **99.3%**
 - detection compatible accuracy: **92.6%**
 - guard accuracy: **93.3%**

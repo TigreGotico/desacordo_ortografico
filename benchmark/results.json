@@ -2,14 +2,14 @@
   "corpus": "silver_corpus.jsonl",
   "n": 1329,
   "conversion": {
-    "overall_exact": 0.9538858432763625,
-    "overall_token": 0.9924821476014647,
+    "overall_exact": 0.9541008276899925,
+    "overall_token": 0.9925109401568615,
     "n_conversions": 9303,
     "by_pair": {
       "etymological->pt_1973": {
-        "exact": 1321,
+        "exact": 1323,
         "n": 1329,
-        "token_acc": 0.999321026352629
+        "token_acc": 0.999522574240407
       },
       "etymological->ao1990-pt": {
         "exact": 1302,
@@ -46,15 +46,15 @@
       "ch_k": 0.9788359788359788,
       "differential": 0.9628180039138943,
       "digraph": 0.9688581314878892,
-      "diphthong": 0.9783251231527094,
-      "divergence": 0.9295432458697764,
+      "diphthong": 0.9793103448275862,
+      "divergence": 0.9305150631681244,
       "dual": 0.9550810014727541,
       "geminate": 0.9795031055900622,
       "hyphen_rs": 0.8441558441558441,
       "mn_ps": 1.0,
       "months": 0.938375350140056,
-      "nasal": 0.9572815533980582,
-      "silent_ct": 0.9401041666666666,
+      "nasal": 0.9575589459084605,
+      "silent_ct": 0.9404761904761905,
       "silent_pt": 0.9232804232804233,
       "trema": 0.9853479853479854
     },
@@ -112,24 +112,10 @@
       },
       {
         "pair": "etymological->pt_1973",
-        "id": "p07-109",
-        "in": "A estreia da exposição reuniu artistas e coleccionadores.",
-        "got": "A estreia da exposição reuniu artistas e colecionadores.",
-        "silver": "A estreia da exposição reuniu artistas e coleccionadores."
-      },
-      {
-        "pair": "etymological->pt_1973",
         "id": "p12-026",
         "in": "A actividade comercial recuperou no Verão.",
         "got": "A actividade comercial recuperou no verão.",
         "silver": "A actividade comercial recuperou no Verão."
-      },
-      {
-        "pair": "etymological->pt_1973",
-        "id": "p12-049",
-        "in": "O retábulo de lucros impressionou os accionistas.",
-        "got": "O retábulo de lucros impressionou os acionistas.",
-        "silver": "O retábulo de lucros impressionou os accionistas."
       },
       {
         "pair": "etymological->ao1990-pt",
@@ -354,6 +340,20 @@
         "in": "A estética do design influencia a percepção do utilizador.",
         "got": "A estética do design influencia a percepção do utilizador.",
         "silver": "A estética do design influencia a percepção do usuário."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p01-077",
+        "in": "O diaphragma da câmara controla a entrada de luz.",
+        "got": "O diafragma da câmara controla a entrada de luz.",
+        "silver": "O diafragma da câmera controla a entrada de luz."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p01-078",
+        "in": "A commum methodologia foi seguida por todos os investigadores.",
+        "got": "A comum metodologia foi seguida por todos os investigadores.",
+        "silver": "A comum metodologia foi seguida por todos os pesquisadores."
       }
     ]
   },

@@ -403,11 +403,14 @@ class OrthographyConverter:
         #    words that the VOP or the VOLP lists (data/foreign_words.json). 1911
         #    also introduced graphic accents the rules can't derive; convert() restores
         #    them after this pass, from the word list and the context (fosforo -> fósforo).
+        # the 1945 forms that keep a mute consonant; a pt-PT dual cell is left out, because
+        # the 1911 -> 1943 edge does not drop its consonant (perfeccionista)
+        kept_1945 = lex.ao_pt_old2new.keys() - lex.ao_pt_dual_forms
         reform_1911 = _Edge(
             _Pass(
                 steps=[
                     ("1911-digraphs", rules.reform_1911_digraphs),
-                    ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset)),
+                    ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset, kept_1945)),
                 ],
                 table=lex.reform1911_forward, table_feature=word_map_1911, plurals=True,
                 skip=lambda w: rules.is_foreign_spelling(w) or w in lex.foreign_words,
