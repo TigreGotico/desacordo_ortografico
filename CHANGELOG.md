@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.50a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.50a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.49a1...0.3.50a1)
+
+**Merged pull requests:**
+
+- fix: backward passes drop the 1943 circumflex of eles, deles, neles, aqueles [\#144](https://github.com/TigreGotico/desacordo_ortografico/pull/144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the mute c or p from ao1990-br to ao1990-pt [\#143](https://github.com/TigreGotico/desacordo_ortografico/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.49a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.49a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.48a1...0.3.49a1)
@@ -466,10 +475,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.2a1...0.3.3a1)
 
-**Merged pull requests:**
-
-- fix: keep the trema in derivatives of foreign names [\#8](https://github.com/TigreGotico/desacordo_ortografico/pull/8) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.3.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.2a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.1a2...0.3.2a1)
@@ -753,10 +758,6 @@
 ## [0.0.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.2a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.1a2...0.0.2a1)
-
-**Merged pull requests:**
-
-- fix: prefix r/s doubles only before a vowel [\#7](https://github.com/TigreGotico/desacordo_ortografico/pull/7) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.1a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.1a2) (2026-07-30)
 
