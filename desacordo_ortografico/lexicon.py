@@ -637,6 +637,12 @@ class Lexicon:
         written (apartheid, hall, byte)."""
         return frozenset(row["form"] for row in _load("foreign_words.json")["rows"])
 
+    def is_listed_foreign(self, word: str) -> bool:
+        """True when ``word`` or one of its hyphen segments is a listed foreign word or
+        its -s plural (halls, affaires, hall-de-entrada)."""
+        return any(seg in self.foreign_words or seg.removesuffix("s") in self.foreign_words
+                   for seg in re.split(r"[-'’]", word.lower()))
+
     # ----------------------------------------------------- PT<->BR divergence
     @cached_property
     def divergence_pt2br(self) -> Dict[str, str]:
