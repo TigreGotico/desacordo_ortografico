@@ -572,9 +572,14 @@ class OrthographyConverter:
             _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_br)],
                   table=lex.divergence_pt2br, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_pt2br), verb_feature=lambda _w, _form: "ptbr-divergence"),
-            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt)],
+            # a VOLP dual form with the c or p (óptimo, colectivo) drops it where the
+            # European norm does not say it (Base IV 1.º b), as from pt_1973
+            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt),
+                         ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset))],
                   table=lex.divergence_br2pt, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_br2pt), verb_feature=lambda _w, _form: "ptbr-divergence"),
+            reversible_backward=False,
+            note="a dropped c or p is not restored toward pt-BR",
         )
 
         return {
