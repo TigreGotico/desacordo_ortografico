@@ -1,7 +1,5 @@
 """The mute c of the acção family stays toward pt_1973; real geminates still reduce."""
 
-import pytest
-
 from desacordo_ortografico import convert
 
 # In the 1945 norm the first c of acção is written in its derived words.
@@ -15,10 +13,6 @@ _REDUCED = {
 }
 
 
-@pytest.mark.xfail(raises=AssertionError, 
-    strict=True,
-    reason="https://github.com/TigreGotico/desacordo_ortografico/issues/114: "
-           "1911-geminates drops the mute c of accionistas")
 def test_acção_family_keeps_its_mute_c():
     for word, expected in _KEPT.items():
         assert convert(word, "etymological", "pt_1973") == expected, word

@@ -410,7 +410,7 @@ def is_foreign_spelling(word: str) -> bool:
 _GEMINATE_RE = re.compile(r"([bcdfgjlmnpqtvz])\1")
 
 
-def reform_1911_geminates(word: str, wordset=None) -> str:
+def reform_1911_geminates(word: str, wordset=None, kept=()) -> str:
     """Reduce a doubled consonant to a single one, the way 1911 did.
 
     Etymological geminates (anno, commando, collectiva, sufficiente) collapse, but the
@@ -418,9 +418,11 @@ def reform_1911_geminates(word: str, wordset=None) -> str:
     from the character class. ``mm``/``nn`` also survive in a few modern PT words
     (connosco, comummente), so when a word list is supplied a word already in it is left
     untouched. Applied as a rule fallback so inflections the lexicon omits are handled.
-    One-way.
+    A word in ``kept`` is a 1945 form and stays: the 1945 Acordo (Base VI 3.º) keeps the
+    mute c of ``cc`` after a, e, o (accionista, coleccionar, seccionar), so the pre-AO1990
+    forms of the AO1990 map are passed here. One-way.
     """
-    if wordset is not None and word in wordset:
+    if word in kept or (wordset is not None and word in wordset):
         return word
     return _GEMINATE_RE.sub(r"\1", word)
 

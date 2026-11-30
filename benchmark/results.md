@@ -6,7 +6,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 | pair | exact-match | token-acc |
 |------|-------------|-----------|
-| etymological->pt_1973 | 1321/1329 = 99.4% | 99.9% |
+| etymological->pt_1973 | 1323/1329 = 99.5% | 100.0% |
 | etymological->ao1990-pt | 1302/1329 = 98.0% | 99.8% |
 | etymological->ao1990-br | 1211/1329 = 91.1% | 98.4% |
 | pt_1973->ao1990-pt | 1306/1329 = 98.3% | 99.8% |
@@ -23,15 +23,15 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 | hyphen_rs | 82.1% | 385 |
 | silent_pt | 83.3% | 378 |
 | silent_ct | 91.7% | 2688 |
-| divergence | 92.4% | 2058 |
+| divergence | 92.5% | 2058 |
 | months | 93.6% | 357 |
-| nasal | 94.0% | 3605 |
 | dual | 94.0% | 1358 |
+| nasal | 94.0% | 3605 |
 | differential | 95.9% | 511 |
 | digraph | 96.0% | 2023 |
 | geminate | 96.8% | 1610 |
-| diphthong | 97.6% | 1015 |
 | ch_k | 97.7% | 567 |
+| diphthong | 97.7% | 1015 |
 | trema | 98.2% | 819 |
 | mn_ps | 100.0% | 336 |
 
