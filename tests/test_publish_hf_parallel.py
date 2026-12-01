@@ -1,10 +1,10 @@
 """benchmark/publish_hf.py: the parallel set rebuilt from the Hub with ``--from-hub``.
 
 The Hub rows below are lines of ``parallel.jsonl`` of TigreGotico/desacordo_ortografico at
-revision 7049ddd. Their ao1990_br cells write fracturado and fracturada. The VOLP quote of
-the package rows ("VOLP: fraturar v. | fracturar v.; VOLP: fraturado adj.; no fracturado")
-lists only fraturado for the adjective and the participle, so the cells take fraturado and
-fraturada. The VOLP lists "fato s.m. | facto s.m." as one word, so the ao1990_br cell keeps
+revision 7049ddd. Their ao1990_br cells write fracturado and fracturada. The VOLP lists
+"fraturar v. | fracturar v." as one word, and AO1990 Base IV 1.º c) gives the dual to the
+participle too, so ao1990-br keeps each form as written: the rebuild takes the br_1971
+forms fraturado and fraturada. The VOLP lists "fato s.m. | facto s.m." as one word, so the ao1990_br cell keeps
 the br_1971 form fato.
 """
 import importlib.util
@@ -88,9 +88,14 @@ def _read(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-@pytest.mark.parametrize("text, expected", [("fracturado", "fraturado"), ("fracturada", "fraturada")])
-def test_convert_br_1971_fracturado_to_ao1990_br(text, expected):
-    assert convert(text, "br_1971", "ao1990-br") == expected
+# "VOLP: fraturar v. | fracturar v."; AO1990 Base IV 1.º c): the participle keeps the dual.
+@pytest.mark.parametrize("text, era", [
+    ("fracturado", "br_1971"), ("fracturada", "br_1971"),
+    ("fraturado", "br_1971"), ("fraturada", "br_1971"),
+    ("foi fracturado", "pt_1973"), ("a perna fracturada", "pt_1973"),
+])
+def test_the_participle_of_the_dual_fracturar_stays_toward_ao1990_br(text, era):
+    assert convert(text, era, "ao1990-br") == text
 
 
 def test_from_hub_dry_run_fixes_the_hub_rows_and_uploads_nothing(monkeypatch, tmp_path, hub_file):
