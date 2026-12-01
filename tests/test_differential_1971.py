@@ -45,7 +45,7 @@ DROPPED = [
     ("enfêrmas", "enfermas"),
 ]
 
-# These are forward-only rows (corte, deveras, colher, fora; corpus counts in the
+# These are forward-only rows (corte, deveras, colheres, fora; corpus counts in the
 # _forward_only_note of accent_reform_1971_73.json): the accent goes toward br_1971 and
 # ao1990-br, and the bare form stays bare going back.
 FORWARD_ONLY = [
@@ -53,7 +53,6 @@ FORWARD_ONLY = [
     ("côrte", "corte"),
     ("côrtes", "cortes"),
     ("devêras", "deveras"),
-    ("colhêr", "colher"),
     ("colhêres", "colheres"),
     ("fôra", "fora"),
 ]
@@ -85,6 +84,20 @@ def test_forward_only_words_in_a_sentence(old, new):
 def test_the_bare_sentence_keeps_its_readings_going_back():
     assert convert("Ele está lá fora.", "ao1990-br", "br_1943") == "Êle está lá fora."
     assert convert("Foi ao corte e deveras gostou.", "br_1971", "br_1943") == "Foi ao corte e deveras gostou."
+
+
+# Bare colher is a verb 6 times and a noun 0 times in the UD Portuguese treebanks, so the
+# backward pass gives the 1943 infinitive colhêr (Formulário 1943, 14.ª, OBSERVAÇÃO 2.ª).
+@pytest.mark.parametrize("src", TARGETS)
+def test_bare_colher_goes_back_as_the_verb(src):
+    assert convert("colher", src, "br_1943") == "colhêr"
+    assert convert("Vou colher as maçãs.", src, "br_1943") == "Vou colhêr as maçãs."
+
+
+@pytest.mark.parametrize("dst", TARGETS)
+@pytest.mark.parametrize("src", SOURCES)
+def test_colher_drops_the_circumflex(src, dst):
+    assert convert("colhêr", src, dst) == "colher"
 
 
 @pytest.mark.parametrize("dst", TARGETS)
