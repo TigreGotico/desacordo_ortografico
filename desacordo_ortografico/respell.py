@@ -1,4 +1,4 @@
-"""The pt_1973 -> ao1990-pt conversion as an orthography2ipa respell fragment.
+"""The AO1990 conversions as orthography2ipa respell fragments, one fragment per edge.
 
 The fragment follows section 3.2.1 of the o2i IR v1 (``docs/ir/o2i-ir-v1.md`` in
 orthography2ipa): ``words`` is an exact lookup on the casefolded word, and a hit skips
@@ -9,7 +9,11 @@ the AO1990 pt-PT rows of ``data/spelling.json`` with their regular plurals and -
 forms, the Base IV and differential-accent lists, and every word of the word set that a
 rewrite row reaches. Three regular rules are rewrite rows. A word of the scope whose
 convert output the rows do not give gets a ``words`` entry, also when the output is the
-word itself. Run ``python -m desacordo_ortografico.respell`` to print the fragment.
+word itself. The edges are :data:`EDGES`: pt_1973 -> ao1990-pt, br_1971 -> ao1990-br and
+ao1990-br -> br_1971. The br forward scope is the same without the Base IV lists. The
+backward edge has no rule: its scope is the ``ao1990-br`` cells of the table and their
+-ar verb forms, and :func:`build` counts the forward words that it does not restore.
+Run ``python -m desacordo_ortografico.respell [SOURCE TARGET]`` to print a fragment.
 """
 from __future__ import annotations
 
@@ -53,6 +57,38 @@ UNSUPPORTED: Dict[str, str] = {
                        "convert() also reads a form it builds from a row at run time",
 }
 
+_AO = "AO1990 (Papers: acordo-ortografico-1990-portal.md)"
+
+#: The rows of the br_1971 -> ao1990-br edge: the rules of :data:`REWRITE`, each with the
+#: paragraph and the line of the saved AO1990 text that states it.
+REWRITE_BR: List[Dict[str, str]] = [
+    {"pattern": REWRITE[0]["pattern"], "template": "u",
+     "source": f"{_AO} Base XIV 1º, line 103 (aguentar, frequentar, tranquilo; "
+               "mülleriano keeps the trema): rules.ao1990_drop_trema"},
+    {"pattern": REWRITE[1]["pattern"], "template": "ei",
+     "source": f"{_AO} Base IX 3º, line 77 (assembleia, ideia): rules.ao1990_drop_diphthong_accent"},
+    {"pattern": REWRITE[2]["pattern"], "template": "oi",
+     "source": f"{_AO} Base IX 3º, line 77 (heroico, jiboia): rules.ao1990_drop_diphthong_accent"},
+    {"pattern": "ôo", "template": "oo",
+     "source": f"{_AO} Base IX 8º, line 82 (enjoo, voo): rules.ao1990_drop_hiatus_accent"},
+    {"pattern": "êem", "template": "eem",
+     "source": f"{_AO} Base IX 7º, line 81 (creem, leem): rules.ao1990_drop_hiatus_accent"},
+]
+
+UNSUPPORTED_BR: Dict[str, str] = dict(UNSUPPORTED)
+
+#: The words of ao1990-br that convert() does not take back to br_1971, by the reason.
+UNSUPPORTED_BACK: Dict[str, str] = {
+    **UNSUPPORTED_BR,
+    "ambiguous-trema": "AO1990 Base XIV 1º (line 103) drops the trema; only a gu or qu that was said "
+                       "had it (aguentar, but not guerra), so no rule restores it",
+    "ambiguous-accent": "AO1990 Base IX 3º, 7º, 8º (lines 77, 81, 82) drop the accent of ei, oi, eem, oo; "
+                        "convert() restores it from the table only",
+    "ambiguous-differential": "AO1990 Base IX 9º (line 83) drops the differential accent: "
+                              "para is pára or para, so convert() keeps it",
+    "ambiguous-table": "convert() does not give back the old form of this table row",
+}
+
 _SPLIT = re.compile(r"[-\s]")
 
 
@@ -80,38 +116,106 @@ def _ar_forms(table: Mapping[str, str]) -> Iterator[str]:
                             yield stem[:len(stem) - len(base)] + before_e + ending
 
 
-def scope(lex: Lexicon) -> List[str]:
-    """Every word the fragment answers for, sorted."""
-    words = set(lex.ao_pt_old2new_plural) | set(_ar_forms(lex.ao_pt_old2new))
-    words |= set(lex.base_iv_drop) | set(_ar_forms(lex.base_iv_drop))
+def _forward_scope(lex: Lexicon, table: Mapping[str, str], plural: Mapping[str, str],
+                   rewrite: List[Dict[str, str]], base_iv: bool) -> List[str]:
+    words = set(plural) | set(_ar_forms(table))
+    if base_iv:
+        words |= set(lex.base_iv_drop) | set(_ar_forms(lex.base_iv_drop))
     words |= set(lex.differential_dropped) | set(lex.hyphen_dropped_plural)
-    probe = {"rewrite": REWRITE, "words": {}}
-    words |= {w for w in lex.wordset if apply({"respell": probe}, w) != w}
+    probe = {"respell": {"rewrite": rewrite, "words": {}}}
+    words |= {w for w in lex.wordset if apply(probe, w) != w}
     return sorted(words)
 
 
-def build(lex: Lexicon = None) -> Tuple[dict, Dict[str, List[str]]]:
-    """The fragment, and the words of the scope it leaves out, by step of :data:`UNSUPPORTED`."""
+#: Each edge: (langs, rewrite rows, unsupported steps). The pt-PT edge is the default.
+EDGES = {
+    (SOURCE, TARGET): (["pt-PT"], REWRITE, UNSUPPORTED),
+    ("br_1971", "ao1990-br"): (["pt-BR"], REWRITE_BR, UNSUPPORTED_BR),
+    ("ao1990-br", "br_1971"): (["pt-BR"], [], UNSUPPORTED_BACK),
+}
+
+
+def scope(lex: Lexicon, edge: Tuple[str, str] = (SOURCE, TARGET)) -> List[str]:
+    """Every word the fragment of ``edge`` answers for, sorted."""
+    if edge == (SOURCE, TARGET):
+        return _forward_scope(lex, lex.ao_pt_old2new, lex.ao_pt_old2new_plural, REWRITE, True)
+    if edge == ("br_1971", "ao1990-br"):
+        return _forward_scope(lex, lex.ao_br_old2new, lex.ao_br_old2new_plural, REWRITE_BR, False)
+    if edge == ("ao1990-br", "br_1971"):
+        return sorted(set(lex.ao_br_new2old) | set(_ar_forms(lex.ao_br_new2old))
+                      | set(lex.hyphen_dropped_reverse))
+    raise ValueError(f"no respell fragment for the edge {edge!r}; the edges are {sorted(EDGES)}")
+
+
+_TREMA_SPOT = re.compile("[gq]u[ei]")
+_ACCENT_SPOT = re.compile(f"[eo]i{_DIPHTHONG}|eem|oo")
+
+
+def _not_restored(lex: Lexicon, exported: List[str]) -> Dict[str, List[str]]:
+    """The words that the ao1990-br -> br_1971 fragment cannot restore, by reason.
+
+    A br_1971 word of the forward scope whose ao1990-br form convert() does not take back
+    is ``ambiguous-differential`` or ``ambiguous-table``. A word of the ao1990-br word set
+    outside the table that convert() keeps, where a forward rule could have removed a
+    trema or an accent, is ``ambiguous-trema`` or ``ambiguous-accent``.
+    """
+    found: Dict[str, List[str]] = {name: [] for name in UNSUPPORTED_BACK if name.startswith("ambiguous")}
+    forms = set(lex.ao_br_old2new_plural) | set(_ar_forms(lex.ao_br_old2new))
+    for old in _forward_scope(lex, lex.ao_br_old2new, lex.ao_br_old2new_plural, REWRITE_BR, False):
+        new = convert(old, "br_1971", "ao1990-br")
+        if new == old or _SPLIT.search(old) or convert(new, "ao1990-br", "br_1971") == old:
+            continue
+        name = "ambiguous-differential" if old in lex.differential_dropped else "ambiguous-table"
+        if name == "ambiguous-table" and old not in forms:
+            raise AssertionError(f"{old} is outside the table and the differential list")
+        found[name].append(old)
+    taken = set(exported)
+    for word in sorted(lex.wordset - taken):
+        for name, spot in (("ambiguous-trema", _TREMA_SPOT), ("ambiguous-accent", _ACCENT_SPOT)):
+            if spot.search(word) and convert(word, "ao1990-br", "br_1971") == word:
+                found[name].append(word)
+    return found
+
+
+def build(lex: Lexicon = None, edge: Tuple[str, str] = (SOURCE, TARGET)
+          ) -> Tuple[dict, Dict[str, List[str]]]:
+    """The fragment of ``edge``, and the words it leaves out, by step of its unsupported list.
+
+    For the backward edge, the ``ambiguous-*`` steps hold the br_1971 words whose
+    ao1990-br form convert() does not take back.
+    """
     lex = lex or get_lexicon()
+    if edge not in EDGES:
+        raise ValueError(f"no respell fragment for the edge {edge!r}; the edges are {sorted(EDGES)}")
+    langs, rewrite, unsupported = EDGES[edge]
     rows: Dict[str, str] = {}
-    left_out: Dict[str, List[str]] = {name: [] for name in UNSUPPORTED}
-    probe = {"respell": {"rewrite": REWRITE, "words": {}}}
-    for word in scope(lex):
-        value = unicodedata.normalize("NFC", convert(word, SOURCE, TARGET).casefold())
+    left_out: Dict[str, List[str]] = {name: [] for name in unsupported}
+    probe = {"respell": {"rewrite": rewrite, "words": {}}}
+    hyphen_keys = lex.hyphen_dropped_reverse if edge[0] == "ao1990-br" else lex.hyphen_dropped_plural
+    for word in scope(lex, edge):
+        value = unicodedata.normalize("NFC", convert(word, *edge).casefold())
         if _SPLIT.search(word) or _SPLIT.search(value):
-            name = "hyphen-lexical" if word in lex.hyphen_dropped_plural else "hyphenated-words"
+            name = "hyphen-lexical" if word in hyphen_keys else "hyphenated-words"
             left_out[name].append(word)
         elif apply(probe, word) != value:
             rows[word] = value
+    if edge == ("ao1990-br", "br_1971"):
+        left_out.update(_not_restored(lex, list(rows)))
     fragment = {
         "ir_version": 1,
-        "langs": ["pt-PT"],
-        "respell": {"words": rows, "rewrite": REWRITE},
-        "unsupported": sorted(f"{name}: {reason}" for name, reason in UNSUPPORTED.items()),
+        "langs": langs,
+        "respell": {"words": rows, "rewrite": rewrite},
+        "unsupported": sorted(f"{name}: {reason}" for name, reason in unsupported.items()),
     }
+    if langs == ["pt-BR"]:
+        fragment["unsupported"] = sorted(
+            f"{name}: {reason}" + ("" if name in ("acronyms", "open-verb-forms")
+                                   else f" ({len(left_out[name])} words)")
+            for name, reason in unsupported.items())
     return fragment, left_out
 
 
 if __name__ == "__main__":
-    json.dump(build()[0], sys.stdout, ensure_ascii=False, indent=1, sort_keys=True)
+    edge = tuple(sys.argv[1:3]) if len(sys.argv) > 2 else (SOURCE, TARGET)
+    json.dump(build(edge=edge)[0], sys.stdout, ensure_ascii=False, indent=1, sort_keys=True)
     sys.stdout.write("\n")
