@@ -1,8 +1,8 @@
 """Rows of the spelling table that spell a given name carry ``"name": true``.
 
 AO1990 Base XXI 1 lets each person keep the spelling of the name in a signature, so a
-caller needs to know which archaism rows are names. The given names are the Wikidata
-given-name items (CC0); a value that is also a common word stays unmarked.
+caller needs to know which archaism rows can spell a name. The given names are the
+Wikidata given-name items (CC0). A value that is also in the word set gets ``common`` too.
 """
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ def _archaisms():
 
 
 @pytest.mark.parametrize("form, value", [
-    ("thomaz", "tomás"), ("esther", "ester"), ("thereza", "teresa"), ("christovão", "cristóvão"),
+    ("luiz", "luís"), ("thomaz", "tomás"), ("esther", "ester"), ("thereza", "teresa"), ("christovão", "cristóvão"),
 ])
 def test_name_row_carries_the_marker(form, value):
     row = _archaisms()[form]
@@ -28,13 +28,15 @@ def test_name_row_carries_the_marker(form, value):
 
 
 @pytest.mark.parametrize("form, value", [
-    ("ricco", "rico"), ("bella", "bela"), ("crystal", "cristal"), ("roza", "rosa"),
-    ("luiz", "luís"),  # luís is also a common noun, the gold coin
+    ("ricco", "rico"), ("bella", "bela"), ("crystal", "cristal"), ("roza", "rosa"), ("luiz", "luís"),
 ])
-def test_common_word_that_is_also_a_name_has_no_marker(form, value):
+def test_name_that_is_also_a_word_is_marked_common(form, value):
     row = _archaisms()[form]
-    assert (row["value"], "name" in row) == (value, False)
+    assert (row["value"], row.get("name"), row.get("common")) == (value, True, True)
 
 
-def test_marked_row_count():
-    assert sum(r.get("name") is True for r in _archaisms().values()) == 63
+def test_marked_row_counts():
+    rows = _archaisms().values()
+    assert sum(r.get("name") is True for r in rows) == 117
+    assert sum(r.get("common") is True for r in rows) == 54
+    assert all(r.get("name") for r in rows if r.get("common"))
