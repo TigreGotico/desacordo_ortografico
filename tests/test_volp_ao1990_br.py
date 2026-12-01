@@ -154,10 +154,10 @@ def test_a_bare_form_that_misses_a_reading_takes_the_c_p_form(text, expected):
     assert convert(text, "br_1971", "ao1990-br") == expected
 
 
-def test_an_adjective_form_takes_the_c_p_form_of_the_adjective():
+def test_an_adjective_dual_keeps_the_written_form():
     """VOLP: elétrico adj. s.m. | eléctrico adj. The feminine elétrica is no form of the
-    noun elétrico s.m., so it is the adjective, which has both forms."""
-    assert convert("a energia elétrica", "br_1971", "ao1990-br") == "a energia eléctrica"
+    noun elétrico s.m., so it is the adjective, which has both forms (#116)."""
+    assert convert("a energia elétrica", "br_1971", "ao1990-br") == "a energia elétrica"
 
 
 @pytest.mark.parametrize("text", [

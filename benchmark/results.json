@@ -2,8 +2,8 @@
   "corpus": "silver_corpus.jsonl",
   "n": 1329,
   "conversion": {
-    "overall_exact": 0.9181984306137805,
-    "overall_token": 0.9886095320471334,
+    "overall_exact": 0.9577555627217027,
+    "overall_token": 0.9929249247533676,
     "n_conversions": 9303,
     "by_pair": {
       "etymological->pt_1973": {
@@ -12,51 +12,51 @@
         "token_acc": 0.999522574240407
       },
       "etymological->ao1990-pt": {
-        "exact": 1302,
+        "exact": 1314,
         "n": 1329,
-        "token_acc": 0.9978811193822482
+        "token_acc": 0.9988721649556864
       },
       "etymological->ao1990-br": {
-        "exact": 1211,
+        "exact": 1210,
         "n": 1329,
-        "token_acc": 0.9844868971844151
+        "token_acc": 0.9844116526396445
       },
       "pt_1973->ao1990-pt": {
-        "exact": 1306,
+        "exact": 1318,
         "n": 1329,
-        "token_acc": 0.9981752571481693
+        "token_acc": 0.9991663027216073
       },
       "br_1971->ao1990-br": {
-        "exact": 1102,
+        "exact": 1324,
         "n": 1329,
-        "token_acc": 0.9820127660985448
+        "token_acc": 0.9995643579729359
       },
       "ao1990-pt->ao1990-br": {
-        "exact": 1092,
+        "exact": 1208,
         "n": 1329,
-        "token_acc": 0.9741195097854258
+        "token_acc": 0.9842555174947963
       },
       "ao1990-br->ao1990-pt": {
-        "exact": 1206,
+        "exact": 1213,
         "n": 1329,
-        "token_acc": 0.9840686004907235
+        "token_acc": 0.9846819032484956
       }
     },
     "by_feature": {
-      "ch_k": 0.9770723104056437,
-      "differential": 0.9178082191780822,
-      "digraph": 0.9500741473059812,
-      "diphthong": 0.9714285714285714,
-      "divergence": 0.902818270165209,
-      "dual": 0.8269513991163475,
-      "geminate": 0.9527950310559006,
-      "hyphen_rs": 0.825974025974026,
+      "ch_k": 0.9788359788359788,
+      "differential": 0.9628180039138943,
+      "digraph": 0.9683638161146811,
+      "diphthong": 0.9793103448275862,
+      "divergence": 0.9436345966958212,
+      "dual": 0.9572901325478645,
+      "geminate": 0.9807453416149068,
+      "hyphen_rs": 0.8441558441558441,
       "mn_ps": 1.0,
-      "months": 0.9131652661064426,
-      "nasal": 0.9184466019417475,
-      "silent_ct": 0.8891369047619048,
-      "silent_pt": 0.7433862433862434,
-      "trema": 0.960927960927961
+      "months": 0.9467787114845938,
+      "nasal": 0.9614424410540915,
+      "silent_ct": 0.9471726190476191,
+      "silent_pt": 0.9391534391534392,
+      "trema": 0.9853479853479854
     },
     "by_feature_n": {
       "ch_k": 567,
@@ -126,13 +126,6 @@
       },
       {
         "pair": "etymological->ao1990-pt",
-        "id": "p02-005",
-        "in": "O dono da quinta era um homem de bello carácter.",
-        "got": "O dono da quinta era um homem de belo carácter.",
-        "silver": "O dono da quinta era um homem de belo caráter."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
         "id": "p03-003",
         "in": "A colecção de leis reflecte a acção do legislador sobre o género humano.",
         "got": "A coleção de leis reflecte a ação do legislador sobre o género humano.",
@@ -147,45 +140,10 @@
       },
       {
         "pair": "etymological->ao1990-pt",
-        "id": "p03-034",
-        "in": "O sector da justiça enfrenta difficuldades na execução das penas.",
-        "got": "O sector da justiça enfrenta dificuldades na execução das penas.",
-        "silver": "O setor da justiça enfrenta dificuldades na execução das penas."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p03-047",
-        "in": "O carácter collectivo da greve foi reconhecido pelo tribunal do trabalho.",
-        "got": "O carácter coletivo da greve foi reconhecido pelo tribunal do trabalho.",
-        "silver": "O caráter coletivo da greve foi reconhecido pelo tribunal do trabalho."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
         "id": "p03-049",
         "in": "O dictador exerceu um acto de repressão contra a opposição democrática.",
         "got": "O dictador exerceu um ato de repressão contra a oposição democrática.",
         "silver": "O ditador exerceu um ato de repressão contra a oposição democrática."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p03-072",
-        "in": "O carácter vinculativo do acórdão obriga as instâncias inferiores.",
-        "got": "O carácter vinculativo do acórdão obriga as instâncias inferiores.",
-        "silver": "O caráter vinculativo do acórdão obriga as instâncias inferiores."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p03-082",
-        "in": "O sector público enfrenta uma reforma estrutural da administração.",
-        "got": "O sector público enfrenta uma reforma estrutural da administração.",
-        "silver": "O setor público enfrenta uma reforma estrutural da administração."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p03-097",
-        "in": "O carácter público da audiência assegura a transparência da justiça.",
-        "got": "O carácter público da audiência assegura a transparência da justiça.",
-        "silver": "O caráter público da audiência assegura a transparência da justiça."
       },
       {
         "pair": "etymological->ao1990-pt",
@@ -221,20 +179,6 @@
         "in": "O lymphoma exigiu um tratamento óptimo e prolongado no doente.",
         "got": "O limfoma exigiu um tratamento ótimo e prolongado no doente.",
         "silver": "O linfoma exigiu um tratamento ótimo e prolongado no doente."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p07-009",
-        "in": "O espectáculo de dança emocionou os espectadores.",
-        "got": "O espetáculo de dança emocionou os espectadores.",
-        "silver": "O espetáculo de dança emocionou os espetadores."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p07-048",
-        "in": "O espectador anónimo escreveu uma carta ao maestro.",
-        "got": "O espectador anónimo escreveu uma carta ao maestro.",
-        "silver": "O espetador anónimo escreveu uma carta ao maestro."
       },
       {
         "pair": "etymological->ao1990-pt",
@@ -277,34 +221,6 @@
         "in": "O director espiritual aconselhou a alma aflicta com paciência.",
         "got": "O diretor espiritual aconselhou a alma aflicta com paciência.",
         "silver": "O diretor espiritual aconselhou a alma aflita com paciência."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p11-062",
-        "in": "O cónego afirmou que o facto era de carácter milagroso.",
-        "got": "O cónego afirmou que o facto era de carácter milagroso.",
-        "silver": "O cónego afirmou que o facto era de caráter milagroso."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p12-019",
-        "in": "O sector exportador beneficiou da queda do euro.",
-        "got": "O sector exportador beneficiou da queda do euro.",
-        "silver": "O setor exportador beneficiou da queda do euro."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p12-083",
-        "in": "Em Dezembro, o económico aumento das vendas animou o sector.",
-        "got": "Em dezembro, o económico aumento das vendas animou o sector.",
-        "silver": "Em dezembro, o económico aumento das vendas animou o setor."
-      },
-      {
-        "pair": "etymological->ao1990-pt",
-        "id": "p12-092",
-        "in": "O cone de incerteza pairou sobre o sector bancário.",
-        "got": "O cone de incerteza pairou sobre o sector bancário.",
-        "silver": "O cone de incerteza pairou sobre o setor bancário."
       },
       {
         "pair": "etymological->ao1990-br",
@@ -354,11 +270,95 @@
         "in": "A commum methodologia foi seguida por todos os investigadores.",
         "got": "A comum metodologia foi seguida por todos os investigadores.",
         "silver": "A comum metodologia foi seguida por todos os pesquisadores."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p01-090",
+        "in": "O trophéu foi entregue à equipa vencedora da olimpíada.",
+        "got": "O troféu foi entregue à equipa vencedora da olimpíada.",
+        "silver": "O troféu foi entregue à equipe vencedora da olimpíada."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p01-106",
+        "in": "A pharmacologia e a pathologia colaboram na cura do cancro.",
+        "got": "A farmacologia e a patologia colaboram na cura do cancro.",
+        "silver": "A farmacologia e a patologia colaboram na cura do câncer."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-005",
+        "in": "O dono da quinta era um homem de bello carácter.",
+        "got": "O dono da quinta era um homem de belo caráter.",
+        "silver": "O dono da fazenda era um homem de belo caráter."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-008",
+        "in": "O phosphoro brilhava sobre a folha húmida ao amanhecer.",
+        "got": "O fósforo brilhava sobre a folha húmida ao amanhecer.",
+        "silver": "O fósforo brilhava sobre a folha úmida ao amanhecer."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-015",
+        "in": "O contacto com a terra húmida acalmava o lavrador.",
+        "got": "O contacto com a terra húmida acalmava o lavrador.",
+        "silver": "O contacto com a terra úmida acalmava o lavrador."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-029",
+        "in": "O ribeiro corria manso entre as pedras cobertas de musgo verde.",
+        "got": "O ribeiro corria manso entre as pedras cobertas de musgo verde.",
+        "silver": "O riacho corria manso entre as pedras cobertas de musgo verde."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-032",
+        "in": "A protecção das aves migratórias depende das zonas húmidas.",
+        "got": "A proteção das aves migratórias depende das zonas húmidas.",
+        "silver": "A proteção das aves migratórias depende das zonas úmidas."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-039",
+        "in": "O guarda exacto pára e regista cada ninho na reserva.",
+        "got": "O guarda exato para e regista cada ninho na reserva.",
+        "silver": "O guarda exato para e registra cada ninho na reserva."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-055",
+        "in": "O caminho heroico subia até ao cume nevado da serra.",
+        "got": "O caminho heroico subia até ao cume nevado da serra.",
+        "silver": "O caminho heroico subia até o cume nevado da serra."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-089",
+        "in": "A cabra pára no penhasco e olha o vale lá em baixo.",
+        "got": "A cabra para no penhasco e olha o vale lá em baixo.",
+        "silver": "A cabra para no penhasco e olha o vale lá embaixo."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-097",
+        "in": "A acção dos castores transformou o ribeiro num pequeno lago.",
+        "got": "A ação dos castores transformou o ribeiro num pequeno lago.",
+        "silver": "A ação dos castores transformou o riacho num pequeno lago."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "p02-098",
+        "in": "O phosphoro do fertilizante fazia crescer o relvado depressa.",
+        "got": "O fósforo do fertilizante fazia crescer o relvado depressa.",
+        "silver": "O fósforo do fertilizante fazia crescer o gramado depressa."
       }
     ]
   },
   "detection": {
-    "compatible_acc": 0.9259593679458239,
+    "compatible_acc": 0.9560571858540255,
     "n": 6645,
     "confusion": {
       "etymological": {
@@ -386,10 +386,10 @@
         "ao1990-pt": 15
       },
       "ao1990-br": {
-        "ao1990": 783,
-        "ao1990-pt": 112,
-        "ao1990-br": 325,
-        "pt_1973": 109
+        "ao1990": 808,
+        "ao1990-br": 459,
+        "pt_1973": 48,
+        "ao1990-pt": 14
       }
     }
   },

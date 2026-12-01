@@ -149,9 +149,11 @@ _VOLP_NO_FORM = re.compile(r"^VOLP: [^|]*; no (\S+)$")
 #: plural: it gives the open vowel of the plural ("afetuoso (ô) adj.; f. (ó); pl. (ó)").
 _VOLP_PLURAL = re.compile(r"\bpl\. [\w-]")
 #: A VOLP quote of two entries for one word with no note on a reading ("fato s.m. |
-#: facto s.m."). A vowel note on each side gives no reading ("; f. (ó); pl. (ó)").
-_VOLP_ENTRY = r"\S+ (?:\([^)]*\) )?[^;|]*?(?:; (?:f|pl)\. \([óô]\))*"
-_VOLP_DUAL = re.compile(rf"^VOLP: {_VOLP_ENTRY} \| {_VOLP_ENTRY}$")
+#: facto s.m."). A vowel note on each side gives no reading ("; f. (ó); pl. (ó)"). A
+#: note of the data file can follow the two entries ("; the adjective in every row"). A
+#: gloss, a "cf.", a "no" form or a second VOLP quote is a note on a reading.
+_VOLP_ENTRY = r'\S+ (?:\([^)]*\) )?[^;|"(]*?(?:; (?:f|pl)\. \([óô]\))*'
+_VOLP_DUAL = re.compile(rf'^VOLP: {_VOLP_ENTRY} \| {_VOLP_ENTRY}(?:; (?!cf\.)(?!.*VOLP:)(?!.*\bno \S+$)[^"]*)?$')
 
 
 #: The p that AO1990 Base IV 1.º d) drops from mpc, mpç and mpt, with the m that becomes n.

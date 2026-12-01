@@ -205,7 +205,7 @@ At br_1971, a prefix that the 1943 Formulário does not list (46 5.º) joins bef
 
 The step gives each pt-BR word that `data/volp_ao1990_br.json` holds the form of the ABL VOLP (cofactor -> cofator, aceção -> acepção). It runs on every conversion to ao1990-br.
 
-- Where the VOLP lists both forms of one word with no note on a reading ("fato s.m. | facto s.m."), the form that the source writes stays: fato stays fato and facto stays facto (AO1990 Base IV 1.º c).
+- Where the VOLP lists both forms of one word with no note on a reading ("fato s.m. | facto s.m."), the form that the source writes stays: fato stays fato and facto stays facto (AO1990 Base IV 1.º c). A note of the data file after the two entries is no note on a reading ("tática s.f. | táctica s.f.; ..."). A gloss, a "cf.", a "no" form or a second VOLP quote is a note on a reading ("cético adj. s.m. | céptico adj. s.m. "descrente"; cf. séptico"), and the row gives its form.
 
 - A name inside a sentence keeps a form the VOLP lists (e Coletivo Farra).
 - Before a prefix joins, the VOLP decides each element (co-director -> codiretor).

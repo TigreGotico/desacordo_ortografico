@@ -40,8 +40,8 @@ The post-1990 VOLP never decides a br_1971 cell. The ao1990-br cell, in order:
 
 - ABL, Vocabulário Ortográfico da Língua Portuguesa (VOLP), the official vocabulary of
   Brazil (https://www.academia.org.br/nossa-lingua/busca-no-vocabulario). Where it
-  lists both forms of one word, with the same part of speech, the cell writes the c/p
-  form. Two entries linked by "cf." with different glosses are two words. The cell
+  lists both forms of one word with no note on a reading (a VOLP dual), the cell keeps
+  the form of the br_1971 cell (AO1990 Base IV 1.º c). Two entries linked by "cf." with different glosses are two words. The cell
   keeps -ámos, which the AO1990, Base IX, 4 allows.
 - Dicionário Priberam, the Brazilian headword in the view after the AO1990, where the
   page shows a spelling change. A page with one spelling in all four views records no
@@ -63,6 +63,8 @@ import os
 import re
 import sys
 from collections import Counter
+
+from desacordo_ortografico.lexicon import get_lexicon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "variety_fixes.tsv")
@@ -110,7 +112,32 @@ def _is_name(text: str, m: re.Match) -> bool:
     return m.group(0)[:1].isupper() and bool(before) and before[-1] not in ".!?:…"
 
 
-def fix_row(rec, table, counts) -> bool:
+def _same_dual(word: str, written: str) -> bool:
+    """True when ``word`` is ``written`` or ``written`` with one c or p inserted."""
+    return word == written or any(word[:i] + word[i + 1:] == written
+                                  for i, c in enumerate(word) if c in "cp")
+
+
+def keep_volp_duals(rec, duals, counts) -> bool:
+    """Write in the ao1990-br cell the br_1971 form of each VOLP dual (AO1990 Base IV 1.º c)
+    leaves the choice to the writer, so the form that the writer wrote stays)."""
+    cells = rec["cells"]
+    words = list(_TOK.finditer(cells["ao1990-br"]))
+    written = _TOK.findall(cells["br_1971"])
+    if len(words) != len(written):
+        return False
+    out, end, changed = [], 0, False
+    for m, before in zip(words, written):
+        word, keep = m.group(0), before.lower()
+        if keep in duals and word.lower() != keep and _same_dual(word.lower(), keep):
+            counts["ao1990-br dual"] += 1
+            out += [cells["ao1990-br"][end:m.start()], _recase(keep, word)]
+            end, changed = m.end(), True
+    cells["ao1990-br"] = "".join(out) + cells["ao1990-br"][end:]
+    return changed
+
+
+def fix_row(rec, table, counts, duals) -> bool:
     changed = False
     european = [t.lower() for t in _TOK.findall(rec["cells"].get("pt_1973", ""))]
     for cell in BRAZILIAN:
@@ -134,7 +161,7 @@ def fix_row(rec, table, counts) -> bool:
             end = m.end()
             changed |= bool(fix)
         rec["cells"][cell] = "".join(out) + rec["cells"][cell][end:]
-    return changed
+    return keep_volp_duals(rec, duals, counts) or changed
 
 
 def undecidable(rec, drops) -> bool:
@@ -143,13 +170,13 @@ def undecidable(rec, drops) -> bool:
 
 
 def main(paths):
-    table, drops = load_table(), load_drops()
+    table, drops, duals = load_table(), load_drops(), get_lexicon().ao_br_volp_duals
     for path in paths:
         with open(path, encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
         kept = [r for r in rows if not undecidable(r, drops)]
         counts = Counter()
-        n_changed = sum(fix_row(r, table, counts) for r in kept)
+        n_changed = sum(fix_row(r, table, counts, duals) for r in kept)
         with open(path, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in kept)
         print(f"{os.path.basename(path)}: rows in {len(rows)}, rows dropped {len(rows) - len(kept)}, "
