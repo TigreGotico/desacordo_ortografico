@@ -39,21 +39,21 @@ REWRITE: List[Dict[str, str]] = [
      "source": "AO1990 Base XIV 1º (trema): rules.ao1990_drop_trema"},
     {"pattern": "éi" + _DIPHTHONG, "template": "ei", "source": _IX_3},
     {"pattern": "ói" + _DIPHTHONG, "template": "oi", "source": _IX_3},
-    {"pattern": "ôo", "template": "oo", "source": "AO1990 Base IX (voo): rules.ao1990_drop_hiatus_accent"},
-    {"pattern": "êem", "template": "eem", "source": "AO1990 Base IX (leem): rules.ao1990_drop_hiatus_accent"},
+    {"pattern": "ôo", "template": "oo", "source": "AO1990 Base IX 8º (voo): rules.ao1990_drop_hiatus_accent"},
+    {"pattern": "êem", "template": "eem", "source": "AO1990 Base IX 7º (leem): rules.ao1990_drop_hiatus_accent"},
 ]
 
 #: The steps of the edge that a respell fragment cannot hold, with the reason.
 UNSUPPORTED: Dict[str, str] = {
     "hyphen-lexical": "a value of more than one token (hei-de -> hei de) waits for o2i#2899",
-    "hyphenated-words": "a word with a hyphen or an apostrophe is more than one o2i token; "
+    "hyphenated-words": "a word with a hyphen is more than one o2i token; "
                         "the prefix join and the per-element rules of convert() read it whole",
     "acronyms": "convert() keeps a word in capitals that is no word (IPTU); respell casefolds every word",
     "open-verb-forms": "an -ar verb form is exported for the rows of the tables only; "
                        "convert() also reads a form it builds from a row at run time",
 }
 
-_SPLIT = re.compile(r"[-'’\s]")
+_SPLIT = re.compile(r"[-\s]")
 
 
 def apply(fragment: Mapping, word: str) -> str:

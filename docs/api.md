@@ -92,7 +92,7 @@ Detection markers are scored, not learned. They cover etymological evidence (the
 
 ## `respell`
 
-`respell.build()` gives the `pt_1973` to `ao1990-pt` forward conversion as a respell fragment of the orthography2ipa IR (`docs/ir/o2i-ir-v1.md`, section 3.2.1 in orthography2ipa), and the words of the scope that the fragment leaves out. `words` holds each word whose `convert()` output the `rewrite` rows do not give. `rewrite` holds the trema, open-diphthong and hiatus rules, each with its `source`. `unsupported` names the steps that a fragment cannot hold: a value of more than one token, a word with a hyphen or an apostrophe, an acronym, and an -ar verb form that no table row gives. `respell.apply(fragment, word)` runs the step of section 3.2.1 on one word. To write the fragment, run `python -m desacordo_ortografico.respell > fragment.json`.
+`respell.build()` gives the `pt_1973` to `ao1990-pt` forward conversion as a respell fragment of the orthography2ipa IR (`docs/ir/o2i-ir-v1.md`, section 3.2.1 in orthography2ipa), and the words of the scope that the fragment leaves out. `words` holds each word whose `convert()` output the `rewrite` rows do not give. `rewrite` holds the trema, open-diphthong and hiatus rules, each with its `source`. `unsupported` names the steps that a fragment cannot hold: a value of more than one token, a word with a hyphen, an acronym, and an -ar verb form that no table row gives. `respell.apply(fragment, word)` runs the step of section 3.2.1 on one word. To write the fragment, run `python -m desacordo_ortografico.respell > fragment.json`.
 
 ## `ml`
 
