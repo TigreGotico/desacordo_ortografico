@@ -26,6 +26,8 @@ from pathlib import Path
 
 import pytest
 
+from desacordo_ortografico.lexicon import get_lexicon
+
 BENCHMARK = Path(__file__).parent.parent / "benchmark"
 TOKEN = re.compile(r"[0-9A-Za-zÀ-ɏ]+(?:[-'][0-9A-Za-zÀ-ɏ]+)*")
 BRAZILIAN = ("br_1971", "ao1990-br")
@@ -78,18 +80,17 @@ def _tokens(row, cell):
     # secção s.f. "parcela"; cf. seção. A section of a shop is the "corte, etc." entry.
     ("p09-056", "br_1971", "secção"),
     ("p09-056", "ao1990-br", "seção"),
-    # Vocabulário 1943, p. 635: "fato, s. m.", with no facto; VOLP: fato s.m. | facto s.m. "O
-    # fato de" means a fact; the Brazilian cells reword the sentence, so no token aligns with facto.
+    # Vocabulário 1943, p. 635: "fato, s. m.", with no facto; VOLP: fato s.m. | facto s.m.,
+    # a dual, so ao1990-br keeps the br_1971 form (AO1990 Base IV 1.º c)
     ("p05-046", "br_1971", "fato"),
-    ("p05-046", "ao1990-br", "facto"),
+    ("p05-046", "ao1990-br", "fato"),
     ("p05-082", "br_1971", "fato"),
-    ("p05-082", "ao1990-br", "facto"),
-    # Vocabulário 1943, p. 635: "fato, s. m.", with no facto; VOLP: fato s.m. | facto s.m.
+    ("p05-082", "ao1990-br", "fato"),
     ("p02-018", "br_1971", "fato"),
-    ("p02-018", "ao1990-br", "facto"),
+    ("p02-018", "ao1990-br", "fato"),
     # Formulário 1943, 16: "ótimo ... e não ... optimo"; VOLP: ótimo adj. s.m. | óptimo adj. s.m.
     ("p04-001", "br_1971", "ótimo"),
-    ("p04-001", "ao1990-br", "óptimo"),
+    ("p04-001", "ao1990-br", "ótimo"),
     # Vocabulário 1943, p. 1177: "setor (ô), s. m.: sector."; VOLP: setor s.m. | sector s.m.
     ("p03-034", "br_1971", "sector"),
     ("p03-034", "ao1990-br", "sector"),
@@ -142,15 +143,20 @@ def _c_p_pairs(row, cell):
     return found
 
 
+_VOLP_DUALS = get_lexicon().ao_br_volp_duals
+
+
 def test_every_bare_form_against_a_european_c_p_form_is_decided():
     """A Brazilian token that drops the c/p of its pt_1973 word either changes by a table
-    line or stays by a line of variety_keeps.tsv that names its source for that cell."""
+    line, stays by a line of variety_keeps.tsv that names its source for that cell, or is
+    the bare form of a VOLP dual in the ao1990-br cell."""
     keeps = {}
     for c, t, e, rows_named, _reason in _keeps():
         keeps.setdefault((c, t, e), set()).update(rows_named.split(","))
     gaps = sorted({(row_id, cell, t, e) for row_id, row in _rows().items() for cell in BRAZILIAN
                    for t, e in _c_p_pairs(row, cell)
-                   if not keeps.get((cell, t, e), set()) & {row_id, "*"}})
+                   if not keeps.get((cell, t, e), set()) & {row_id, "*"}
+                   and not (cell == "ao1990-br" and t in _VOLP_DUALS)})
     assert gaps == []
 
 
@@ -265,10 +271,11 @@ def test_a_personal_name_stays_as_written():
         assert token != "otávia", cell
 
 
-def test_a_place_name_stays_and_the_common_word_changes():
-    """VOLP: ártico adj. | árctico adj. covers the adjective, not the Arctic."""
+def test_a_place_name_and_a_volp_dual_stay():
+    """VOLP: ártico adj. | árctico adj. covers the adjective, not the Arctic. The adjective
+    is a dual, so ao1990-br keeps the br_1971 form."""
     assert _apply("Viajou para o Ártico.", "Viajou para o Árctico.")["ao1990-br"] == "Viajou para o Ártico."
-    assert _apply("O gelo ártico.", "O gelo árctico.")["ao1990-br"] == "O gelo árctico."
+    assert _apply("O gelo ártico.", "O gelo árctico.")["ao1990-br"] == "O gelo ártico."
 
 
 def test_apply_keeps_the_tram_and_writes_the_c_p_adjective():
@@ -371,7 +378,7 @@ def _apply_module():
 def _apply(sentence, european, row_id="t0"):
     apply = _apply_module()
     row = {"id": row_id, "cells": {"pt_1973": european, "br_1971": sentence, "ao1990-br": sentence}}
-    apply.fix_row(row, apply.load_table(), Counter())
+    apply.fix_row(row, apply.load_table(), Counter(), get_lexicon().ao_br_volp_duals)
     return row["cells"]
 
 
@@ -385,18 +392,19 @@ def test_apply_writes_the_c_p_form_and_amos_only_in_br_1971():
 
 def test_apply_reads_the_word_from_the_european_cell():
     """Priberam facto (Brazil before the AO1990: fato); VOLP: facto s.m. | fato s.m. The
-    fact takes the c/p form in ao1990-br only; the suit (pt_1973 fato) is another word."""
+    fact is a dual, so ao1990-br keeps the br_1971 form; the suit (pt_1973 fato) is another
+    word."""
     cells = _apply("O fato é claro.", "O facto é claro.")
-    assert (cells["br_1971"], cells["ao1990-br"]) == ("O fato é claro.", "O facto é claro.")
+    assert (cells["br_1971"], cells["ao1990-br"]) == ("O fato é claro.", "O fato é claro.")
     assert _apply("O fato é azul.", "O fato é azul.")["ao1990-br"] == "O fato é azul."
 
 
 def test_apply_writes_a_formulario_dual_and_keeps_a_formulario_single_form():
     """Formulário 1943, 18: "tecto e teto"; 16: "ótimo ... e não ... optimo". The VOLP
-    lists teto and no tecto, and lists ótimo and óptimo."""
+    lists teto and no tecto, and lists ótimo and óptimo, a dual that keeps the br_1971 form."""
     cells = _apply("O teto é ótimo.", "O tecto é óptimo.")
     assert cells["br_1971"] == "O tecto é ótimo."
-    assert cells["ao1990-br"] == "O teto é óptimo."
+    assert cells["ao1990-br"] == "O teto é ótimo."
 
 
 def test_apply_keeps_a_single_brazilian_form():

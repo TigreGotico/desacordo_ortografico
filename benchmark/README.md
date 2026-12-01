@@ -142,9 +142,9 @@ no spelling change, so it decides nothing, and the token stays as written. Pribe
 shows rector in all four views, and the VOLP lists neither retor nor rector, so d22099
 keeps retor. That row means the rector of a university, which the VOLP writes reitor;
 the fix does not change words, so retor goes on the residual list.
-Where the VOLP lists both forms of one word, the cell writes the c/p form:
-fato → facto, setor → sector, ótimo → óptimo. The two entries must have the same part of
-speech. The VOLP lists reta s.f. and recto adj., so the noun reta stays, and only the
+Where the VOLP lists both forms of one word with no note on a reading, the cell keeps
+the form of the br_1971 cell (AO1990 Base IV 1.º c): br_1971 fato gives fato, and br_1971
+sector gives sector. A gloss, a "cf." or a "no" form in the quote is a note on a reading. The VOLP lists reta s.f. and recto adj., so the noun reta stays, and only the
 adjective (linha reta) becomes recta; those lines name their rows. Where the VOLP lists
 one form, the cell writes that form: ação stays, and aceção becomes acepção. Two VOLP
 entries that point to each other with "cf." and different glosses are two words, and the
@@ -233,11 +233,13 @@ python benchmark/diagnose.py           # attribute failures (rule vs silver, whe
 
 ![summary](plots/summary.png)
 
-- **Conversion:** 95% sentence-level exact-match and 99% token accuracy over 9,303
+- **Conversion:** 91.2% sentence-level exact-match and 98.8% token accuracy over 9,303
   directed conversions. The same-line conversions are strongest (`br_1971→ao1990-br` 99.6%,
-  `pt_1973→ao1990-pt` 98.3%). The cross-variant PT↔BR pairs score 90.9% toward pt-BR and
-  90.4% toward pt-PT. The pre-1911 directions score between 91.1% and 99.4%.
-- **Detection:** 92.6% compatible accuracy (rules) across 6,645 renderings. The learned
+  `pt_1973→ao1990-pt` 98.3%). The cross-variant PT↔BR pairs score 76.7% toward pt-BR and
+  90.7% toward pt-PT. The pre-1911 directions score between 75.5% and 99.5%. Toward
+  ao1990-br, a VOLP dual keeps the form that the source writes, and the silver cell holds
+  the br_1971 form, so a European source that writes facto or colectivo does not match it.
+- **Detection:** 95.6% compatible accuracy (rules) across 6,645 renderings. The learned
   models reach 95.4% to 96.4% (below).
 - **Guard:** flags Mirandese / Galician / Barranquenho correctly and leaves Portuguese
   alone, modulo one Astur-Leonese sentence whose only cue is a medial diphthong the

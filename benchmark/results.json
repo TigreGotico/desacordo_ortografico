@@ -2,8 +2,8 @@
   "corpus": "silver_corpus.jsonl",
   "n": 1329,
   "conversion": {
-    "overall_exact": 0.9181984306137805,
-    "overall_token": 0.9886095320471334,
+    "overall_exact": 0.9119638826185101,
+    "overall_token": 0.9878102820298891,
     "n_conversions": 9303,
     "by_pair": {
       "etymological->pt_1973": {
@@ -17,9 +17,9 @@
         "token_acc": 0.9978811193822482
       },
       "etymological->ao1990-br": {
-        "exact": 1211,
+        "exact": 1004,
         "n": 1329,
-        "token_acc": 0.9844868971844151
+        "token_acc": 0.9668278131032084
       },
       "pt_1973->ao1990-pt": {
         "exact": 1306,
@@ -27,14 +27,14 @@
         "token_acc": 0.9981752571481693
       },
       "br_1971->ao1990-br": {
-        "exact": 1102,
+        "exact": 1324,
         "n": 1329,
-        "token_acc": 0.9820127660985448
+        "token_acc": 0.9995643579729359
       },
       "ao1990-pt->ao1990-br": {
-        "exact": 1092,
+        "exact": 1019,
         "n": 1329,
-        "token_acc": 0.9741195097854258
+        "token_acc": 0.9686322518715306
       },
       "ao1990-br->ao1990-pt": {
         "exact": 1206,
@@ -44,19 +44,19 @@
     },
     "by_feature": {
       "ch_k": 0.9770723104056437,
-      "differential": 0.9178082191780822,
-      "digraph": 0.9500741473059812,
-      "diphthong": 0.9714285714285714,
-      "divergence": 0.902818270165209,
-      "dual": 0.8269513991163475,
-      "geminate": 0.9527950310559006,
+      "differential": 0.8864970645792564,
+      "digraph": 0.9555116164112704,
+      "diphthong": 0.9694581280788177,
+      "divergence": 0.8931000971817298,
+      "dual": 0.7437407952871871,
+      "geminate": 0.9559006211180124,
       "hyphen_rs": 0.825974025974026,
       "mn_ps": 1.0,
-      "months": 0.9131652661064426,
-      "nasal": 0.9184466019417475,
-      "silent_ct": 0.8891369047619048,
-      "silent_pt": 0.7433862433862434,
-      "trema": 0.960927960927961
+      "months": 0.9047619047619048,
+      "nasal": 0.9137309292649098,
+      "silent_ct": 0.8898809523809523,
+      "silent_pt": 0.8148148148148148,
+      "trema": 0.9474969474969475
     },
     "by_feature_n": {
       "ch_k": 567,
@@ -308,6 +308,27 @@
       },
       {
         "pair": "etymological->ao1990-br",
+        "id": "s04",
+        "in": "O director approvou a acção collectiva.",
+        "got": "O diretor aprovou a ação colectiva.",
+        "silver": "O diretor aprovou a ação coletiva."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "s05",
+        "in": "O óptimo baptismo foi adoptado.",
+        "got": "O óptimo batismo foi adotado.",
+        "silver": "O ótimo batismo foi adotado."
+      },
+      {
+        "pair": "etymological->ao1990-br",
+        "id": "s11",
+        "in": "De facto, o ar estava húmido.",
+        "got": "De facto, o ar estava úmido.",
+        "silver": "De fato, o ar estava úmido."
+      },
+      {
+        "pair": "etymological->ao1990-br",
         "id": "p01-011",
         "in": "A machina do archivo digital guardava milhares de ficheiros.",
         "got": "A máquina do arquivo digital guardava milhares de ficheiros.",
@@ -329,36 +350,15 @@
       },
       {
         "pair": "etymological->ao1990-br",
-        "id": "p01-059",
-        "in": "O rhythmo do systema respiratório foi monitorizado.",
-        "got": "O ritmo do sistema respiratório foi monitorizado.",
-        "silver": "O ritmo do sistema respiratório foi monitorado."
-      },
-      {
-        "pair": "etymological->ao1990-br",
-        "id": "p01-076",
-        "in": "A estética do design influencia a percepção do utilizador.",
-        "got": "A estética do design influencia a percepção do utilizador.",
-        "silver": "A estética do design influencia a percepção do usuário."
-      },
-      {
-        "pair": "etymological->ao1990-br",
-        "id": "p01-077",
-        "in": "O diaphragma da câmara controla a entrada de luz.",
-        "got": "O diafragma da câmara controla a entrada de luz.",
-        "silver": "O diafragma da câmera controla a entrada de luz."
-      },
-      {
-        "pair": "etymological->ao1990-br",
-        "id": "p01-078",
-        "in": "A commum methodologia foi seguida por todos os investigadores.",
-        "got": "A comum metodologia foi seguida por todos os investigadores.",
-        "silver": "A comum metodologia foi seguida por todos os pesquisadores."
+        "id": "p01-058",
+        "in": "A nympha do insecto foi observada durante a metamorphose.",
+        "got": "A ninfa do insecto foi observada durante a metamorfose.",
+        "silver": "A ninfa do inseto foi observada durante a metamorfose."
       }
     ]
   },
   "detection": {
-    "compatible_acc": 0.9259593679458239,
+    "compatible_acc": 0.9559066967644846,
     "n": 6645,
     "confusion": {
       "etymological": {
@@ -386,10 +386,10 @@
         "ao1990-pt": 15
       },
       "ao1990-br": {
-        "ao1990": 783,
-        "ao1990-pt": 112,
-        "ao1990-br": 325,
-        "pt_1973": 109
+        "ao1990": 808,
+        "ao1990-br": 459,
+        "pt_1973": 48,
+        "ao1990-pt": 14
       }
     }
   },

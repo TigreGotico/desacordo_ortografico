@@ -84,3 +84,20 @@ def test_a_bare_volp_dual_stays_toward_pt_br(text, source):
 def test_a_dual_with_the_consonant_in_the_source_keeps_it():
     assert convert("O sector e o carácter.", "pt_1973", "ao1990-pt") == "O sector e o carácter."
     assert convert("O facto electrônico.", "etymological", "ao1990-br") == "O facto electrônico."
+
+
+# The quote of each row ends with a note of the data file, after the two VOLP entries:
+# "tática s.f. | táctica s.f.", "extrativo adj. | extractivo adj. s.m.", "eletrocutado adj. |
+# electrocutado adj. s.m.", "dislético adj. | disléctico adj. s.m."
+# (data/volp_ao1990_br.json, TigreGotico/desacordo_ortografico#116)
+@pytest.mark.parametrize("text", ["A tática do time.", "O setor extrativo.",
+                                  "O homem eletrocutado.", "O aluno dislético."])
+def test_a_volp_dual_with_a_data_note_stays_toward_pt_br(text):
+    assert convert(text, "br_1971", "ao1990-br") == text
+
+
+# A note on a reading inside the VOLP text: "cético adj. s.m. | céptico adj. s.m.
+# "descrente"; cf. séptico", "extrato s.m. "retirado de algo"; cf. estrato | extracto s.m."
+def test_a_volp_note_on_a_reading_gives_no_dual():
+    assert convert("O cético.", "br_1971", "ao1990-br") == "O céptico."
+    assert convert("O extrato.", "br_1971", "ao1990-br") == "O extracto."
