@@ -29,6 +29,11 @@ The table took its rows from four sources, in this order:
    Formulário Ortográfico of 1943 that gives its later form. The rows of
    :data:`INVERTED_OUT_OF_1911` are curated.
 
+The build keeps the ``name`` and ``common`` keys of the archaism rows, see
+``tools/mark_archaism_names.py``. With ``--given-names PATH`` (the tugalex
+``given_names.csv.gz``) it marks the rows again. Without it, a row keeps the keys of the
+row with the same form, era, target and value in the table at ``--out``.
+
 The script ran once, with the tugalex release that desacordo_ortografico pins as its
 floor. People edit the table by hand from then on, like the other data files.
 """
@@ -40,9 +45,11 @@ import json
 import os
 import re
 from functools import cached_property
-from typing import Dict, List, Tuple, Union
+from typing import Dict, List, Optional, Set, Tuple, Union
 
 from tugalex import TugaLexicon
+
+import mark_archaism_names as names_step
 
 from desacordo_ortografico import rules
 from desacordo_ortografico.convert import FEATURES, OrthographyConverter
@@ -321,6 +328,33 @@ def ao_rows(tuga: TugaLexicon) -> List[Row]:
     return out
 
 
+def mark_names(table: Dict[str, object], previous: Optional[Dict[str, object]] = None,
+               names: Optional[Set[str]] = None) -> Dict[str, object]:
+    """``table`` with the name markers: from ``names`` when given, else the keys of the
+    same rows in ``previous``. Adds the marker sentence to ``_about`` and the Wikidata
+    entry to ``_sources`` after the archaisms list."""
+    words = Lexicon().wordset if names is not None else set()
+    kept = {}
+    for r in (previous or {}).get("rows", []):
+        keys = {k: r[k] for k in ("name", "common") if k in r}
+        if keys:
+            kept[(r["form"], r["era"], r["target"], r["value"])] = keys
+    rows = []
+    for r in table["rows"]:
+        if r["source"].startswith(names_step.ARCHAISMS):
+            keys = (names_step.marker_keys(r["value"], names, words) if names is not None
+                    else kept.get((r["form"], r["era"], r["target"], r["value"]), {}))
+            r = names_step.with_keys(r, keys)
+        rows.append(r)
+    sources = list(table["_sources"])
+    if names_step.SOURCE not in sources:
+        sources.insert(sources.index(names_step.ARCHAISMS) + 1, names_step.SOURCE)
+    about = table["_about"]
+    if names_step.ABOUT not in about:
+        about += " " + names_step.ABOUT
+    return {**table, "_about": about, "_sources": sources, "rows": rows}
+
+
 def dump(table: Dict[str, object]) -> str:
     """The table as JSON with one list item or one key per line, so that a change to a row
     is a one-line diff."""
@@ -346,7 +380,13 @@ def main() -> None:
                         help="reform_1911_irregular.json of a desacordo release that ships it, "
                              "such as 0.2.1a1")
     parser.add_argument("--out", default=TABLE)
+    parser.add_argument("--given-names",
+                        help="tugalex given_names.csv.gz; marks the archaism rows that spell a name")
     args = parser.parse_args()
+    previous = None
+    if os.path.exists(args.out):
+        with open(args.out, encoding="utf-8") as f:
+            previous = json.load(f)
 
     tuga = TugaLexicon()
     curated, sources, groups = (curated_from_json(args.curated_json) if args.curated_json
@@ -401,8 +441,10 @@ def main() -> None:
     rows = curated + to_1911 + modern_only + out_of_1911 + ao
     # one row per line, so that a change to a row is a one-line diff
     assert all(any(r["source"].startswith(s) for s in sources) for r in rows)
+    table = mark_names({"_about": ABOUT, "_sources": sources, "_groups": groups, "rows": rows}, previous,
+                       names_step.read_names(args.given_names) if args.given_names else None)
     with open(args.out, "w", encoding="utf-8") as f:
-        f.write(dump({"_about": ABOUT, "_sources": sources, "_groups": groups, "rows": rows}))
+        f.write(dump(table))
     print(f"archaisms in {len(tuga.archaic_words)}: to 1911 {len(to_1911)}, "
           f"AO1990 forms only {len({r['form'] for r in modern_only})}, "
           f"curated {len([a for a in tuga.archaic_words if a in curated_forms])}")
