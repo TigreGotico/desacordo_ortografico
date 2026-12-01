@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.55a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.55a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.54a1...0.3.55a1)
+
+**Merged pull requests:**
+
+- fix: mark the archaism rows that spell a given name [\#149](https://github.com/TigreGotico/desacordo_ortografico/pull/149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.54a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.54a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.53a1...0.3.54a1)
@@ -762,10 +770,6 @@
 ## [0.1.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.1a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.0a1...0.1.1a1)
-
-**Merged pull requests:**
-
-- fix: plurals of pt-PT/pt-BR duals convert like the singular [\#12](https://github.com/TigreGotico/desacordo_ortografico/pull/12) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.0a1) (2026-11-13)
 
