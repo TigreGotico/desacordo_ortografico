@@ -84,17 +84,17 @@ def test_a_name_the_volp_does_not_list_takes_the_volp_form(text, source, expecte
     assert convert(text, source, "ao1990-br") == expected
 
 
-@pytest.mark.parametrize("text, expected", [
-    ("Setor público cresce.", "Sector público cresce."),  # guard
-    ("o setor", "o sector"),  # guard
-    ("Cresceu. Setor novo.", "Cresceu. Sector novo."),  # guard
-    ("a\nSetor novo", "a\nSector novo"),  # guard
-    ("O COLETIVO FARRA ABRIU.", "O COLECTIVO FARRA ABRIU."),  # guard
-    ("O Coletivo Farra Abriu.", "O Colectivo Farra Abriu."),  # guard; no word in lowercase
+@pytest.mark.parametrize("text", [
+    "Setor público cresce.",
+    "o setor",
+    "Cresceu. Setor novo.",
+    "a\nSetor novo",
+    "O COLETIVO FARRA ABRIU.",
+    "O Coletivo Farra Abriu.",  # no word in lowercase
 ])
-def test_a_word_with_no_name_signal_takes_the_dual(text, expected):
+def test_a_word_with_no_name_signal_keeps_the_dual_as_written(text):
     """VOLP: setor (ô) s.m. | sector (ô) s.m.; coletivo adj. s.m. | colectivo adj. s.m."""
-    assert convert(text, "ao1990-pt", "ao1990-br") == expected
+    assert convert(text, "ao1990-pt", "ao1990-br") == text
 
 
 @pytest.mark.parametrize("text", [

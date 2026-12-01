@@ -54,11 +54,11 @@ def test_the_pt_br_dual_map_holds_the_pair(bare, full):
 
 @pytest.mark.parametrize("form, expected", [
     ("bissector", "bissector"),
-    ("bissetor", "bissector"),
+    ("bissetor", "bissetor"),
     ("fotelectricidade", "fotelectricidade"),
     ("idielectricidade", "idielectricidade"),
     ("dactilozóide", "dactilozoide"),
 ])
-def test_ao1990_br_writes_the_form_with_the_consonant(form, expected):
+def test_ao1990_br_keeps_the_written_form_of_a_dual(form, expected):
     assert convert(form, "br_1971", "ao1990-br") == expected
     assert convert(form, "br_1971", "ao1990-br", features=FEATURES - {"volp"}) == expected

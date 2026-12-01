@@ -45,13 +45,13 @@ def test_singular_adjective_takes_the_bare_form():
 
 @pytest.mark.parametrize("src, text, out", [
     ("pt_1973", "Os tecidos infectos.", "Os tecidos infectos."),
-    ("ao1990-br", "Os tecidos infetos.", "Os tecidos infectos."),
-    ("ao1990-br", "Os sinais intercetos.", "Os sinais interceptos."),
+    ("ao1990-br", "Os tecidos infetos.", "Os tecidos infetos."),
+    ("ao1990-br", "Os sinais intercetos.", "Os sinais intercetos."),
 ])
-def test_adjective_plural_still_takes_the_consonant(src, text, out):
+def test_adjective_plural_keeps_the_written_form(src, text, out):
     """VOP lemma 12090 "Plural infetos infetas ... variante AO : infecto" and lemma 191893
     "interceto - adjetivo ... Plural intercetos intercetas ... variante AO de : intercepto".
-    The plurals are no verb forms, so the dual step writes the form with the consonant."""
+    The plurals are no verb forms, and both forms are valid, so each stays as written."""
     assert convert(text, src, "ao1990-pt") == out
 
 

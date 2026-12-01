@@ -240,8 +240,9 @@ class OrthographyConverter:
                 if msg not in result.warnings:
                     result.warnings.append(msg)
 
-        # Base IV 1º c: where both forms of a dual cell are valid in the target variety,
-        # an AO1990 target writes the form with the consonant (sector, liquefacto). For
+        # Base IV 1º c: the dual cells and the VOLP give the form with the consonant of a
+        # word that the source writes with it (liquefacto). A word that the source writes
+        # bare, and that the target lists as written, stays (see choose_as_written). For
         # pt-BR the VOLP decides a word it holds before the tugalex dual cells do.
         if dst.era == Era.AO1990:
             br = dst.variant == Variant.BR
@@ -288,9 +289,15 @@ class OrthographyConverter:
                 dropped = drop(w)
                 return choose(dropped) or dropped
 
-            # a name keeps a form the VOLP lists and takes the VOLP form of any other
-            def choose_for_name(w: str) -> Optional[str]:
-                return None if w in self.lex.ao_br_volp_listed else pt_words.get(w) or volp.get(w)
+            # Base IV 1.º c) leaves a dual to the writer: the bare form of a VOLP dual or of
+            # a pt-PT dual cell stays (fato, setor), and so does a name that the VOLP lists.
+            # Any other word takes the VOLP form.
+            duals_as_written = self.lex.ao_br_volp_duals if br else self.lex.ao_pt_dual_full
+
+            def choose_as_written(w: str, name: bool) -> Optional[str]:
+                if w in (self.lex.ao_br_volp_listed if name else duals_as_written):
+                    return None
+                return pt_words.get(w) or volp.get(w)
 
             def choose_word(i: int, w: str) -> Optional[str]:
                 if kept[i]:
@@ -308,9 +315,11 @@ class OrthographyConverter:
                 # electroacústica -> eletroacústica)
                 if (solid := join(form)) != form:
                     form = choose(solid) or element(solid)
-                # a name gains no c or p from a dual: it has no more than the source wrote
-                if named[i] and sum(map(form.count, "cp")) > sum(map(written[i].lower().count, "cp")):
-                    form = join(choose_for_name(w) or "-".join(choose_for_name(p) or p for p in w.split("-")))
+                # a word gains no c, p or m (Base IV 2º, omnilingue) from a dual: it has no more than
+                # the source wrote
+                if sum(map(form.count, "cpm")) > sum(map(written[i].lower().count, "cpm")):
+                    form = join(choose_as_written(w, named[i]) or "-".join(
+                        choose_as_written(p, named[i]) or p for p in w.split("-")))
                 return form
 
             if volp or duals or "prefix-rs" in enabled:

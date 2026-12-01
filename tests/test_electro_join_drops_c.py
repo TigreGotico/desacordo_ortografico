@@ -37,7 +37,7 @@ def test_the_joined_form_matches_the_solid_word():
 
 @pytest.mark.parametrize("hyphenated, joined", [
     ("multi-sectorial", "multissectorial"),
-    ("multi-setorial", "multissectorial"),
+    ("multi-setorial", "multissetorial"),
     ("auto-intacto", "autointacto"),
 ])
 def test_a_joined_compound_keeps_a_c_the_solid_word_keeps(hyphenated, joined):

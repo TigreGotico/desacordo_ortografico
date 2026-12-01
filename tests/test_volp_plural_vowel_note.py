@@ -14,8 +14,10 @@ SOURCES = ("br_1971", "pt_1973", "ao1990-pt")
 
 @pytest.mark.parametrize("source", SOURCES)
 @pytest.mark.parametrize("plural, expected", [
-    # VOLP: afetuoso (ô) adj.; f. (ó); pl. (ó) | afectuoso (ô) adj.; f. (ó); pl. (ó)
-    ("afetuosos", "afectuosos"),
+    # VOLP: afetuoso (ô) adj.; f. (ó); pl. (ó) | afectuoso (ô) adj.; f. (ó); pl. (ó); both
+    # forms are valid, so the written form stays
+    ("afetuosos", "afetuosos"),
+    ("afectuosos", "afectuosos"),
     # VOLP: defectuoso (ô) adj.; f. (ó); pl. (ó); no defetuoso
     ("defetuosos", "defectuosos"),
     # VOLP: espetaculoso (ô) adj.; f. (ó); pl. (ó); no espectaculoso

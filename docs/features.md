@@ -162,7 +162,7 @@ These are steps that run once per conversion, not once per edge.
 | --- | --- | --- |
 | `silent-cp` | the regular plural of an AO1990 map word that drops a c/p (actos -> atos), and back | ao1990_pt, and every conversion to ao1990-pt |
 | `prefix-rs` | a listed prefix joins its second element (auto-regulável -> autorregulável) | every conversion to ao1990-pt, ao1990-br or br_1971 |
-| `volp` | the ABL VOLP form of each pt-BR word that `data/volp_ao1990_br.json` holds (fato -> facto) | every conversion to ao1990-br |
+| `volp` | the ABL VOLP form of each pt-BR word that `data/volp_ao1990_br.json` holds (cofactor -> cofator) | every conversion to ao1990-br |
 | `months` | month casing: a capital toward an older norm, lowercase toward AO1990 | every conversion |
 
 ## Long feature rules
@@ -203,7 +203,9 @@ At br_1971, a prefix that the 1943 Formulário does not list (46 5.º) joins bef
 
 ### `volp`
 
-The step gives each pt-BR word that `data/volp_ao1990_br.json` holds the form of the ABL VOLP (fato -> facto, aceção -> acepção). It runs on every conversion to ao1990-br.
+The step gives each pt-BR word that `data/volp_ao1990_br.json` holds the form of the ABL VOLP (cofactor -> cofator, aceção -> acepção). It runs on every conversion to ao1990-br.
+
+- Where the VOLP lists both forms of one word with no note on a reading ("fato s.m. | facto s.m."), the form that the source writes stays: fato stays fato and facto stays facto (AO1990 Base IV 1.º c).
 
 - A name inside a sentence keeps a form the VOLP lists (e Coletivo Farra).
 - Before a prefix joins, the VOLP decides each element (co-director -> codiretor).
