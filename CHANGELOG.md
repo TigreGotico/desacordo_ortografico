@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.5a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.5a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.4a1...0.5.5a1)
+
+**Merged pull requests:**
+
+- fix: keep fracturado and fracturada toward ao1990-br, as the dual verb fracturar [\#163](https://github.com/TigreGotico/desacordo_ortografico/pull/163) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.5.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.4a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.3a1...0.5.4a1)
+
+**Merged pull requests:**
+
+- fix: rebuild the Hub parallel set from the Hub file, and give fraturado for fracturado at ao1990-br [\#161](https://github.com/TigreGotico/desacordo_ortografico/pull/161) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.3a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.2a1...0.5.3a1)
@@ -731,10 +747,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.14a1...0.1.15a1)
 
-**Merged pull requests:**
-
-- fix: count a pre-1911 pattern only when the 1911 rules give a Portuguese word [\#22](https://github.com/TigreGotico/desacordo_ortografico/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.1.14a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.14a1) (2026-11-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.13a1...0.1.14a1)
@@ -754,10 +766,6 @@
 ## [0.1.12a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.12a1) (2026-11-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.11a2...0.1.12a1)
-
-**Merged pull requests:**
-
-- fix: drop a silent c/p only for words the AO1990 map lists [\#23](https://github.com/TigreGotico/desacordo_ortografico/pull/23) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.1.11a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.11a2) (2026-11-14)
 
