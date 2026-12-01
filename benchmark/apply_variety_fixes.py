@@ -169,14 +169,21 @@ def undecidable(rec, drops) -> bool:
                for t in _TOK.findall(rec["cells"][cell]))
 
 
-def main(paths):
+def fix_rows(rows):
+    """Fix the Brazilian cells of ``rows`` in place. Return the rows that the drops keep,
+    the number of fixed rows and the token counts."""
     table, drops, duals = load_table(), load_drops(), get_lexicon().ao_br_volp_duals
+    kept = [r for r in rows if not undecidable(r, drops)]
+    counts = Counter()
+    n_changed = sum(fix_row(r, table, counts, duals) for r in kept)
+    return kept, n_changed, counts
+
+
+def main(paths):
     for path in paths:
         with open(path, encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
-        kept = [r for r in rows if not undecidable(r, drops)]
-        counts = Counter()
-        n_changed = sum(fix_row(r, table, counts, duals) for r in kept)
+        kept, n_changed, counts = fix_rows(rows)
         with open(path, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in kept)
         print(f"{os.path.basename(path)}: rows in {len(rows)}, rows dropped {len(rows) - len(kept)}, "

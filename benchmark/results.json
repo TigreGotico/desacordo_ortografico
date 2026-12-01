@@ -2,8 +2,8 @@
   "corpus": "silver_corpus.jsonl",
   "n": 1329,
   "conversion": {
-    "overall_exact": 0.9577555627217027,
-    "overall_token": 0.9929249247533676,
+    "overall_exact": 0.9578630549285176,
+    "overall_token": 0.9929356739740491,
     "n_conversions": 9303,
     "by_pair": {
       "etymological->pt_1973": {
@@ -17,9 +17,9 @@
         "token_acc": 0.9988721649556864
       },
       "etymological->ao1990-br": {
-        "exact": 1210,
+        "exact": 1211,
         "n": 1329,
-        "token_acc": 0.9844116526396445
+        "token_acc": 0.9844868971844151
       },
       "pt_1973->ao1990-pt": {
         "exact": 1318,
@@ -45,7 +45,7 @@
     "by_feature": {
       "ch_k": 0.9788359788359788,
       "differential": 0.9628180039138943,
-      "digraph": 0.9683638161146811,
+      "digraph": 0.9688581314878892,
       "diphthong": 0.9793103448275862,
       "divergence": 0.9436345966958212,
       "dual": 0.9572901325478645,
@@ -53,7 +53,7 @@
       "hyphen_rs": 0.8441558441558441,
       "mn_ps": 1.0,
       "months": 0.9467787114845938,
-      "nasal": 0.9614424410540915,
+      "nasal": 0.9617198335644938,
       "silent_ct": 0.9471726190476191,
       "silent_pt": 0.9391534391534392,
       "trema": 0.9853479853479854

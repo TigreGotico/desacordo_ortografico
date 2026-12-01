@@ -7,6 +7,17 @@ card, and uploads the corpus with its card:
 
     python benchmark/publish_hf.py [--repo TigreGotico/desacordo_ortografico] [--private]
 
+``--from-hub REV --dry-run DIR`` rebuilds the parallel set from ``parallel.jsonl`` of the
+Hub at revision REV: it turns each row back into cells, runs ``apply_variety_fixes.py`` on
+the rows and flattens them again. It writes ``parallel.jsonl``, ``sisters.jsonl`` and the
+card to DIR, and the commit sha of REV to ``DIR/revisions.json``. It uploads nothing.
+``--upload --base DIR`` uploads the three files of DIR. It stops when the head of the repo
+is no longer the revision of the dry run, and the upload names that revision as the parent
+commit:
+
+    python benchmark/publish_hf.py --from-hub main --dry-run out/
+    python benchmark/publish_hf.py --upload --base out/
+
 ``--spelling`` builds the three spelling datasets from the spelling table
 ``desacordo_ortografico/data/spelling.json`` of this checkout: ``TigreGotico/archaisms_pt``,
 ``TigreGotico/AO1990_pt-PT`` and ``TigreGotico/AO1990_pt-BR``. Each file keeps the lines,
@@ -162,6 +173,63 @@ def flatten_parallel(rows):
             flat[n.replace("-", "_")] = r["cells"][n]
         out.append(flat)
     return out
+
+
+def unflatten_parallel(rows):
+    """The rows of a Hub ``parallel.jsonl`` with their norms back in ``cells``."""
+    return [{"id": r["id"], "source": r["source"], "features": r["features"],
+             "cells": {n: r[n.replace("-", "_")] for n in NORMS}} for r in rows]
+
+
+PARALLEL_FILES = ("parallel.jsonl", "sisters.jsonl", "README.md")
+
+
+def write_parallel(folder: str, parallel: list, sisters: list) -> None:
+    os.makedirs(folder, exist_ok=True)
+    for name, rows in (("parallel.jsonl", parallel), ("sisters.jsonl", sisters)):
+        with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+            f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as f:
+        f.write(CARD.replace("{N}", str(len(parallel))))
+
+
+def parallel_from_hub(repo: str, revision: str, out_dir: str) -> None:
+    """Rebuild the parallel set from the Hub file at ``revision`` with the variety fixes of
+    this checkout, and write it with the commit sha of ``revision`` to ``out_dir``."""
+    from huggingface_hub import HfApi, hf_hub_download
+
+    sys.path.insert(0, HERE)
+    import apply_variety_fixes
+
+    sha = HfApi().dataset_info(repo, revision=revision).sha
+    with open(hf_hub_download(repo, "parallel.jsonl", repo_type="dataset", revision=sha),
+              encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    kept, n_changed, counts = apply_variety_fixes.fix_rows(unflatten_parallel(rows))
+    write_parallel(out_dir, flatten_parallel(kept), _load("silver_sisters.jsonl"))
+    with open(os.path.join(out_dir, "revisions.json"), "w", encoding="utf-8") as f:
+        json.dump({repo: sha}, f, indent=2)
+        f.write("\n")
+    print(f"{repo}@{sha}: rows in {len(rows)}, rows out {len(kept)}, rows changed {n_changed}, "
+          f"tokens {dict(counts)} -> {out_dir}")
+
+
+def upload_parallel(api, repo: str, base: str) -> None:
+    """Upload the parallel dry run in ``base`` as it is, on the revision that it read."""
+    revision = _revisions(base).get(repo)
+    if not isinstance(revision, str) or not _SHA.fullmatch(revision):
+        sys.exit(f"publish_hf.py: {base}/revisions.json gives no commit sha for {repo}: {revision!r}")
+    for name in PARALLEL_FILES:
+        if not os.path.isfile(os.path.join(base, name)):
+            sys.exit(f"publish_hf.py: {base} has no {name}")
+    head = api.dataset_info(repo).sha
+    if head != revision:
+        sys.exit(f"publish_hf.py: the head of {repo} is {head}, not {revision}, the revision "
+                 "of the dry run. Make a new dry run and review it.")
+    api.upload_folder(folder_path=base, repo_id=repo, repo_type="dataset", parent_commit=revision,
+                      allow_patterns=list(PARALLEL_FILES),
+                      commit_message="Publish Portuguese orthographies parallel corpus")
+    print(f"published https://huggingface.co/datasets/{repo}")
 
 
 CARD = """---
@@ -511,17 +579,22 @@ def main():
     ap.add_argument("--spelling", action="store_true",
                     help="build the archaisms_pt, AO1990_pt-PT and AO1990_pt-BR datasets "
                          "from the spelling table")
+    ap.add_argument("--from-hub", metavar="REV",
+                    help="with --dry-run DIR: rebuild the parallel set from parallel.jsonl of "
+                         "the Hub at REV")
     ap.add_argument("--base", metavar="DIR",
                     help="with --spelling: read the file of each dataset from DIR/<dataset>/, "
-                         "not from the Hub")
+                         "not from the Hub; with --upload: the dry run to upload")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", metavar="DIR",
-                      help="with --spelling: write each dataset to DIR/<dataset>/ and upload nothing")
+                      help="write the datasets to DIR and upload nothing")
     mode.add_argument("--upload", action="store_true",
-                      help="with --spelling and --base DIR: upload the dry run in DIR")
+                      help="with --base DIR: upload the dry run in DIR")
     args = ap.parse_args()
 
     if args.spelling:
+        if args.from_hub:
+            ap.error("--from-hub goes without --spelling")
         if args.dry_run:
             write_spelling(args.dry_run, args.base)
             return
@@ -533,8 +606,20 @@ def main():
 
         upload_spelling(HfApi(), args.base)
         return
-    if args.dry_run or args.upload or args.base:
-        ap.error("--dry-run, --upload and --base go with --spelling")
+    if args.from_hub:
+        if not args.dry_run:
+            ap.error("--from-hub needs --dry-run DIR")
+        parallel_from_hub(args.repo, args.from_hub, args.dry_run)
+        return
+    if args.upload:
+        if not args.base:
+            ap.error("--upload needs --base DIR, the folder of a reviewed dry run")
+        from huggingface_hub import HfApi
+
+        upload_parallel(HfApi(), args.repo, args.base)
+        return
+    if args.dry_run or args.base:
+        ap.error("--dry-run needs --spelling or --from-hub REV, and --base needs --upload")
 
     from huggingface_hub import HfApi
 
@@ -542,15 +627,7 @@ def main():
     sisters = _load("silver_sisters.jsonl")
 
     with tempfile.TemporaryDirectory() as d:
-        with open(os.path.join(d, "parallel.jsonl"), "w", encoding="utf-8") as f:
-            for r in parallel:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        with open(os.path.join(d, "sisters.jsonl"), "w", encoding="utf-8") as f:
-            for r in sisters:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        with open(os.path.join(d, "README.md"), "w", encoding="utf-8") as f:
-            f.write(CARD.replace("{N}", str(len(parallel))))
-
+        write_parallel(d, parallel, sisters)
         _upload(HfApi(), args.repo, d, args.private,
                 "Publish Portuguese orthographies parallel corpus")
     print(f"published {len(parallel)} parallel + {len(sisters)} sister rows to "
