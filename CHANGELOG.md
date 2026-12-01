@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.3a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.2a1...0.5.3a1)
+
+**Merged pull requests:**
+
+- fix: credit only the VOLP pair of an ao1990-br dual in the benchmark [\#160](https://github.com/TigreGotico/desacordo_ortografico/pull/160) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.2a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.1a1...0.5.2a1)
@@ -770,10 +778,6 @@
 ## [0.1.9a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.9a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.8a1...0.1.9a1)
-
-**Merged pull requests:**
-
-- fix: 1911 writes the Greek ch of \[k\] as c before r, l, n or th [\#21](https://github.com/TigreGotico/desacordo_ortografico/pull/21) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.8a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.8a1) (2026-11-13)
 
