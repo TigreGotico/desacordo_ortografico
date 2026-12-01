@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.53a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.53a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.52a1...0.3.53a1)
+
+**Merged pull requests:**
+
+- fix: keep the plural and compounds of a listed foreign word [\#147](https://github.com/TigreGotico/desacordo_ortografico/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.52a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.52a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.51a1...0.3.52a1)
@@ -762,10 +770,6 @@
 ## [0.0.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.3a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.2a1...0.0.3a1)
-
-**Merged pull requests:**
-
-- fix: conversion toward AO1990 never capitalises a month [\#10](https://github.com/TigreGotico/desacordo_ortografico/pull/10) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.2a1) (2026-11-13)
 
