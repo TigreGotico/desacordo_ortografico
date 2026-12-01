@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.56a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.56a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.55a1...0.3.56a1)
+
+**Merged pull requests:**
+
+- fix: keep the name markers when the spelling table is rebuilt [\#152](https://github.com/TigreGotico/desacordo_ortografico/pull/152) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.55a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.55a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.54a1...0.3.55a1)
@@ -738,10 +746,6 @@
 ## [0.1.5a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.5a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.4a1...0.1.5a1)
-
-**Merged pull requests:**
-
-- fix: the 1911 accent guess reads POS tags and the determiner [\#13](https://github.com/TigreGotico/desacordo_ortografico/pull/13) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.4a1) (2026-11-13)
 
