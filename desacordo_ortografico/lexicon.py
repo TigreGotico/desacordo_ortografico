@@ -782,7 +782,8 @@ def _plural(word: str) -> Optional[str]:
     caráter make caracteres and carateres (Base IV 1º c names that pair), and the
     adjectives dactilar and datilar take -es (Aulete, datilar: "adj. || dactilar"); -ção makes
     -ções; -al makes -ais; -vel and the unstressed -il of táctil make -eis (Priberam,
-    táctil: "Plural: táteis. Plural: tácteis"). ``None`` for any other form: the
+    táctil: "Plural: táteis. Plural: tácteis"); a compound of região makes -regiões
+    (Priberam, eurorregional: "reúne regiões"). ``None`` for any other form: the
     verbs and the adverbs in -mente."""
     if word in ("carácter", "caráter"):
         return deaccent(word) + "es"
@@ -790,6 +791,8 @@ def _plural(word: str) -> Optional[str]:
         return word + "es"
     if word.endswith("ção"):
         return word[:-3] + "ções"
+    if word.endswith("região"):
+        return word[:-2] + "ões"
     if word.endswith(("a", "e", "o")) and not word.endswith(("ão", "mente")):
         return word + "s"
     if word.endswith(("or", "z")):
@@ -801,16 +804,22 @@ def _plural(word: str) -> Optional[str]:
     return None
 
 
+def _joined(word: str) -> Tuple[str, str]:
+    """``word`` joined as written, and joined with the r or s after a hyphen doubled."""
+    return word.replace("-", ""), word.replace("-r", "rr").replace("-s", "ss").replace("-", "")
+
+
 def _with_plurals(rows: Dict[str, str]) -> Dict[str, str]:
     """``rows`` and the plural (``_plural``) of each row that only joins a hyphenated
-    compound or drops an accent (pára-quedista -> paraquedista, pêra -> pera). A row
-    that drops a consonant is left out: a dual spelling is valid in the other variety,
-    and the dual cells decide its plural. A locution (fim de semana) is left out too."""
+    compound or drops an accent (pára-quedista -> paraquedista, pêra -> pera). A join
+    may double the r or s of the second element (euro-região -> eurorregião, AO1990
+    Base XVI 2.º a). A row that drops a consonant is left out: a dual spelling is valid
+    in the other variety, and the dual cells decide its plural. A locution (fim de semana) is left out too."""
     out = dict(rows)
     for old, new in rows.items():
         plural = _plural(old), _plural(new)
         if (None not in plural and old != new
-                and deaccent(old).replace("-", "") == deaccent(new).replace("-", "")):
+                and deaccent(new).replace("-", "") in _joined(deaccent(old))):
             out.setdefault(*plural)
     return out
 
