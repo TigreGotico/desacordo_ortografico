@@ -8,15 +8,24 @@ wrote. The silver selection of test_modern_text_unchanged.py holds only rows who
 cell equals the AO1990 cell, and the AO1990 cell of a dual writes the c/p form, so those
 rows fall out. This file pins each bare form.
 
-pt-BR, each form its own entry of the VOLP (ABL): "fato s.m." and "facto s.m."; "ótimo adj.
-s.m. interj." and "óptimo adj. s.m. interj."; "contato s.m." and "contacto s.m."; "setor (ô)
-s.m." and "sector (ô) s.m."; "eletrônico adj." and "electrônico adj.".
+pt-BR, each form its own entry of the VOLP (ABL), saved in Papers under
+Languages/Portuguese/Orthography and Dictionaries/:
+"fato s.m." (abl-volp-fato-query.json) and "facto s.m." (abl-volp-facto-query.json);
+"ótimo adj. s.m. interj." (abl-volp-otimo-query.json) and "óptimo adj. s.m. interj."
+(abl-volp-optimo-query.json); "contato s.m." (abl-volp-contato-query.json) and "contacto s.m."
+(abl-volp-contacto-query.json); "setor (ô) s.m." (abl-volp-setor-query.json) and "sector (ô)
+s.m." (abl-volp-sector-query.json); "eletrônico adj." (abl-volp-eletronico-query.json) and
+"electrônico adj." (abl-volp-electronico-query.json).
 
-pt-PT, the VOP (Portal da Língua Portuguesa): lemma 117204 "setor - nome masculino ...
-variante AO : sector" and lemma 47603 "sector ... variante AO de : setor"; lemma 87085
-"caráter - nome masculino ... variante AO : carácter ( Portugal)" and lemma 48215 "carácter";
-lemma 35619 "acupuntura - nome feminino ... variante AO : acupunctura" and lemma 106786
-"acupunctura ... variante AO de : acupuntura".
+pt-PT, the VOP (Portal da Língua Portuguesa), same folder:
+lemma 117204 "setor - nome masculino ... variante AO : sector"
+(portal-vop_setor-PT_lemma117204.html) and lemma 47603 "sector ... variante AO de : setor"
+(portal-vop_sector-PT_lemma47603.html); lemma 87085 "caráter - nome masculino ... variante
+AO : carácter ( Portugal)" (portal-vop_carater-PT_lemma87085.html) and lemma 48215 "carácter -
+nome masculino ... plural caracteres ... variante AO de : caráter"
+(portal-vop_caracter-PT_lemma48215.html); lemma 35619 "acupuntura - nome feminino ...
+variante AO : acupunctura" (portal-vop_acupuntura-PT_lemma35619.html) and lemma 106786
+"acupunctura ... variante AO de : acupuntura" (portal-vop_acupunctura-PT_lemma106786.html).
 
 With every feature, the volp step writes the c/p form of a dual by a preference for the
 consonant. A form that the vocabulary records as valid in the source should stay as written
