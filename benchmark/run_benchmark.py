@@ -82,24 +82,23 @@ def _dual_pairs():
     """Per AO1990 target, the set of {bare, full} pairs of the duals that AO1990 Base IV
     1.º c) leaves to the writer: the VOLP duals for ao1990-br, the pt-PT map for ao1990-pt."""
     lex = get_lexicon()
-    br = {frozenset((bare, bare[:i] + c + bare[i:])) for bare in lex.ao_br_volp_duals
-          for i in range(len(bare)) for c in "cp"}
-    br |= {frozenset((bare, lex.ao_br_volp[bare])) for bare in lex.ao_br_volp_duals
-           if bare in lex.ao_br_volp}
+    br = {frozenset((bare, lex.ao_br_volp[bare])) for bare in lex.ao_br_volp_duals
+          if bare in lex.ao_br_volp}
     pt = {frozenset(pair) for pair in lex.ao_pt_dual_full.items()}
     return {"ao1990-br": br, "ao1990-pt": pt}
 
 
 DUAL_PAIRS = _dual_pairs()
+PUNCT = ".,;:!?«»\"'()"
 
 
 def _same_token(pred, silver, dst):
     """True when the tokens are equal or are the two forms of one dual of ``dst``."""
     if pred == silver:
         return True
-    a, b = pred.strip(".,;:!?«»\"'()").lower(), silver.strip(".,;:!?«»\"'()").lower()
-    return frozenset((a, b)) in DUAL_PAIRS.get(dst, ()) and \
-        pred.replace(a, "", 1).lower() == silver.replace(b, "", 1).lower()
+    a, b = pred.strip(PUNCT), silver.strip(PUNCT)
+    return frozenset((a.lower(), b.lower())) in DUAL_PAIRS.get(dst, ()) and \
+        pred.replace(a, "", 1) == silver.replace(b, "", 1)
 
 
 def _same(pred, silver, dst):
