@@ -37,15 +37,15 @@
     "nêles": "neles",
     "enfêrmo": "enfermo",
     "enfêrma": "enferma",
-    "enfêrmas": "enfermas"
+    "enfêrmas": "enfermas",
+    "colhêr": "colher"
   },
-  "_forward_only_note": "Lei 5.765/1971 is the source for the forward drop, not word frequency. In the UD Portuguese treebanks (Bosque 036da549f7, CINTIL d586aabf10, DANTEStocks a3646810b3, GSD 58dccb5704, PetroGold a26c97c050, Porttinari 36e089fdf0, PUD c36ff67350), fora is an adverb 336 times and a preposition 7 times, against 30 uses as a form of ser; corte is a masculine noun 38 times, against 9 feminine nouns; deveras is an adverb twice and never a verb; colher is a verb 6 times and never a noun. Lei 5.765/1971, Art. 1.º abolishes the circumflex on all of them (only pôde stays), so the forward pass drops it. The backward pass does not read this map, so the bare form stays bare at br_1943. Formulário Ortográfico de 1943, 14.ª: \"acêrto (s.m.) e acerto (v.); [...] côrte, côrtes (s.f.) e corte, cortes (v.); [...] devêras (v.) e deveras (adv.); [...] fôra (v.) e fora (adv. interj. ou s.m.)\"; OBSERVAÇÃO 2.ª: \"colhêr e colhêres, formas do infinito e do futuro do conjuntivo do verbo colhêr, recebem acento circunflexo para se diferençarem dos homógrafos heterofônicos colher e colheres, substantivos femininos que se proferem com e aberto\".",
+  "_forward_only_note": "Lei 5.765/1971 is the source for the forward drop, not word frequency. In the UD Portuguese treebanks (Bosque 036da549f7, CINTIL d586aabf10, DANTEStocks a3646810b3, GSD 58dccb5704, PetroGold a26c97c050, Porttinari 36e089fdf0, PUD c36ff67350), fora is an adverb 336 times and a preposition 7 times, against 30 uses as a form of ser; corte is a masculine noun 38 times, against 9 feminine nouns; deveras is an adverb twice and never a verb; colheres is a noun once and never a verb. Bare colher is a verb 6 times and never a noun, so colhêr is a differential row and the backward pass restores the verb. Lei 5.765/1971, Art. 1.º abolishes the circumflex on all of them (only pôde stays), so the forward pass drops it. The backward pass does not read this map, so the bare form stays bare at br_1943. Formulário Ortográfico de 1943, 14.ª: \"acêrto (s.m.) e acerto (v.); [...] côrte, côrtes (s.f.) e corte, cortes (v.); [...] devêras (v.) e deveras (adv.); [...] fôra (v.) e fora (adv. interj. ou s.m.)\"; OBSERVAÇÃO 2.ª: \"colhêr e colhêres, formas do infinito e do futuro do conjuntivo do verbo colhêr, recebem acento circunflexo para se diferençarem dos homógrafos heterofônicos colher e colheres, substantivos femininos que se proferem com e aberto\".",
   "forward_only": {
     "acêrto": "acerto",
     "côrte": "corte",
     "côrtes": "cortes",
     "devêras": "deveras",
-    "colhêr": "colher",
     "colhêres": "colheres",
     "fôra": "fora"
   },
