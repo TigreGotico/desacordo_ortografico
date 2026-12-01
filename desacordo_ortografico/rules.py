@@ -121,7 +121,10 @@ its own stress, Base XV 1º: "cujos elementos [...] constituem uma unidade sinta
 semântica e mantêm acento próprio". The oxytone parts of rói-rói and
 ascídia-de-anéis-brancos keep their accent. Base IX 2º a) gives the acute before -l, -n,
 -r, -x and -ps to "as vogais abertas grafadas a, e, o e ainda i ou u" and names no
-diphthong, so the text has no exception for destróier.
+diphthong. The vocabularies keep the accent on the diphthong of a paroxytone in -r: the ABL
+VOLP lists "destróier s.m." and "gêiser s.m." (a search for "géiser" returns it), and the
+ABL Pequeno Vocabulário of 1943 lists "destróier, s. m.: adapt. do ingl. destroyer" (scan
+page 522). So a paroxytone in -l, -n, -r, -x or -ps keeps the accent of its diphthong.
 
 The words that no rule reaches are rows of the spelling table (quási, tam, teem, and
 scetro, which 1945 Base VI writes ceptro), each with its clause. The rows apply to each
@@ -257,9 +260,14 @@ def lookup_with_plural(word: str, table: Mapping[str, str]) -> Optional[str]:
 #: -sses, -sse, -ssemos, -sseis, -ssem, and future subjunctive -r, -res, -r, -rmos, -rdes,
 #: -rem (p. 406); future cantarei, cantarás, cantará, cantaremos, cantareis, cantarão and
 #: conditional cantaria, cantarias, cantaria, cantaríamos, cantaríeis, cantariam (p. 407);
-#: personal infinitive (pp. 407-408); gerund canta-ndo and participle canta-do (p. 408).
+#: personal infinitive (pp. 407-408); gerund canta-ndo and participle canta-do (p. 408). The
+#: first person plural of the preterite in -ámos is the European form: Acordo Ortográfico de
+#: 1945, Base 17, "Assinala-se com o acento agudo, nos verbos regulares da primeira
+#: conjugação, a terminação da primeira pessoa do plural do pretérito perfeito do indicativo:
+#: amámos, louvámos, etc., e não amamos, louvamos, etc."; AO1990 Base IX 4 keeps it optional.
+#: The VOP prints "adotamos / adotámos" (lemma 47917) and "detetamos / detetámos" (145642).
 _AR_ENDINGS = frozenset({
-    "o", "as", "a", "amos", "ais", "am",
+    "o", "as", "a", "amos", "ámos", "ais", "am",
     "ei", "aste", "ou", "astes", "aram",
     "ava", "avas", "ávamos", "áveis", "avam",
     "ara", "aras", "áramos", "áreis",
@@ -402,7 +410,7 @@ def is_foreign_spelling(word: str) -> bool:
 _GEMINATE_RE = re.compile(r"([bcdfgjlmnpqtvz])\1")
 
 
-def reform_1911_geminates(word: str, wordset=None) -> str:
+def reform_1911_geminates(word: str, wordset=None, kept=()) -> str:
     """Reduce a doubled consonant to a single one, the way 1911 did.
 
     Etymological geminates (anno, commando, collectiva, sufficiente) collapse, but the
@@ -410,9 +418,11 @@ def reform_1911_geminates(word: str, wordset=None) -> str:
     from the character class. ``mm``/``nn`` also survive in a few modern PT words
     (connosco, comummente), so when a word list is supplied a word already in it is left
     untouched. Applied as a rule fallback so inflections the lexicon omits are handled.
-    One-way.
+    A word in ``kept`` is a 1945 form and stays: the 1945 Acordo (Base VI 3.º) keeps the
+    mute c of ``cc`` after a, e, o (accionista, coleccionar, seccionar), so the pre-AO1990
+    forms of the AO1990 map are passed here. One-way.
     """
-    if wordset is not None and word in wordset:
+    if word in kept or (wordset is not None and word in wordset):
         return word
     return _GEMINATE_RE.sub(r"\1", word)
 
@@ -755,6 +765,8 @@ def ao1990_drop_accents(word: str) -> str:
 
 
 _RE_OPEN_DIPHTHONG = re.compile("([éó])i")
+# Base IX 2º a) endings: the paroxytone keeps the accent of its diphthong.
+_RE_IX_2A_END = re.compile("(?:[lnrx]|ps)$", re.IGNORECASE)
 _RE_VOWEL_RUN = re.compile("[%s]+" % _VOWELS)
 # the post-tonic endings that Base XI 1º b) reads as two syllables
 _RE_RISING_END = re.compile("(?:ea|eo|ia|ie|io|oa|ua|uo)s?$")
@@ -767,7 +779,8 @@ def ao1990_drop_diphthong_accent(word: str) -> str:
     def drop(part: str) -> str:
         def bare(m: re.Match) -> str:
             tail = part[m.end():]
-            if len(_RE_VOWEL_RUN.findall(tail)) != 1 or _RE_RISING_END.search(tail):
+            if (len(_RE_VOWEL_RUN.findall(tail)) != 1 or _RE_RISING_END.search(tail)
+                    or _RE_IX_2A_END.search(tail)):
                 return m.group(0)
             return {"é": "e", "ó": "o"}[m.group(1)] + "i"
 

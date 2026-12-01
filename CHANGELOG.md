@@ -1,5 +1,219 @@
 # Changelog
 
+## [0.5.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.4.0a1...0.5.0a1)
+
+**Merged pull requests:**
+
+- feat: export the pt-BR respell IR fragments [\#157](https://github.com/TigreGotico/desacordo_ortografico/pull/157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.4.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.4.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.58a1...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: export the pt\_1973 to ao1990-pt respell IR fragment [\#156](https://github.com/TigreGotico/desacordo_ortografico/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.58a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.58a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.57a1...0.3.58a1)
+
+**Merged pull requests:**
+
+- fix: plural of joined compounds that double r or s \(eurorregiões\) [\#155](https://github.com/TigreGotico/desacordo_ortografico/pull/155) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.57a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.57a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.56a1...0.3.57a1)
+
+**Merged pull requests:**
+
+- fix: maintain the spelling table by hand and drop its tugalex build [\#154](https://github.com/TigreGotico/desacordo_ortografico/pull/154) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.56a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.56a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.55a1...0.3.56a1)
+
+**Merged pull requests:**
+
+- fix: keep the name markers when the spelling table is rebuilt [\#152](https://github.com/TigreGotico/desacordo_ortografico/pull/152) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.55a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.55a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.54a1...0.3.55a1)
+
+**Merged pull requests:**
+
+- fix: mark the archaism rows that spell a given name [\#149](https://github.com/TigreGotico/desacordo_ortografico/pull/149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.54a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.54a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.53a1...0.3.54a1)
+
+**Merged pull requests:**
+
+- fix: restore the verb colhêr for bare colher toward br\_1943 [\#148](https://github.com/TigreGotico/desacordo_ortografico/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.53a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.53a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.52a1...0.3.53a1)
+
+**Merged pull requests:**
+
+- fix: keep the plural and compounds of a listed foreign word [\#147](https://github.com/TigreGotico/desacordo_ortografico/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.52a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.52a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.51a1...0.3.52a1)
+
+**Merged pull requests:**
+
+- fix: keep the 1945 mute c of cc toward pt\_1973 [\#145](https://github.com/TigreGotico/desacordo_ortografico/pull/145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.51a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.51a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.50a1...0.3.51a1)
+
+## [0.3.50a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.50a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.49a1...0.3.50a1)
+
+**Merged pull requests:**
+
+- fix: backward passes drop the 1943 circumflex of eles, deles, neles, aqueles [\#144](https://github.com/TigreGotico/desacordo_ortografico/pull/144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the mute c or p from ao1990-br to ao1990-pt [\#143](https://github.com/TigreGotico/desacordo_ortografico/pull/143) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.49a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.49a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.48a1...0.3.49a1)
+
+**Merged pull requests:**
+
+- fix: join euro-região at pt-PT AO1990 [\#142](https://github.com/TigreGotico/desacordo_ortografico/pull/142) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.48a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.48a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.47a1...0.3.48a1)
+
+**Merged pull requests:**
+
+- fix: keep the diphthong accent of paroxytones in -r \(géiser\) [\#141](https://github.com/TigreGotico/desacordo_ortografico/pull/141) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.47a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.47a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a6...0.3.47a1)
+
+**Merged pull requests:**
+
+- fix: backward passes drop the 1943 circumflex of ele, dele, nele, aquele [\#139](https://github.com/TigreGotico/desacordo_ortografico/pull/139) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.46a6](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a6) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a5...0.3.46a6)
+
+**Merged pull requests:**
+
+- ci: check the docs standard on each pull request [\#137](https://github.com/TigreGotico/desacordo_ortografico/pull/137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.46a5](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a5) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a4...0.3.46a5)
+
+**Merged pull requests:**
+
+- docs: link the demo Space from the README [\#136](https://github.com/TigreGotico/desacordo_ortografico/pull/136) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.46a4](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a4) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a3...0.3.46a4)
+
+## [0.3.46a3](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a3) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a2...0.3.46a3)
+
+**Merged pull requests:**
+
+- refactor: round 1 [\#135](https://github.com/TigreGotico/desacordo_ortografico/pull/135) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: short README [\#134](https://github.com/TigreGotico/desacordo_ortografico/pull/134) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.46a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a2) (2026-11-26)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.46a1...0.3.46a2)
+
+**Merged pull requests:**
+
+- test: strict xfails fail only on their assertion [\#133](https://github.com/TigreGotico/desacordo_ortografico/pull/133) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.46a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.46a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.45a1...0.3.46a1)
+
+**Merged pull requests:**
+
+- fix: cite corpus counts in the forward-only note \(\#129\) [\#131](https://github.com/TigreGotico/desacordo_ortografico/pull/131) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.45a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.45a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.44a1...0.3.45a1)
+
+## [0.3.44a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.44a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.43a1...0.3.44a1)
+
+## [0.3.43a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.43a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.42a1...0.3.43a1)
+
+## [0.3.42a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.42a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.41a1...0.3.42a1)
+
+## [0.3.41a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.41a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.40a3...0.3.41a1)
+
+**Merged pull requests:**
+
+- fix: keep apartheid, affaire, hall and byte as written under the 1911 rules [\#124](https://github.com/TigreGotico/desacordo_ortografico/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: write este, esse, toda, todo, fez, sobre and governo bare at etymological [\#123](https://github.com/TigreGotico/desacordo_ortografico/pull/123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the 1971 circumflex of acêrto, côrte, devêras, colhêr and fôra toward br\_1971 [\#122](https://github.com/TigreGotico/desacordo_ortografico/pull/122) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.40a3](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.40a3) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.40a2...0.3.40a3)
+
+**Merged pull requests:**
+
+- fix: keep destróier, leave French spellings out of archaisms\_pt, correct the comnosco note [\#121](https://github.com/TigreGotico/desacordo_ortografico/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.40a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.40a2) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.40a1...0.3.40a2)
+
+**Merged pull requests:**
+
+- fix: join euro-região at pt-BR AO1990 [\#120](https://github.com/TigreGotico/desacordo_ortografico/pull/120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: strict xfail for \#114 \(1911-geminates drops the mute c of accionistas\) [\#119](https://github.com/TigreGotico/desacordo_ortografico/pull/119) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: strict xfail for \#113 \(ao1990-br to ao1990-pt keeps mute c/p\) [\#118](https://github.com/TigreGotico/desacordo_ortografico/pull/118) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.40a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.40a1) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.39a4...0.3.40a1)
+
+**Merged pull requests:**
+
+- fix: convert the -ámos preterite, keep retratar, keep decepcionada toward pt-BR [\#117](https://github.com/TigreGotico/desacordo_ortografico/pull/117) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.3.39a4](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.39a4) (2026-11-25)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.39a3...0.3.39a4)
+
+**Merged pull requests:**
+
+- docs: add a features page, a feature chart and real command output [\#112](https://github.com/TigreGotico/desacordo_ortografico/pull/112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.39a3](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.39a3) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.39a2...0.3.39a3)
@@ -337,25 +551,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.2a1...0.3.3a1)
 
-**Merged pull requests:**
-
-- fix: keep the trema in derivatives of foreign names [\#8](https://github.com/TigreGotico/desacordo_ortografico/pull/8) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.3.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.2a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.1a2...0.3.2a1)
 
-**Merged pull requests:**
-
-- fix: 1911 rule fallbacks leave loanwords and foreign names alone [\#6](https://github.com/TigreGotico/desacordo_ortografico/pull/6) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.3.1a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.1a2) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.1a1...0.3.1a2)
-
-**Merged pull requests:**
-
-- chore: Configure Renovate [\#3](https://github.com/TigreGotico/desacordo_ortografico/pull/3) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [0.3.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.1a1) (2026-11-15)
 
@@ -537,17 +739,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.10a1...0.1.11a1)
 
-**Merged pull requests:**
-
-- fix: write the c/p form of a dual cell toward its AO1990 variety [\#5](https://github.com/TigreGotico/desacordo_ortografico/pull/5) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.10a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.10a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.9a1...0.1.10a1)
-
-**Merged pull requests:**
-
-- fix: leave acronyms in mixed-case text as written [\#11](https://github.com/TigreGotico/desacordo_ortografico/pull/11) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.9a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.9a1) (2026-11-13)
 
@@ -585,74 +779,37 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.4a1...0.1.5a1)
 
-**Merged pull requests:**
-
-- fix: the 1911 accent guess reads POS tags and the determiner [\#13](https://github.com/TigreGotico/desacordo_ortografico/pull/13) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.4a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.3a1...0.1.4a1)
-
-**Merged pull requests:**
-
-- fix: AO1990 pelo, pela and para stay as written in older norms [\#17](https://github.com/TigreGotico/desacordo_ortografico/pull/17) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.3a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.2a1...0.1.3a1)
 
-**Merged pull requests:**
-
-- fix: a word with an inner capital stays as written [\#15](https://github.com/TigreGotico/desacordo_ortografico/pull/15) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.2a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.1a1...0.1.2a1)
-
-**Merged pull requests:**
-
-- fix: a month in capitals keeps its capitals [\#14](https://github.com/TigreGotico/desacordo_ortografico/pull/14) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.1a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.0a1...0.1.1a1)
 
-**Merged pull requests:**
-
-- fix: plurals of pt-PT/pt-BR duals convert like the singular [\#12](https://github.com/TigreGotico/desacordo_ortografico/pull/12) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.0a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.3a1...0.1.0a1)
-
-**Merged pull requests:**
-
-- feat: features allowlist for convert [\#4](https://github.com/TigreGotico/desacordo_ortografico/pull/4) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.0.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.3a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.2a1...0.0.3a1)
 
-**Merged pull requests:**
-
-- fix: conversion toward AO1990 never capitalises a month [\#10](https://github.com/TigreGotico/desacordo_ortografico/pull/10) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.0.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.2a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.0.1a2...0.0.2a1)
 
-**Merged pull requests:**
-
-- fix: prefix r/s doubles only before a vowel [\#7](https://github.com/TigreGotico/desacordo_ortografico/pull/7) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.0.1a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.0.1a2) (2026-07-30)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/abb8f2173ff452c3bbd24ff97593ff3160105479...0.0.1a2)
-
-**Merged pull requests:**
-
-- docs: rewrite README in Simplified Technical English [\#2](https://github.com/TigreGotico/desacordo_ortografico/pull/2) ([JarbasAl](https://github.com/JarbasAl))
-- feat: detect and convert between Portuguese orthographies [\#1](https://github.com/TigreGotico/desacordo_ortografico/pull/1) ([JarbasAl](https://github.com/JarbasAl))
 
 
 

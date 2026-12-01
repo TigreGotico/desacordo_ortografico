@@ -133,7 +133,6 @@ class OrthographyConverter:
         self._edges = self._build_edges()
         self._valid_verbs: Dict[str, Dict[str, str]] = {}
 
-    # -------------------------------------------------------------- public API
     def convert(
         self,
         text: str,
@@ -400,19 +399,25 @@ class OrthographyConverter:
             return w if pt in lex.ao_pt_new2old else pt
 
         # -- 1911: the word maps first; the rules are a fallback for other words. They
-        #    leave a loanword or a foreign name alone (rules.is_foreign_spelling). 1911
+        #    leave a loanword or a foreign name alone (rules.is_foreign_spelling), and the foreign
+        #    words that the VOP or the VOLP lists (data/foreign_words.json), with their -s
+        #    plurals and the compounds they form. 1911
         #    also introduced graphic accents the rules can't derive; convert() restores
         #    them after this pass, from the word list and the context (fosforo -> fósforo).
+        # the 1945 forms that keep a mute consonant; a pt-PT dual cell is left out, because
+        # the 1911 -> 1943 edge does not drop its consonant (perfeccionista)
+        kept_1945 = lex.ao_pt_old2new.keys() - lex.ao_pt_dual_forms
         reform_1911 = _Edge(
             _Pass(
                 steps=[
                     ("1911-digraphs", rules.reform_1911_digraphs),
-                    ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset)),
+                    ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset, kept_1945)),
                 ],
                 table=lex.reform1911_forward, table_feature=word_map_1911, plurals=True,
-                skip=rules.is_foreign_spelling,
+                skip=lambda w: rules.is_foreign_spelling(w) or lex.is_listed_foreign(w),
             ),
-            _Pass(table=lex.reform1911_new2old, table_feature=word_map_1911),
+            _Pass(steps=[("1911-word-map", lambda w: rules.per_segment(w, get(lex.etymological_bare_backward)))],
+                  table=lex.reform1911_new2old, table_feature=word_map_1911),
             reversible_backward=False,
             note="1911 digraph simplification (ph/th/y) cannot be reversed by rule",
         )
@@ -464,6 +469,7 @@ class OrthographyConverter:
                 ("nasal-vowel", rules.nasal_vowel_to_br),
             ]),
             _Pass(steps=[
+                ("post-1911-word-map", lambda w: rules.per_segment(w, get(lex.reform1911_bare_backward))),
                 ("ptbr-divergence", ptbr_before_ao1990),
                 ("base-iv", ar_step(lex.base_iv_drop_reverse)),
                 ("nasal-vowel", rules.nasal_vowel_to_pt),
@@ -490,9 +496,9 @@ class OrthographyConverter:
         #    palavras homógrafas de outras em que são abertas a letra e e a letra o,
         #    exceção feita da forma pôde, que se acentuará por oposição a pode". The
         #    table lists words with that accent in the 1943 Formulário (14.ª). Its
-        #    inverse is the backward map, so a word whose bare form is the more frequent
-        #    reading (corte, deveras, colher) has no row. The law abolishes the accent on
-        #    the word, so each part of a hyphenated form loses it (fêz-se -> fez-se).
+        #    inverse is the backward map, except for the forward-only rows (corte, deveras, colheres): they drop the
+        #    accent and never restore it. The law abolishes the accent on the word, so each
+        #    part of a hyphenated form loses it (fêz-se -> fez-se).
         accent_1971 = _Edge(
             _Pass(steps=[
                 ("differential-1971",
@@ -567,9 +573,14 @@ class OrthographyConverter:
             _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_br)],
                   table=lex.divergence_pt2br, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_pt2br), verb_feature=lambda _w, _form: "ptbr-divergence"),
-            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt)],
+            # a VOLP dual form with the c or p (óptimo, colectivo) drops it where the
+            # European norm does not say it (Base IV 1.º b), as from pt_1973
+            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt),
+                         ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset))],
                   table=lex.divergence_br2pt, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_br2pt), verb_feature=lambda _w, _form: "ptbr-divergence"),
+            reversible_backward=False,
+            note="a dropped c or p is not restored toward pt-BR",
         )
 
         return {

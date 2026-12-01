@@ -16,8 +16,8 @@ comes from. The table's ``_about`` says where a 1911 value differs from the 1911
 dual AO1990 cell joins its two forms with ``|``. ``curated`` is true for the 1911 pairs that the
 backward 1911 pass inverts and that detect() weighs double. A pre-1911 form whose 1911
 form no source decides has rows for its AO1990 forms only: detect() reads it as
-evidence, and convert() does not read it. ``tools/build_spelling_table.py`` built the
-table from the tugalex archaisms and AO1990 lists.
+evidence, and convert() does not read it. The table is maintained by hand in this
+repository, and the ``source`` of each row gives its provenance.
 
 ``tugalex`` supplies the word list. It is a hard dependency: without it, :attr:`Lexicon.wordset`
 and so every ``convert()`` raise.
@@ -79,8 +79,11 @@ def _letters(word: str) -> str:
 #: (contracted), retrato (a portrait) beside retracto (a retraction), trato (from tratar,
 #: maus tratos) beside tracto (a tract). Priberam gives corretor (a broker) as its own word
 #: beside corrector (one who corrects), edital and retor (a teacher of rhetoric) with one
-#: spelling, and rector as the old form of reitor.
-_CP_HOMOGRAPHS = frozenset({"contrato", "retrato", "trato", "corretor", "edital", "retor"})
+#: spelling, and rector as the old form of reitor. The verb retratar (Priberam: "Fazer o
+#: retrato de", beside retratar "Tornar a tratar" and the retract sense, "Grafia anterior ao
+#: Acordo Ortográfico de 1990: retractar") is the portray sense in the frequent reading, and
+#: the VOP lists it with one spelling (lemma 2254), so it never gains the consonant.
+_CP_HOMOGRAPHS = frozenset({"contrato", "retrato", "retratar", "trato", "corretor", "edital", "retor"})
 
 #: The bare forms of pt-PT dual cells that are also a verb form of a verb with one pt-PT
 #: spelling (see the module docstring). The dual step leaves these forms as written. Their
@@ -220,7 +223,7 @@ class Lexicon:
 
     @cached_property
     def sister_markers(self) -> dict:
-        return _load("sister_markers.json").get("languages", {})
+        return _load("sister_markers.json")["languages"]
 
     # ------------------------------------------------------------ tugalex
     @cached_property
@@ -567,11 +570,11 @@ class Lexicon:
     # ----------------------------------------------------------- Base IV
     @cached_property
     def base_iv_keep(self) -> Set[str]:
-        return {w.lower() for w in self._base_iv.get("keep", [])}
+        return {w.lower() for w in self._base_iv["keep"]}
 
     @cached_property
     def base_iv_drop(self) -> Dict[str, str]:
-        return {k.lower(): v.lower() for k, v in self._base_iv.get("drop", {}).items()}
+        return {k.lower(): v.lower() for k, v in self._base_iv["drop"].items()}
 
     @cached_property
     def base_iv_drop_reverse(self) -> Dict[str, str]:
@@ -579,7 +582,7 @@ class Lexicon:
 
     @cached_property
     def base_iv_dual(self) -> List[Dict[str, str]]:
-        return self._base_iv.get("dual", [])
+        return self._base_iv["dual"]
 
     @cached_property
     def dual_pt2br(self) -> Dict[str, str]:
@@ -592,20 +595,20 @@ class Lexicon:
     # ------------------------------------------------- differential accents
     @cached_property
     def differential_dropped(self) -> Dict[str, str]:
-        return {k.lower(): v.lower() for k, v in self._differential.get("dropped", {}).items()}
+        return {k.lower(): v.lower() for k, v in self._differential["dropped"].items()}
 
     @cached_property
     def differential_restore(self) -> Dict[str, str]:
-        return {k.lower(): v.lower() for k, v in self._differential.get("restore", {}).items()}
+        return {k.lower(): v.lower() for k, v in self._differential["restore"].items()}
 
     @cached_property
     def differential_kept(self) -> Set[str]:
-        return {w.lower() for w in self._differential.get("kept", [])}
+        return {w.lower() for w in self._differential["kept"]}
 
     # ------------------------------------------------- lexicalized hyphens
     @cached_property
     def hyphen_dropped(self) -> Dict[str, str]:
-        return {k.lower(): v.lower() for k, v in self._hyphens.get("dropped", {}).items()}
+        return {k.lower(): v.lower() for k, v in self._hyphens["dropped"].items()}
 
     @cached_property
     def hyphen_dropped_plural(self) -> Dict[str, str]:
@@ -627,6 +630,18 @@ class Lexicon:
             for form in (row["form"], row["form"] + "s"):
                 out[row["variety"]][form] = form
         return out
+
+    @cached_property
+    def foreign_words(self) -> FrozenSet[str]:
+        """The foreign words of ``data/foreign_words.json``, which the 1911 rules leave as
+        written (apartheid, hall, byte)."""
+        return frozenset(row["form"] for row in _load("foreign_words.json")["rows"])
+
+    def is_listed_foreign(self, word: str) -> bool:
+        """True when ``word`` or one of its hyphen segments is a listed foreign word or
+        its -s plural (halls, affaires, hall-de-entrada)."""
+        return any(seg in self.foreign_words or seg.removesuffix("s") in self.foreign_words
+                   for seg in re.split(r"[-'’]", word.lower()))
 
     # ----------------------------------------------------- PT<->BR divergence
     @cached_property
@@ -668,6 +683,21 @@ class Lexicon:
     def reform1911_new2old(self) -> Dict[str, str]:
         return _invert(self.reform1911_old2new)
 
+    def _bare_backward(self, target: str) -> Dict[str, str]:
+        return {r["form"]: r["value"] for r in _load("circumflex_backward.json")[target]}
+
+    @cached_property
+    def reform1911_bare_backward(self) -> Dict[str, str]:
+        """The words that a backward pass toward reforma_1911 writes without the circumflex
+        (tôda -> toda), from ``data/circumflex_backward.json``. Each row quotes its counts."""
+        return self._bare_backward("reforma_1911")
+
+    @cached_property
+    def etymological_bare_backward(self) -> Dict[str, str]:
+        """The words that a backward pass toward etymological writes without the circumflex
+        (êste -> este), from ``data/circumflex_backward.json``."""
+        return self._bare_backward("etymological")
+
     def _from_1911(self, target: str) -> Dict[str, str]:
         return {r["form"]: r["value"] for r in self._spelling
                 if r["era"] == "reforma_1911" and r["target"] == target}
@@ -701,11 +731,16 @@ class Lexicon:
     # --------------------------------------------------- 1971/73 differential
     @cached_property
     def accent_71_73_old2new(self) -> Dict[str, str]:
-        return {k.lower(): v.lower() for k, v in self._accent_71_73.get("differential", {}).items()}
+        """The differential circumflex that 1971 drops: the rows of ``differential`` and of
+        ``forward_only``. The backward pass reads :attr:`accent_71_73_new2old`."""
+        rows = {**self._accent_71_73["differential"], **self._accent_71_73["forward_only"]}
+        return {k.lower(): v.lower() for k, v in rows.items()}
 
     @cached_property
     def accent_71_73_new2old(self) -> Dict[str, str]:
-        return _invert(self.accent_71_73_old2new)
+        """The ``differential`` rows inverted. A ``forward_only`` row has no inverse
+        (corte, deveras, colher, fora)."""
+        return _invert({k.lower(): v.lower() for k, v in self._accent_71_73["differential"].items()})
 
 
 def _clean_ao_map(cells: Dict[str, List[str]]) -> Dict[str, str]:
@@ -747,7 +782,8 @@ def _plural(word: str) -> Optional[str]:
     caráter make caracteres and carateres (Base IV 1º c names that pair), and the
     adjectives dactilar and datilar take -es (Aulete, datilar: "adj. || dactilar"); -ção makes
     -ções; -al makes -ais; -vel and the unstressed -il of táctil make -eis (Priberam,
-    táctil: "Plural: táteis. Plural: tácteis"). ``None`` for any other form: the
+    táctil: "Plural: táteis. Plural: tácteis"); a compound of região makes -regiões
+    (Priberam, eurorregional: "reúne regiões"). ``None`` for any other form: the
     verbs and the adverbs in -mente."""
     if word in ("carácter", "caráter"):
         return deaccent(word) + "es"
@@ -755,6 +791,8 @@ def _plural(word: str) -> Optional[str]:
         return word + "es"
     if word.endswith("ção"):
         return word[:-3] + "ções"
+    if word.endswith("região"):
+        return word[:-2] + "ões"
     if word.endswith(("a", "e", "o")) and not word.endswith(("ão", "mente")):
         return word + "s"
     if word.endswith(("or", "z")):
@@ -766,16 +804,22 @@ def _plural(word: str) -> Optional[str]:
     return None
 
 
+def _joined(word: str) -> Tuple[str, str]:
+    """``word`` joined as written, and joined with the r or s after a hyphen doubled."""
+    return word.replace("-", ""), word.replace("-r", "rr").replace("-s", "ss").replace("-", "")
+
+
 def _with_plurals(rows: Dict[str, str]) -> Dict[str, str]:
     """``rows`` and the plural (``_plural``) of each row that only joins a hyphenated
-    compound or drops an accent (pára-quedista -> paraquedista, pêra -> pera). A row
-    that drops a consonant is left out: a dual spelling is valid in the other variety,
-    and the dual cells decide its plural. A locution (fim de semana) is left out too."""
+    compound or drops an accent (pára-quedista -> paraquedista, pêra -> pera). A join
+    may double the r or s of the second element (euro-região -> eurorregião, AO1990
+    Base XVI 2.º a). A row that drops a consonant is left out: a dual spelling is valid
+    in the other variety, and the dual cells decide its plural. A locution (fim de semana) is left out too."""
     out = dict(rows)
     for old, new in rows.items():
         plural = _plural(old), _plural(new)
         if (None not in plural and old != new
-                and deaccent(old).replace("-", "") == deaccent(new).replace("-", "")):
+                and deaccent(new).replace("-", "") in _joined(deaccent(old))):
             out.setdefault(*plural)
     return out
 
