@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.4.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.58a1...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: export the pt\_1973 to ao1990-pt respell IR fragment [\#156](https://github.com/TigreGotico/desacordo_ortografico/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.58a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.58a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.57a1...0.3.58a1)
