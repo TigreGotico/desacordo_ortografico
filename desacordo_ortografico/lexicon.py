@@ -16,8 +16,8 @@ comes from. The table's ``_about`` says where a 1911 value differs from the 1911
 dual AO1990 cell joins its two forms with ``|``. ``curated`` is true for the 1911 pairs that the
 backward 1911 pass inverts and that detect() weighs double. A pre-1911 form whose 1911
 form no source decides has rows for its AO1990 forms only: detect() reads it as
-evidence, and convert() does not read it. ``tools/build_spelling_table.py`` built the
-table from the tugalex archaisms and AO1990 lists.
+evidence, and convert() does not read it. The table is maintained by hand in this
+repository, and the ``source`` of each row gives its provenance.
 
 ``tugalex`` supplies the word list. It is a hard dependency: without it, :attr:`Lexicon.wordset`
 and so every ``convert()`` raise.
