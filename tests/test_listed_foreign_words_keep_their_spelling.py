@@ -55,3 +55,23 @@ def test_a_portuguese_word_still_follows_the_rules(old, new, features):
 def test_a_portuguese_sentence_next_to_a_listed_word_converts():
     assert convert("O apartheid e a pharmacia do hall.", "etymological", "ao1990-pt") == \
         "O apartheid e a farmácia do hall."
+
+
+@pytest.mark.parametrize("target", TARGETS)
+@pytest.mark.parametrize("text", [
+    "Os halls do hotel.",
+    "Os affaires de Estado.",
+    "Esperou no hall-de-entrada.",
+    "Halls",
+])
+def test_the_plural_and_compounds_of_a_listed_foreign_word_stay(text, target):
+    assert convert(text, "etymological", target) == text
+
+
+@pytest.mark.parametrize("old, new", [
+    ("as sallas", "as salas"),
+    ("a salla-de-entrada", "a sala-de-entrada"),
+    ("os halls e as sallas", "os halls e as salas"),
+])
+def test_a_portuguese_word_next_to_a_listed_plural_still_drops_its_geminate(old, new):
+    assert convert(old, "etymological", "ao1990-pt") == new

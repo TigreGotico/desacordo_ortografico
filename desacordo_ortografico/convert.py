@@ -400,7 +400,8 @@ class OrthographyConverter:
 
         # -- 1911: the word maps first; the rules are a fallback for other words. They
         #    leave a loanword or a foreign name alone (rules.is_foreign_spelling), and the foreign
-        #    words that the VOP or the VOLP lists (data/foreign_words.json). 1911
+        #    words that the VOP or the VOLP lists (data/foreign_words.json), with their -s
+        #    plurals and the compounds they form. 1911
         #    also introduced graphic accents the rules can't derive; convert() restores
         #    them after this pass, from the word list and the context (fosforo -> fósforo).
         # the 1945 forms that keep a mute consonant; a pt-PT dual cell is left out, because
@@ -413,7 +414,7 @@ class OrthographyConverter:
                     ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset, kept_1945)),
                 ],
                 table=lex.reform1911_forward, table_feature=word_map_1911, plurals=True,
-                skip=lambda w: rules.is_foreign_spelling(w) or w in lex.foreign_words,
+                skip=lambda w: rules.is_foreign_spelling(w) or lex.is_listed_foreign(w),
             ),
             _Pass(steps=[("1911-word-map", lambda w: rules.per_segment(w, get(lex.etymological_bare_backward)))],
                   table=lex.reform1911_new2old, table_feature=word_map_1911),
