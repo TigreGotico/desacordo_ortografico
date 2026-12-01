@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.57a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.57a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.56a1...0.3.57a1)
+
+**Merged pull requests:**
+
+- fix: maintain the spelling table by hand and drop its tugalex build [\#154](https://github.com/TigreGotico/desacordo_ortografico/pull/154) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.56a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.56a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.55a1...0.3.56a1)
@@ -766,10 +774,6 @@
 ## [0.1.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.2a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.1a1...0.1.2a1)
-
-**Merged pull requests:**
-
-- fix: a month in capitals keeps its capitals [\#14](https://github.com/TigreGotico/desacordo_ortografico/pull/14) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.1a1) (2026-11-13)
 
