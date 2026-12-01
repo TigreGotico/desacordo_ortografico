@@ -3,8 +3,9 @@
 AO1990 Base XVI 2.º a): "Nas formações em que o prefixo ou falso prefixo termina em vogal e o
 segundo elemento começa por r ou s, devendo estas consoantes duplicar-se". Priberam:
 "eurorregião (eu·ror·re·gi·ão) nome feminino ... Origem: euro- + região", and the entry
-eurorregional with "políticas públicas eurorregionais". The VOP has no entry. No dictionary
-prints the plural eurorregiões, so the plural has no row.
+eurorregional with "políticas públicas eurorregionais". The VOP has no entry. The plural
+follows the last element: Priberam's eurorregional entry writes the plural of região as
+"reúne regiões", so euro-regiões joins to eurorregiões.
 """
 import pytest
 
@@ -14,6 +15,7 @@ PAIRS = [
     ("A euro-região do norte.", "A eurorregião do norte."),
     ("O fundo euro-regional.", "O fundo eurorregional."),
     ("As políticas euro-regionais.", "As políticas eurorregionais."),
+    ("As euro-regiões do norte.", "As eurorregiões do norte."),
 ]
 
 
