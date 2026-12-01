@@ -7,32 +7,32 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 | pair | exact-match | token-acc |
 |------|-------------|-----------|
 | etymological->pt_1973 | 1323/1329 = 99.5% | 100.0% |
-| etymological->ao1990-pt | 1302/1329 = 98.0% | 99.8% |
-| etymological->ao1990-br | 1004/1329 = 75.5% | 96.7% |
-| pt_1973->ao1990-pt | 1306/1329 = 98.3% | 99.8% |
+| etymological->ao1990-pt | 1314/1329 = 98.9% | 99.9% |
+| etymological->ao1990-br | 1210/1329 = 91.0% | 98.4% |
+| pt_1973->ao1990-pt | 1318/1329 = 99.2% | 99.9% |
 | br_1971->ao1990-br | 1324/1329 = 99.6% | 100.0% |
-| ao1990-pt->ao1990-br | 1019/1329 = 76.7% | 96.9% |
-| ao1990-br->ao1990-pt | 1206/1329 = 90.7% | 98.4% |
+| ao1990-pt->ao1990-br | 1208/1329 = 90.9% | 98.4% |
+| ao1990-br->ao1990-pt | 1213/1329 = 91.3% | 98.5% |
 
-**Overall: 91.2% exact-match, 98.8% token-accuracy over 9303 conversions.**
+**Overall: 95.8% exact-match, 99.3% token-accuracy over 9303 conversions.**
 
 ### Conversion accuracy by feature family
 
 | feature | exact-match | n |
 |---------|-------------|---|
-| dual | 74.4% | 1358 |
-| silent_pt | 81.5% | 378 |
-| hyphen_rs | 82.6% | 385 |
-| differential | 88.6% | 511 |
-| silent_ct | 89.0% | 2688 |
-| divergence | 89.3% | 2058 |
-| months | 90.5% | 357 |
-| nasal | 91.4% | 3605 |
-| trema | 94.7% | 819 |
-| digraph | 95.6% | 2023 |
-| geminate | 95.6% | 1610 |
-| diphthong | 96.9% | 1015 |
-| ch_k | 97.7% | 567 |
+| hyphen_rs | 84.4% | 385 |
+| silent_pt | 93.9% | 378 |
+| divergence | 94.4% | 2058 |
+| months | 94.7% | 357 |
+| silent_ct | 94.7% | 2688 |
+| dual | 95.7% | 1358 |
+| nasal | 96.1% | 3605 |
+| differential | 96.3% | 511 |
+| digraph | 96.8% | 2023 |
+| ch_k | 97.9% | 567 |
+| diphthong | 97.9% | 1015 |
+| geminate | 98.1% | 1610 |
+| trema | 98.5% | 819 |
 | mn_ps | 100.0% | 336 |
 
 ## Detection
@@ -55,7 +55,7 @@ Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects no
 
 ## Summary
 
-- conversion exact-match: **91.2%**
-- conversion token-accuracy: **98.8%**
+- conversion exact-match: **95.8%**
+- conversion token-accuracy: **99.3%**
 - detection compatible accuracy: **95.6%**
 - guard accuracy: **93.3%**

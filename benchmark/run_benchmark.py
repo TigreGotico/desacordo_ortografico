@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 
 from desacordo_ortografico import OrthographyConverter, detect
 from desacordo_ortografico.guard import NotPortuguese
+from desacordo_ortografico.lexicon import get_lexicon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NORMS = ["etymological", "pt_1973", "ao1990-pt", "br_1971", "ao1990-br"]
@@ -77,11 +78,40 @@ def _bucket(text):
     return {eid}, eid, r
 
 
-def _tok_acc(pred, silver):
+def _dual_pairs():
+    """Per AO1990 target, the set of {bare, full} pairs of the duals that AO1990 Base IV
+    1.º c) leaves to the writer: the VOLP duals for ao1990-br, the pt-PT map for ao1990-pt."""
+    lex = get_lexicon()
+    br = {frozenset((bare, bare[:i] + c + bare[i:])) for bare in lex.ao_br_volp_duals
+          for i in range(len(bare)) for c in "cp"}
+    br |= {frozenset((bare, lex.ao_br_volp[bare])) for bare in lex.ao_br_volp_duals
+           if bare in lex.ao_br_volp}
+    pt = {frozenset(pair) for pair in lex.ao_pt_dual_full.items()}
+    return {"ao1990-br": br, "ao1990-pt": pt}
+
+
+DUAL_PAIRS = _dual_pairs()
+
+
+def _same_token(pred, silver, dst):
+    """True when the tokens are equal or are the two forms of one dual of ``dst``."""
+    if pred == silver:
+        return True
+    a, b = pred.strip(".,;:!?«»\"'()").lower(), silver.strip(".,;:!?«»\"'()").lower()
+    return frozenset((a, b)) in DUAL_PAIRS.get(dst, ()) and \
+        pred.replace(a, "", 1).lower() == silver.replace(b, "", 1).lower()
+
+
+def _same(pred, silver, dst):
+    p, g = pred.split(), silver.split()
+    return len(p) == len(g) and all(_same_token(a, b, dst) for a, b in zip(p, g))
+
+
+def _tok_acc(pred, silver, dst):
     p, g = pred.split(), silver.split()
     if not g:
         return 1.0
-    return sum(a == b for a, b in zip(p, g)) / max(len(g), len(p))
+    return sum(_same_token(a, b, dst) for a, b in zip(p, g)) / max(len(g), len(p))
 
 
 def run(corpus="silver_corpus.jsonl"):
@@ -104,8 +134,8 @@ def run(corpus="silver_corpus.jsonl"):
             g_src, g_dst = s["cells"][src], s["cells"][dst]
             pred = conv.convert(g_src, src, dst).text
             n += 1
-            tacc += _tok_acc(pred, g_dst)
-            ok = pred == g_dst
+            tacc += _tok_acc(pred, g_dst, dst)
+            ok = _same(pred, g_dst, dst)
             exact += ok
             for ft in {_norm_feature(f) for f in s.get("features", [])}:
                 feat_tot[ft] += 1

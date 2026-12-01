@@ -101,3 +101,9 @@ def test_a_volp_dual_with_a_data_note_stays_toward_pt_br(text):
 def test_a_volp_note_on_a_reading_gives_no_dual():
     assert convert("O cético.", "br_1971", "ao1990-br") == "O céptico."
     assert convert("O extrato.", "br_1971", "ao1990-br") == "O extracto."
+
+
+# "VOLP: fraturado adj.; no fracturado" (data/volp_ao1990_br.json)
+@pytest.mark.parametrize("word", ["fraturado", "fraturada"])
+def test_a_form_the_volp_rejects_is_not_written(word):
+    assert convert(word, "br_1971", "ao1990-br") == word

@@ -441,3 +441,18 @@ def test_apply_drops_a_row_with_an_undecidable_token():
     apply = _apply_module()
     row = {"cells": {"br_1971": "A detetiva chegou.", "ao1990-br": "A detetiva chegou."}}
     assert apply.undecidable(row, apply.load_drops())
+
+
+def _run_benchmark_module():
+    spec = importlib.util.spec_from_file_location("run_benchmark", BENCHMARK / "run_benchmark.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_scorer_counts_the_two_forms_of_a_dual_as_one_token():
+    """VOLP: fato s.m. | facto s.m. AO1990 Base IV 1.º c) leaves the choice to the writer."""
+    bench = _run_benchmark_module()
+    assert bench._same("O facto é claro.", "O fato é claro.", "ao1990-br")
+    assert not bench._same("O facto é claro.", "O fata é claro.", "ao1990-br")
+    assert not bench._same("O facto é claro.", "O fato é claro.", "br_1971")

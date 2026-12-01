@@ -233,12 +233,13 @@ python benchmark/diagnose.py           # attribute failures (rule vs silver, whe
 
 ![summary](plots/summary.png)
 
-- **Conversion:** 91.2% sentence-level exact-match and 98.8% token accuracy over 9,303
+- **Conversion:** 95.8% sentence-level exact-match and 99.3% token accuracy over 9,303
   directed conversions. The same-line conversions are strongest (`br_1971→ao1990-br` 99.6%,
-  `pt_1973→ao1990-pt` 98.3%). The cross-variant PT↔BR pairs score 76.7% toward pt-BR and
-  90.7% toward pt-PT. The pre-1911 directions score between 75.5% and 99.5%. Toward
-  ao1990-br, a VOLP dual keeps the form that the source writes, and the silver cell holds
-  the br_1971 form, so a European source that writes facto or colectivo does not match it.
+  `pt_1973→ao1990-pt` 99.2%). The cross-variant PT↔BR pairs score 90.9% toward pt-BR and
+  91.3% toward pt-PT. The pre-1911 directions score between 91.0% and 99.5%. The two
+  forms of an AO1990 dual (AO1990 Base IV 1.º c) count as one token: a VOLP dual toward
+  ao1990-br (fato, facto), and a dual cell of the pt-PT map toward ao1990-pt (setor,
+  sector).
 - **Detection:** 95.6% compatible accuracy (rules) across 6,645 renderings. The learned
   models reach 95.4% to 96.4% (below).
 - **Guard:** flags Mirandese / Galician / Barranquenho correctly and leaves Portuguese
