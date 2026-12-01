@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: which JSON data file holds which rule or word table, how each row cites its source, and how the Hugging Face datasets are built
-source: `desacordo_ortografico/data/*.json`, `desacordo_ortografico/lexicon.py`, `benchmark/publish_hf.py`, `tools/build_spelling_table.py`
+source: `desacordo_ortografico/data/*.json`, `desacordo_ortografico/lexicon.py`, `benchmark/publish_hf.py`, `tools/mark_archaism_names.py`
 generated: no
 verify: diff <(ls desacordo_ortografico/data | LC_ALL=C sort) <(grep -o '^| `[a-z0-9_]*\.json`' docs/data.md | tr -d '|` ' | LC_ALL=C sort) && d=$(mktemp -d) && sed '/^```/d' docs/data.md > $d/x.txt && python -I -m doctest $d/x.txt
 see: `api.md`, `orthographies.md`, `index.md`
@@ -14,7 +14,7 @@ This page lists the data files that ship in the wheel, says what each one holds,
 
 | File | Holds |
 |---|---|
-| `spelling.json` | The spelling table: 12,431 rows. Each row has `form`, `era`, `target`, `value`, `curated` and `source`. It holds the AO1990 word maps, the pre-1911 archaisms, and the 1911 words that no rule reaches (`quási` gives `quase`, `cena` gives `scena` backward). Each row of the 1911 words quotes its clause. The tugalex word lists are the source of the AO1990 and archaism rows. |
+| `spelling.json` | The spelling table: 12,431 rows. Each row has `form`, `era`, `target`, `value`, `curated` and `source`. It holds the AO1990 word maps, the pre-1911 archaisms, and the 1911 words that no rule reaches (`quási` gives `quase`, `cena` gives `scena` backward). Each row of the 1911 words quotes its clause. The table is maintained by hand in this repository. The `source` of each row gives its provenance, for example a tugalex 2.x list, a dictionary entry or a clause of a reform. |
 | `volp_ao1990_br.json` | 1,821 pt-BR spelling decisions. Each row cites its source: 1,653 quote the ABL *Vocabulário Ortográfico da Língua Portuguesa* (VOLP), 66 cite Priberam, and 102 record that no source decides the word. |
 | `base_iv.json` | The AO1990 Base IV classification of consonant sequences: the keep, drop and dual lists. |
 | `differential_accents.json` | The differential accents that the AO1990 drops and keeps, and the accents that return backward. |

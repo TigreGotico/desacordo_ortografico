@@ -1,8 +1,8 @@
 # Tools
 
 <!-- agent-hint
-covers: the scripts under tools/: the spelling-table builder, the documentation chart builder and the portuguesaletra scraper and publisher
-source: `tools/build_spelling_table.py`, `tools/build_docs_plots.py`, `tools/scrape_portuguesaletra.py`, `tools/publish_portuguesaletra_hf.py`
+covers: the scripts under tools/: the name-marker step of the spelling table, the documentation chart builder and the portuguesaletra scraper and publisher
+source: `tools/mark_archaism_names.py`, `tools/build_docs_plots.py`, `tools/scrape_portuguesaletra.py`, `tools/publish_portuguesaletra_hf.py`
 generated: no
 verify: for f in tools/*.py; do python -m py_compile "$f" || exit 1; done
 see: `../docs/index.md`, `../docs/data.md`, `../AGENTS.md`
@@ -45,15 +45,15 @@ One run gave 6,568 words. Of these, **2,897** have a changed European or Brazili
 
 The output `.jsonl` is git-ignored and the script can regenerate it. The content comes from portuguesaletra.com, so check the terms of the site before you redistribute it.
 
-## `build_spelling_table.py`
+## `mark_archaism_names.py`
 
-Builds `desacordo_ortografico/data/spelling.json`, the spelling table that `convert()` and `detect()` read. It reads the curated 1911 pairs, their sources and the comment of each group, and the tugalex archaisms and AO1990 lists. It sorts each archaism row by the reform that its modern form rests on. A row whose 1911 form is known becomes a pre-1911 -> 1911 row. Every other archaism row gives only its AO1990 forms.
+Sets `"name": true` on the archaism rows of `desacordo_ortografico/data/spelling.json` whose value is a Wikidata given name, and `"common": true` on such a row whose value is also in the word set. It adds the marker sentence to `_about` and the Wikidata entry to `_sources` when they are missing. It edits the table in place and keeps the layout of one row per line.
 
 ```bash
-python tools/build_spelling_table.py --curated-json reform_1911_irregular.json
+python tools/mark_archaism_names.py /path/to/given_names.csv.gz [TABLE]
 ```
 
-The table came from one run with the tugalex release that the package pins as its floor. `--curated-json` takes `data/reform_1911_irregular.json` of a desacordo_ortografico release that ships it, such as 0.2.1a1. The script writes the two sources that this file has without accents as the works print them (`CITATIONS` in the script). The data file is edited by hand from then on. Without `--curated-json`, the script keeps the curated rows, `_sources` and `_groups` of the table and rebuilds the other rows. Both runs give the committed file byte for byte.
+The given-name list is the `given_names.csv.gz` that tugalex ships. The spelling table is maintained by hand in this repository, and the `source` of each row gives its provenance.
 
 ## `publish_portuguesaletra_hf.py`
 

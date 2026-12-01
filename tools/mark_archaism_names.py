@@ -3,18 +3,19 @@
 A row can spell a name when its modern value is a given name in the Wikidata given-name
 list (CC0, as tugalex ``given_names.csv.gz`` exports it). Such a row that is also in
 ``Lexicon().wordset`` gets ``"common": true`` too; the word set holds some names, so
-``common`` over-marks. The script edits the rows in place, line by line, and keeps the
-file layout. ``tools/build_spelling_table.py --given-names`` runs the same step. Run it
-offline:
+``common`` over-marks. The script edits the table in place, line by line, and keeps the
+file layout. It also adds the marker sentence to ``_about`` and the Wikidata entry to
+``_sources`` when they are missing. Run it offline:
 
-    python tools/mark_archaism_names.py /path/to/given_names.csv.gz
+    python tools/mark_archaism_names.py /path/to/given_names.csv.gz [TABLE]
 """
 import csv
 import gzip
+import json
 import re
 import sys
 from pathlib import Path
-from typing import Dict, Set, Union
+from typing import Dict, List, Set
 
 from desacordo_ortografico.lexicon import Lexicon
 
@@ -45,16 +46,22 @@ def marker_keys(value: str, names: Set[str], words: Set[str]) -> Dict[str, bool]
     return {"name": True, "common": True} if value in words else {"name": True}
 
 
-def with_keys(row: Dict[str, Union[str, bool]], keys: Dict[str, bool]) -> Dict[str, Union[str, bool]]:
-    """``row`` with ``keys`` placed before ``source``, where the table writes them."""
-    out = {k: v for k, v in row.items() if k not in ("name", "common", "source")}
-    return {**out, **keys, "source": row["source"]}
+def add_about_and_source(lines: List[str]) -> None:
+    """Add :data:`ABOUT` to the ``_about`` line and :data:`SOURCE` after the archaisms
+    entry of ``_sources``, where they are missing. The table writes one key or item per line."""
+    about = next(i for i, line in enumerate(lines) if line.startswith('  "_about": '))
+    if json.dumps(ABOUT, ensure_ascii=False)[1:-1] not in lines[about]:
+        lines[about] = lines[about][:-2] + " " + json.dumps(ABOUT, ensure_ascii=False)[1:] + ","
+    source = f"    {json.dumps(SOURCE, ensure_ascii=False)},"
+    if source not in lines:
+        lines.insert(lines.index(f"    {json.dumps(ARCHAISMS)},") + 1, source)
 
 
-def main(names_path: str) -> None:
+def main(names_path: str, table: Path = TABLE) -> None:
     names = read_names(names_path)
     words = Lexicon().wordset
-    lines = TABLE.read_text(encoding="utf-8").split("\n")
+    lines = table.read_text(encoding="utf-8").split("\n")
+    add_about_and_source(lines)
     seen = marked = 0
     common = []
     for i, line in enumerate(lines):
@@ -70,11 +77,11 @@ def main(names_path: str) -> None:
             common.append(line.strip())
         lines[i] = line.replace(f'"source": "{ARCHAISMS}', text + f'"source": "{ARCHAISMS}', 1)
         marked += 1
-    TABLE.write_text("\n".join(lines), encoding="utf-8")
+    table.write_text("\n".join(lines), encoding="utf-8")
     print(f"archaism rows in: {seen}; marked name: {marked}; also common: {len(common)}")
     for line in common:
         print("common:", line)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], *(Path(p) for p in sys.argv[2:3]))
