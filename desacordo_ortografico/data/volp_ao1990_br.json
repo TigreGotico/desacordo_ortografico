@@ -930,6 +930,8 @@
   {"token": "fracionário", "european": "fraccionário", "form": "fraccionário", "rows": "*", "pair": "one word", "source": "VOLP: fracionário adj. | fraccionário adj."},
   {"token": "fracionável", "european": "fraccionável", "form": "fraccionável", "rows": "*", "pair": "one word", "source": "VOLP: fracionável adj.2g. | fraccionável adj.2g."},
   {"token": "fraciúncula", "european": "fracciúncula", "form": "fracciúncula", "rows": "*", "pair": "one word", "source": "VOLP: fraciúncula s.f. | fracciúncula s.f."},
+  {"token": "fracturada", "european": "fracturada", "form": "fraturada", "rows": "*", "pair": "one word", "source": "VOLP: fraturar v. | fracturar v.; VOLP: fraturado adj.; no fracturado"},
+  {"token": "fracturado", "european": "fracturado", "form": "fraturado", "rows": "*", "pair": "one word", "source": "VOLP: fraturar v. | fracturar v.; VOLP: fraturado adj.; no fracturado"},
   {"token": "fratura", "european": "fractura", "form": "fractura", "rows": "*", "pair": "one word", "source": "VOLP: fratura s.f. | fractura s.f."},
   {"token": "fraturada", "european": "fracturada", "form": "fraturada", "rows": "*", "pair": "one word", "source": "VOLP: fraturar v. | fracturar v.; VOLP: fraturado adj.; no fracturado"},
   {"token": "fraturado", "european": "fracturado", "form": "fraturado", "rows": "*", "pair": "one word", "source": "VOLP: fraturar v. | fracturar v.; VOLP: fraturado adj.; no fracturado"},
