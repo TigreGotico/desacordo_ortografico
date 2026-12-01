@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.2a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.1a1...0.5.2a1)
+
+**Merged pull requests:**
+
+- fix: read a VOLP dual past a data note, and keep the br\_1971 dual form in the silver [\#159](https://github.com/TigreGotico/desacordo_ortografico/pull/159) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.1a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.0a2...0.5.1a1)
@@ -770,10 +778,6 @@
 ## [0.1.8a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.8a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.7a1...0.1.8a1)
-
-**Merged pull requests:**
-
-- fix: restore the accent on words with a tilde or a cedilla [\#20](https://github.com/TigreGotico/desacordo_ortografico/pull/20) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.7a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.7a1) (2026-11-13)
 
