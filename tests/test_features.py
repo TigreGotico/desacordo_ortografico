@@ -73,7 +73,7 @@ CASES = {
     "differential-1971": (B, "êle", "ele"),
     # ABL VOLP: "setor (ô) s.m. | sector (ô) s.m."; of two valid forms, the one with the
     # consonant (owner ruling)
-    "volp": (X, "setor", "sector"),
+    "volp": (X, "cofactor", "cofator"),  # VOLP: cofator adj. s.m.; no cofactor
 }
 
 

@@ -2,8 +2,8 @@
 
 The ABL Vocabulário Ortográfico da Língua Portuguesa (VOLP) is the official vocabulary
 of Brazil. ``data/volp_ao1990_br.json`` quotes the VOLP entry of each word. Where the
-VOLP lists both forms of one word, the converter writes the form with the consonant
-(owner ruling: "if both forms are valid, keep the one with the consonant"). Where it
+VOLP lists both forms of one word, the form that the source writes stays (AO1990 Base
+IV 1.º c leaves the choice to the writer). Where it
 lists one form, the converter writes that form. Two entries that point to each other
 with "cf." and carry different glosses are two words, so neither form becomes the
 other. Where the VOLP gives the form with the consonant for one reading of a token only,
@@ -29,10 +29,8 @@ SOURCES = ("br_1971", "ao1990-pt", "etymological")
     ("ótimo", "óptimo"),  # VOLP: ótimo adj. s.m. interj. | óptimo adj. s.m. interj.
     ("liquefação", "liquefacção"),  # VOLP: liquefação (u ou ü) s.f. | liquefacção (u ou ü) s.f.
 ])
-def test_a_volp_dual_takes_the_consonant(source, bare, full):
-    # a pt-PT fato is the suit, see test_a_pt_pt_bare_form_that_is_another_word_stays
-    if not (source == "ao1990-pt" and bare == "fato"):
-        assert convert(f"o {bare}", source, "ao1990-br") == f"o {full}"
+def test_a_volp_dual_keeps_the_written_form(source, bare, full):
+    assert convert(f"o {bare}", source, "ao1990-br") == f"o {bare}"
     assert convert(f"o {full}", source, "ao1990-br") == f"o {full}"
 
 
@@ -63,15 +61,15 @@ def test_a_pt_pt_bare_form_that_is_another_word_stays(source):
     assert convert("O facto é claro.", source, "ao1990-br") == "O facto é claro."
 
 
-def test_a_brazilian_bare_form_takes_the_volp_dual():
-    """VOLP: fato s.m. | facto s.m. A Brazilian fato is the fact."""
-    assert convert("o fato", "br_1971", "ao1990-br") == "o facto"
+def test_a_brazilian_bare_form_of_a_volp_dual_stays():
+    """VOLP: fato s.m. | facto s.m. A Brazilian fato is the fact, and both forms are valid."""
+    assert convert("o fato", "br_1971", "ao1990-br") == "o fato"
 
 
-def test_a_pt_pt_bare_form_of_the_same_word_takes_the_volp_dual():
+def test_a_pt_pt_bare_form_of_the_same_word_stays():
     """pt-PT drops the p of óptimo (AO1990 Base IV 1º b: "ótimo"), so a pt-PT ótimo is the
     same word. VOLP: ótimo adj. s.m. interj. | óptimo adj. s.m. interj."""
-    assert convert("ótimo", "ao1990-pt", "ao1990-br") == "óptimo"
+    assert convert("ótimo", "ao1990-pt", "ao1990-br") == "ótimo"
 
 
 @pytest.mark.parametrize("source, full, bare", [
@@ -191,9 +189,10 @@ def test_seção_and_secção_are_two_words():
 def test_case_and_compounds_follow_the_volp():
     """VOLP: setor (ô) s.m. | sector (ô) s.m.; ótimo adj. s.m. interj. | óptimo adj. s.m. interj.
     Setor inside the sentence is a name, see test_names_ao1990_br.py."""
-    assert convert("O Setor é ÓTIMO.", "br_1971", "ao1990-br") == "O Setor é ÓPTIMO."
-    assert convert("O setor é ÓTIMO.", "br_1971", "ao1990-br") == "O sector é ÓPTIMO."
-    assert convert("o setor-chave", "br_1971", "ao1990-br") == "o sector-chave"
+    assert convert("O Setor é ÓTIMO.", "br_1971", "ao1990-br") == "O Setor é ÓTIMO."
+    assert convert("O setor é ÓTIMO.", "br_1971", "ao1990-br") == "O setor é ÓTIMO."
+    assert convert("o setor-chave", "br_1971", "ao1990-br") == "o setor-chave"
+    assert convert("O SECTOR É ÓPTIMO.", "etymological", "ao1990-br") == "O SECTOR É ÓPTIMO."
 
 
 def test_the_volp_rule_is_the_volp_feature():

@@ -148,6 +148,10 @@ _VOLP_NO_FORM = re.compile(r"^VOLP: [^|]*; no (\S+)$")
 #: A plural that a VOLP quote names ("caráter s.m.; pl. caracteres"). "pl. (ó)" names no
 #: plural: it gives the open vowel of the plural ("afetuoso (ô) adj.; f. (ó); pl. (ó)").
 _VOLP_PLURAL = re.compile(r"\bpl\. [\w-]")
+#: A VOLP quote of two entries for one word with no note on a reading ("fato s.m. |
+#: facto s.m."). A vowel note on each side gives no reading ("; f. (ó); pl. (ó)").
+_VOLP_ENTRY = r"\S+ (?:\([^)]*\) )?[^;|]*?(?:; (?:f|pl)\. \([óô]\))*"
+_VOLP_DUAL = re.compile(rf"^VOLP: {_VOLP_ENTRY} \| {_VOLP_ENTRY}$")
 
 
 #: The p that AO1990 Base IV 1.º d) drops from mpc, mpç and mpt, with the m that becomes n.
@@ -362,6 +366,22 @@ class Lexicon:
                 out[token] = token
                 out[european] = form
         return out
+
+    @cached_property
+    def ao_br_volp_duals(self) -> FrozenSet[str]:
+        """The bare forms of the VOLP duals: the token of each row whose quote lists the
+        bare form and the form with the consonant as two entries for one word, with no
+        note on a reading ("fato s.m. | facto s.m."), and its regular plural. AO1990 Base
+        IV 1.º c) leaves the choice to the writer, so a conversion to ao1990-br keeps such
+        a token as written. A quote with a note on a reading ("profiláctico adj.;
+        profilático s.m. is a noun only") gives nothing."""
+        out: Set[str] = set()
+        for row in self._volp_br:
+            token = row["token"]
+            if (row["rows"] == "*" and row["pair"] == "one word" and _VOLP_DUAL.match(row["source"])
+                    and _one_more_consonant(token, row["form"])):
+                out |= {token, _plural(token)} - {None}
+        return frozenset(out)
 
     @cached_property
     def ao_br_volp_listed(self) -> FrozenSet[str]:

@@ -27,9 +27,8 @@ nome masculino ... plural caracteres ... variante AO de : caráter"
 variante AO : acupunctura" (portal-vop_acupuntura-PT_lemma35619.html) and lemma 106786
 "acupunctura ... variante AO de : acupuntura" (portal-vop_acupunctura-PT_lemma106786.html).
 
-With every feature, the volp step writes the c/p form of a dual by a preference for the
-consonant. A form that the vocabulary records as valid in the source should stay as written
-(TigreGotico/desacordo_ortografico#116), and the xfail tests below expect that.
+With every feature, a form that the vocabulary of the target records as valid stays as
+written too.
 """
 import pytest
 
@@ -64,13 +63,24 @@ def test_pt_group_keeps_the_bare_dual(bare, _full, source):
     assert convert(bare, source, "ao1990-pt", features=PT_GROUP) == bare
 
 
-@pytest.mark.xfail(strict=True, reason="desacordo#116: the volp step writes facto where fato is valid")
 @pytest.mark.parametrize("bare, _full", BR_DUALS)
 def test_a_valid_bare_dual_stays_with_every_feature_toward_pt_br(bare, _full):
     assert convert(bare, "br_1971", "ao1990-br") == bare
 
 
-@pytest.mark.xfail(strict=True, reason="desacordo#116: the dual step writes sector where setor is valid")
 @pytest.mark.parametrize("bare, _full", PT_DUALS)
 def test_a_valid_bare_dual_stays_with_every_feature_toward_pt_pt(bare, _full):
     assert convert(bare, "pt_1973", "ao1990-pt") == bare
+
+
+# "coletar v. | colectar v." and "inseto s.m. | insecto s.m." in the VOLP
+# (TigreGotico/desacordo_ortografico#116)
+@pytest.mark.parametrize("source", ["ao1990-pt", "br_1971"])
+@pytest.mark.parametrize("text", ["Vamos coletar os dados.", "O inseto voou."])
+def test_a_bare_volp_dual_stays_toward_pt_br(text, source):
+    assert convert(text, source, "ao1990-br") == text
+
+
+def test_a_dual_with_the_consonant_in_the_source_keeps_it():
+    assert convert("O sector e o carácter.", "pt_1973", "ao1990-pt") == "O sector e o carácter."
+    assert convert("O facto electrônico.", "etymological", "ao1990-br") == "O facto electrônico."

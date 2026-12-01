@@ -1,4 +1,4 @@
-"""Where both forms are valid in the target variety, the converter writes the consonant.
+"""Where both forms are valid in the target variety, the converter keeps the written form.
 
 AO1990 Base IV 1º c makes both forms valid: "Conservam-se ou eliminam-se
 facultativamente, quando se proferem numa pronúncia culta, quer geral, quer
@@ -8,8 +8,9 @@ setor, ceptro e cetro, concepção e conceção, corrupto e corruto, recepção 
 Base IV 2º does the same for the m of mn: "o m da sequência mn, em amnistia, ...
 omnímodo, omnipotente, omnisciente, etc.".
 
-The choice of the form with the consonant is an owner ruling. A dual cell of the
-AO1990 map of the target variety (data/spelling.json) lists the two valid forms. For pt-BR
+Base IV 1º c leaves the choice to the writer, so a form that the source writes stays: a
+bare form stays bare and a form with the consonant keeps it. A dual cell of the AO1990 map
+of the target variety (data/spelling.json) lists the two valid forms. For pt-BR
 the ABL VOLP decides each word that data/volp_ao1990_br.json holds before the map does
 (tests/test_volp_ao1990_br.py): the VOLP lists only cofator. A word with one valid form
 takes that form. Every route that does not end at an AO1990 target converts as on
@@ -67,11 +68,10 @@ def test_every_pt_pt_dual_cell_takes_the_consonant_toward_pt_pt():
 
 
 @pytest.mark.parametrize("full, bare", BR_CELLS)
-def test_every_pt_br_dual_cell_takes_the_consonant_toward_pt_br(full, bare):
-    # VOLP: cofator adj. s.m.; no cofactor
-    expected = _VOLP.get(bare, full)
-    assert convert(bare, "ao1990-pt", "ao1990-br") == expected
-    assert convert(full, "ao1990-pt", "ao1990-br") == expected
+def test_every_pt_br_dual_cell_keeps_the_written_form_toward_pt_br(full, bare):
+    # VOLP: cofator adj. s.m.; no cofactor. The bare form gains no c or p.
+    assert convert(bare, "ao1990-pt", "ao1990-br") == bare
+    assert convert(full, "ao1990-pt", "ao1990-br") == _VOLP.get(bare, full)
 
 
 # Dual cells of the pt-PT map (sector -> setor, sector; carácter -> caráter,
@@ -88,46 +88,51 @@ def test_pt_pt_dual_keeps_the_consonant(full, _bare):
 
 
 @pytest.mark.parametrize("full, bare", PT_DUALS)
-def test_pt_pt_dual_gains_the_consonant_from_pt_br(full, bare):
-    assert convert(f"o {bare}", "ao1990-br", "ao1990-pt") == f"o {full}"
+def test_pt_pt_dual_bare_form_from_pt_br_stays(full, bare):
+    assert convert(f"o {bare}", "ao1990-br", "ao1990-pt") == f"o {bare}"
 
 
-def test_espectador_takes_the_pt_pt_consonant():
+def test_espectador_keeps_the_written_form():
     # dual cell espectador -> espectador, espetador
     assert convert("o espectador", "pt_1973", "ao1990-pt") == "o espectador"
-    assert convert("o espetador", "ao1990-br", "ao1990-pt") == "o espectador"
+    assert convert("o espetador", "ao1990-br", "ao1990-pt") == "o espetador"
     assert convert("os espectadores", "ao1990-br", "ao1990-pt") == "os espectadores"
 
 
 def test_caracteres_is_the_plural_in_both_varieties():
     # Base IV 1º c names the pair: "caracteres e carateres"
     assert convert("o carácter e os caracteres", "pt_1973", "ao1990-pt") == "o carácter e os caracteres"
-    assert convert("o caráter e os carateres", "ao1990-br", "ao1990-pt") == "o carácter e os caracteres"
+    assert convert("o caráter e os carateres", "ao1990-br", "ao1990-pt") == "o caráter e os carateres"
 
 
-def test_al_and_el_plurals_take_the_consonant():
+def test_al_and_el_plurals_keep_the_written_form():
     # dual cells sectorial -> setorial, sectorial and perfectível -> perfetível,
     # perfectível; -al makes -ais and -vel makes -veis
     assert convert("os setores setoriais perfetíveis", "ao1990-br", "ao1990-pt") \
+        == "os setores setoriais perfetíveis"
+    assert convert("os sectores sectoriais perfectíveis", "pt_1973", "ao1990-pt") \
         == "os sectores sectoriais perfectíveis"
 
 
-def test_pt_br_dual_plural_takes_the_consonant():
+def test_pt_br_dual_plural_keeps_the_written_form():
     # -es after r (Cunha & Cintra cap. 8), and -ção makes -ções
     assert convert("os liquefatores e as liquefações", "ao1990-pt", "ao1990-br") \
+        == "os liquefatores e as liquefações"
+    assert convert("os liquefactores e as liquefacções", "etymological", "ao1990-br") \
         == "os liquefactores e as liquefacções"
 
 
-def test_unstressed_il_plural_takes_the_consonant():
+def test_unstressed_il_plural_keeps_the_written_form():
     # Priberam, táctil: "Plural: táteis. Plural: tácteis" and "Dupla grafia pelo Acordo
     # Ortográfico de 1990: tátil ou táctil"
-    assert convert("o tátil e os táteis", "ao1990-br", "ao1990-pt") == "o táctil e os tácteis"
+    assert convert("o tátil e os táteis", "ao1990-br", "ao1990-pt") == "o tátil e os táteis"
+    assert convert("o táctil e os tácteis", "pt_1973", "ao1990-pt") == "o táctil e os tácteis"
 
 
-def test_adjective_datilar_plural_takes_the_consonant():
+def test_adjective_datilar_plural_keeps_the_written_form():
     # Aulete, datilar: "adj. || dactilar"; Dicio, datilar: "Relativo ou pertencente aos dedos ... Var: dactilar."
     assert (convert("a impressão datilar e as impressões datilares", "ao1990-br", "ao1990-pt")
-            == "a impressão dactilar e as impressões dactilares")
+            == "a impressão datilar e as impressões datilares")
 
 
 # The plural of each ending that the dual cells have, written out per ending: -s after a
@@ -210,17 +215,17 @@ def test_every_dual_cell_plural_takes_the_consonant(table, cells):
     assert plurals > len(cells) / 2
 
 
-def test_the_rule_is_the_silent_cp_feature():
-    without = FEATURES - {"silent-cp"}
-    # origin/dev output, with or without the feature
-    assert convert("o setor", "ao1990-br", "ao1990-pt", features=without) == "o setor"
-    assert convert("o setor", "ao1990-br", "ao1990-pt") == "o sector"
+@pytest.mark.parametrize("features", [FEATURES, FEATURES - {"silent-cp"}])
+def test_a_dual_keeps_the_written_form_with_or_without_silent_cp(features):
+    assert convert("o setor", "ao1990-br", "ao1990-pt", features=features) == "o setor"
+    assert convert("o sector", "pt_1973", "ao1990-pt", features=features) == "o sector"
 
 
-def test_each_element_of_a_compound_takes_the_consonant():
-    assert convert("o setor e o setor-chave", "ao1990-br", "ao1990-pt") == "o sector e o sector-chave"
+def test_each_element_of_a_compound_keeps_the_written_form():
+    assert convert("o setor e o setor-chave", "ao1990-br", "ao1990-pt") == "o setor e o setor-chave"
+    assert convert("o sector e o sector-chave", "pt_1973", "ao1990-pt") == "o sector e o sector-chave"
     # a cell that is itself a compound converts as a whole
-    assert convert("a eletro-óptica", "ao1990-pt", "ao1990-br") == "a electro-óptica"
+    assert convert("a eletro-óptica", "ao1990-pt", "ao1990-br") == "a eletro-óptica"
 
 
 @pytest.mark.parametrize("word", sorted(HOMOGRAPHS))
@@ -285,10 +290,23 @@ def _dev_rows():
                 yield word, src, dst, out
 
 
-def _volp_form(out, dst):
+_VOLP_DUALS = get_lexicon().ao_br_volp_duals
+
+
+def _cp(word):
+    return sum(map(word.count, "cpm"))
+
+
+def _volp_form(word, out, dst):
+    """The VOLP form of ``out``, or ``out`` itself where it is the bare form of a VOLP dual
+    and the VOLP form has a c or p more than the source ``word`` (Base IV 1.º c)."""
     if dst != "ao1990-br":
         return out
-    return _VOLP.get(out) or "-".join(_VOLP.get(p, p) for p in out.split("-"))
+    form = _VOLP.get(out) or "-".join(_VOLP.get(p, p) for p in out.split("-"))
+    if _cp(form) > _cp(word) and (out in _VOLP_DUALS or all(p in _VOLP_DUALS or _VOLP.get(p, p) == p
+                                                            for p in out.split("-"))):
+        return out
+    return form
 
 
 #: AO1990 Base XVI 2º a joins a prefix before s and doubles it (antissemita); origin/dev
@@ -300,5 +318,5 @@ def test_pt_pt_dual_toward_pt_br_converts_as_on_dev():
     rows = list(_dev_rows())
     assert len(rows) == 2816
     wrong = [(w, s, d, out, convert(w, s, d)) for w, s, d, out in rows
-             if convert(w, s, d) != _JOINED.get((w, s, d), _volp_form(out, d))]
+             if convert(w, s, d) != _JOINED.get((w, s, d), _volp_form(w, out, d))]
     assert wrong == []

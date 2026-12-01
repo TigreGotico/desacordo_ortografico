@@ -103,11 +103,11 @@ def test_a_pt_br_target_drops_the_p_where_the_vocabulary_does():
 
 
 @pytest.mark.parametrize("src", ["pt_1973", "br_1971"])
-def test_a_dual_verb_keeps_the_consonant_in_every_form(src):
-    """datilografar | dactilografar is a Base IV 1º c dual: the infinitive writes the form with
-    the consonant (VOLP: "datilografar v. | dactilografar v."), and so does each form."""
-    assert convert("datilografar", src, PT) == "dactilografar"
-    assert convert("datilografou", src, PT) == "dactilografou"
+def test_a_dual_verb_keeps_the_written_form_in_every_form(src):
+    """datilografar | dactilografar is a Base IV 1º c dual (VOLP: "datilografar v. |
+    dactilografar v."): the infinitive and each form keep the form the source writes."""
+    assert convert("datilografar", src, PT) == "datilografar"
+    assert convert("datilografou", src, PT) == "datilografou"
     assert convert("dactilografou", src, PT) == "dactilografou"
     assert convert("dactilografou", src, BR) == "dactilografou"
 
