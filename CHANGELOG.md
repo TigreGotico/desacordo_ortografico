@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.54a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.54a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.53a1...0.3.54a1)
+
+**Merged pull requests:**
+
+- fix: restore the verb colhêr for bare colher toward br\_1943 [\#148](https://github.com/TigreGotico/desacordo_ortografico/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.53a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.53a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.52a1...0.3.53a1)
@@ -686,10 +694,6 @@
 ## [0.1.10a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.10a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.9a1...0.1.10a1)
-
-**Merged pull requests:**
-
-- fix: leave acronyms in mixed-case text as written [\#11](https://github.com/TigreGotico/desacordo_ortografico/pull/11) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.9a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.9a1) (2026-11-13)
 
