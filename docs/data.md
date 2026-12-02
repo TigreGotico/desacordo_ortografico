@@ -48,7 +48,7 @@ Each row of the spelling table names its norm and its source:
 
 `--dry-run DIR` writes each CSV and its dataset card to `DIR/<dataset>/` and uploads nothing. `--upload --base DIR` uploads a reviewed dry run. A change to the table reaches the Hub only after an upload. The script needs `huggingface_hub`, which the package does not install.
 
-Language models wrote a parallel silver corpus, and no person checked it. It is published as [TigreGotico/desacordo_ortografico](https://huggingface.co/datasets/TigreGotico/desacordo_ortografico). The [benchmark README](../benchmark/README.md) describes it.
+Language models wrote a parallel silver corpus, and no person checked it. It is published as [TigreGotico/desacordo_ortografico](https://huggingface.co/datasets/TigreGotico/desacordo_ortografico). The [benchmark README](../benchmark/README.md) describes it. Scores on the silver corpus measure agreement with the cleaned silver corpus, not accuracy on independent data, because the library's maps helped to clean the AO1990 cells.
 
 ---
 [← Orthographies](orthographies.md) · [Home](index.md) · [Sources →](sources.md)
