@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.6a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.6a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.5a1...0.5.6a1)
+
+**Merged pull requests:**
+
+- chore\(bench\): score convert\(\) on the ILTEC Portal Novo Acordo lists [\#165](https://github.com/TigreGotico/desacordo_ortografico/pull/165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the acute on the stressed u of -gúe/-qúe verb forms \(AO1990 Base X 7º\) [\#164](https://github.com/TigreGotico/desacordo_ortografico/pull/164) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.5a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.5a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.4a1...0.5.5a1)
@@ -739,10 +748,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.15a1...0.1.16a1)
 
-**Merged pull requests:**
-
-- fix: write Brazilian spellings in the Brazilian cells of the silver corpus [\#25](https://github.com/TigreGotico/desacordo_ortografico/pull/25) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.1.15a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.15a1) (2026-11-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.14a1...0.1.15a1)
@@ -770,10 +775,6 @@
 ## [0.1.11a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.11a2) (2026-11-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.11a1...0.1.11a2)
-
-**Merged pull requests:**
-
-- chore: name the language-model benchmark corpus silver [\#24](https://github.com/TigreGotico/desacordo_ortografico/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.1.11a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.11a1) (2026-11-14)
 
