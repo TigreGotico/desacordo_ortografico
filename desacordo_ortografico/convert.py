@@ -211,6 +211,8 @@ class OrthographyConverter:
         held = [k or w.lower() in valid
                 or (not d and rules.lookup_with_ar_forms(w.lower(), valid_verbs) is not None)
                 for w, k, d in zip(written, kept, decided)]
+        # a locution that loses its hyphens (Base XV) keeps the capital of its proper noun
+        locution_names = self.lex.locution_names if dst.era == Era.AO1990 else {}
         out = text
         for edge_name, _frm, forward in steps:
             edge = self._edges[edge_name]
@@ -221,9 +223,14 @@ class OrthographyConverter:
             # the words before it still line up one to one with the words after it
             tags = rules.align_tags(rules.words(out), pos_tags or []) if guess else []
             own = pt_words if edge_name == "ptbr_divergence" else {}
-            out, sources = rules.map_words(
-                out, lambda i, w, p=step_pass, k=own: None if held[i] else k.get(w) or p.apply(
-                    w, enabled, decided[i]), is_word)
+
+            def step(i: int, w: str, p: _Pass = step_pass, k: Mapping[str, str] = own) -> Optional[str]:
+                if held[i]:
+                    return None
+                form = k.get(w) or p.apply(w, enabled, decided[i])
+                return locution_names.get(form, form)
+
+            out, sources = rules.map_words(out, step, is_word)
             written, held, named, kept, decided = (
                 [x[i] for i in sources] for x in (written, held, named, kept, decided))
             if guess:
@@ -339,7 +346,8 @@ class OrthographyConverter:
 
         # month and season casing depends on the position in the sentence, so it runs on the text
         if "months" in enabled:
-            out = rules.recase_months(out, lowercase=(dst.era == Era.AO1990))
+            family = "ao1990" if dst.era == Era.AO1990 else dst.variant.value
+            out = rules.recase_months(out, family)
         result.text = out
         result.alternatives = self._collect_alternatives(text, dst)
         return result

@@ -178,19 +178,19 @@ class TestHyphenRS:
 
 class TestMonths:
     def test_lowercase_midsentence(self):
-        assert rules.recase_months("Em Janeiro e em Agosto", True) == "Em janeiro e em agosto"
+        assert rules.recase_months("Em Janeiro e em Agosto", "ao1990") == "Em janeiro e em agosto"
 
     def test_capitalise_midsentence(self):
-        assert rules.recase_months("em janeiro choveu", False) == "em Janeiro choveu"
+        assert rules.recase_months("em janeiro choveu", "pt") == "em Janeiro choveu"
 
     def test_sentence_initial_kept_capital(self):
         # a month opening the sentence stays capitalised in every norm
-        assert rules.recase_months("Janeiro foi frio.", True) == "Janeiro foi frio."
-        assert rules.recase_months("Janeiro foi frio.", False) == "Janeiro foi frio."
+        assert rules.recase_months("Janeiro foi frio.", "ao1990") == "Janeiro foi frio."
+        assert rules.recase_months("Janeiro foi frio.", "pt") == "Janeiro foi frio."
 
     def test_non_month_untouched(self):
-        assert rules.recase_months("Lisboa em Maio", True) == "Lisboa em maio"
-        assert rules.recase_months("Lisboa é bonita", True) == "Lisboa é bonita"
+        assert rules.recase_months("Lisboa em Maio", "ao1990") == "Lisboa em maio"
+        assert rules.recase_months("Lisboa é bonita", "ao1990") == "Lisboa é bonita"
 
 
 class TestApplyToWords:

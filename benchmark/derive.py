@@ -163,11 +163,11 @@ def derive(sentence, M):
     br_1971 = _TOK.sub(to_br71, ao_br)
 
     # month/season casing (text level): pre-AO1990 capitalises months
-    pt_1973 = rules.recase_months(pt_1973, lowercase=False)
-    etymological = rules.recase_months(etymological, lowercase=False)
-    ao1990_pt = rules.recase_months(sentence, lowercase=True)
-    ao_br = rules.recase_months(ao_br, lowercase=True)
-    br_1971 = rules.recase_months(br_1971, lowercase=True)   # Brazil lowercased months in 1943
+    pt_1973 = rules.recase_months(pt_1973, "pt")
+    etymological = rules.recase_months(etymological, "")
+    ao1990_pt = rules.recase_months(sentence, "ao1990")
+    ao_br = rules.recase_months(ao_br, "ao1990")
+    br_1971 = rules.recase_months(br_1971, "br")   # Brazil lowercased months in 1943
 
     cells = {"etymological": etymological, "pt_1973": pt_1973, "ao1990-pt": ao1990_pt,
              "br_1971": br_1971, "ao1990-br": ao_br}

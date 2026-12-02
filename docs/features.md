@@ -141,7 +141,7 @@ Two more rows of the map change hyphens.
 | Feature | What it changes | Edges |
 | --- | --- | --- |
 | `ao-map-join` | AO1990 map rows that fuse hyphenated parts (auto-retrato -> autorretrato) | ao1990_pt, ao1990_br |
-| `ao-map-locution` | AO1990 map rows whose hyphens become spaces (fim-de-semana -> fim de semana) | ao1990_pt, ao1990_br |
+| `ao-map-locution` | AO1990 map rows whose hyphens become spaces (fim-de-semana -> fim de semana); a proper noun in the locution keeps its capital (`data/locution_names.json`, bálsamo-do-canadá -> bálsamo do Canadá) | ao1990_pt, ao1990_br |
 
 ### AO1990 rules
 
@@ -214,12 +214,15 @@ The step gives each pt-BR word that `data/volp_ao1990_br.json` holds the form of
 
 ### `months`
 
-The step sets the case of months and seasons on every conversion.
+The step sets the case of months, seasons and Fulano, Sicrano and Beltrano on every conversion.
 
-- Toward an older norm a month takes a capital, and so does a season that opens a sentence.
-- Toward AO1990 a month takes lowercase.
-- At the start of a sentence a month keeps the case it was written in.
+- Toward AO1990 these words take lowercase (Base XIX 1º b: outubro, primavera; the Portal Novo Acordo lists: Fulano -> fulano).
+- Toward pt_1945 and pt_1973 a month and a season take a capital (1945 Acordo, Base XLIX 39: Abril, Outono). Fulano takes a capital, but not after an article or a demonstrative (Base XLIX 40: esse fulano).
+- Toward br_1943 and br_1971 a month and a season take lowercase (Formulário of 1943, 49. 3.º). Fulano stays as written.
+- Toward the etymological and the 1911 norm a month takes a capital, and a season inside a sentence takes lowercase.
+- At the start of a sentence a word keeps the case it was written in toward a lowercase norm, and takes a capital toward the other norms.
 - An opening quote or bracket does not stop a sentence opening («Janeiro chegou», disse ele).
+- A text of one word is a headword, not a sentence, so it takes the case of the target norm (Abril -> abril).
 
 ## How the word maps behave
 

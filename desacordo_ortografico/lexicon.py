@@ -654,6 +654,12 @@ class Lexicon:
         return out
 
     @cached_property
+    def locution_names(self) -> Dict[str, str]:
+        """The AO1990 locutions of ``data/locution_names.json`` that hold a proper noun,
+        keyed by the form in lowercase (bálsamo do canadá -> bálsamo do Canadá)."""
+        return {row["form"].lower(): row["form"] for row in _load("locution_names.json")["rows"]}
+
+    @cached_property
     def foreign_words(self) -> FrozenSet[str]:
         """The foreign words of ``data/foreign_words.json``, which the 1911 rules leave as
         written (apartheid, hall, byte)."""
