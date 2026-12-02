@@ -848,7 +848,7 @@ def recase_months(text: str, target: str) -> str:
       escrever-se com inicial minúscula". A season is a common noun there too. Fulano
       stays as written.
     - ``"pt"``: the 1945 Acordo, Base XXXIX, writes "os nomes pertencentes ao
-      calendário" with a capital (Abril, Outono, Primavera), and 40 writes Fulano with
+      calendário" with a capital (Abril, Outono, Primavera), and Base XL writes Fulano with
       a capital unless a determiner comes before it (esse fulano).
     - any other value (etymological, 1911): a month takes a capital, a season inside a
       sentence is lowercase.

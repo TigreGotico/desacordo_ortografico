@@ -29,7 +29,7 @@ def test_season_and_person_lowercase_inside_a_sentence():
 
 
 # 1945 Acordo, Base XXXIX: "os nomes pertencentes ao calendário [...] escrevem-se todos
-# com maiúscula inicial [...] Abril, [...] Outono, Primavera"; 40: "Fulano, Sicrano,
+# com maiúscula inicial [...] Abril, [...] Outono, Primavera"; Base XL: "Fulano, Sicrano,
 # Beltrano [...] Quando, porém, um destes vocábulos é sinónimo de indivíduo [...] esse
 # fulano; aquela fulana; um fulano qualquer".
 @pytest.mark.parametrize("new, old", [
