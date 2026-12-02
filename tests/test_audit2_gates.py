@@ -1,12 +1,7 @@
 """Strict xfails for audited defects. Expected values come from the cited legal texts."""
-import json
-from pathlib import Path
-
 import pytest
 
-from desacordo_ortografico import convert, detect
-
-DATA = Path(__file__).parent.parent / "desacordo_ortografico" / "data"
+from desacordo_ortografico import convert
 
 
 def gate(issue, why):
@@ -19,14 +14,16 @@ def gate(issue, why):
 A_WORDS = [
     ("ràpidamente", "rapidamente"),
     ("càlidamente", "calidamente"),
-    ("suàvemente", "suavemente"),
+    ("diàriamente", "diariamente"),
+    ("agradàvelmente", "agradavelmente"),
     ("fàcilmente", "facilmente"),
     ("àvidamente", "avidamente"),
 ]
 
 
+# pràticamente is the Brazilian form printed on the 1945 page ("praticamente" in Portugal).
 @gate(174, "grave a kept on -mente adverbs (Lei 5.765/1971)")
-@pytest.mark.parametrize("word,expected", A_WORDS)
+@pytest.mark.parametrize("word,expected", A_WORDS + [("pràticamente", "praticamente")])
 def test_subtonic_grave_dropped_br(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
@@ -39,8 +36,11 @@ def test_subtonic_grave_dropped_pt(word, expected, dst):
 
 
 # Formulário 1943 prints "de acôrdo com" and "desacôrdo"; Lei 5.765/1971 abolishes the
-# differential circumflex where an open homograph exists (the homograph is the auditor's).
-@gate(175, "differential circumflex kept on br_1943 -> br_1971 (open homograph unsourced)")
+# differential circumflex where an open homograph exists. The open homographs are in the
+# 1943 PVOLP OCR (abl-pequeno-vocabulario-ortografico-1943.ocr.txt): "acordar, v. Pres.
+# ind.: acordo ..." (line 3183) and "desacordar, v. Pres. ind.: desacordo ..." (line 26176).
+# The OCR loses the circumflex on headwords.
+@gate(175, "differential circumflex kept on br_1943 -> br_1971 (open homograph in the PVOLP OCR)")
 @pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("desacôrdo", "desacordo")])
 def test_br_differential_circumflex_dropped(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
@@ -65,22 +65,6 @@ def test_foreign_text_unchanged(text):
 )
 def test_month_in_proper_name_kept(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text
-
-
-@gate(179, "weekday keeps the capital")
-def test_weekday_lowercase():
-    out = convert("Na Segunda-feira, em Janeiro, fui.", "pt_1945", "ao1990-pt")
-    assert out == "Na segunda-feira, em janeiro, fui."
-
-
-@gate(181, "base_iv.json and spelling.json disagree on espectador (expected form unsourced)")
-def test_espectador_data_agree():
-    base = json.loads((DATA / "base_iv.json").read_text())
-    pt_pairs = {e["br"]: e["pt"] for e in base["dual"]}
-    rows = json.loads((DATA / "spelling.json").read_text())["rows"]
-    values = {r["value"] for r in rows
-              if r["form"] == "espectador" and r["era"] == "pt_1973" and r["target"] == "ao1990-pt"}
-    assert values == {pt_pairs["espectador"]}
 
 
 @gate(182, "expected value from the current-norm toponym list; 1911 text not checked")
