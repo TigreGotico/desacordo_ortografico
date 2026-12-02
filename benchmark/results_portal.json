@@ -1,0 +1,1188 @@
+{
+ "dataset": "TigreGotico/portal-novo-acordo-ortografico",
+ "revision": "d6851ce399b0b828540d316a8bc46fc25afbd2d5",
+ "source": "ILTEC Portal da Língua Portuguesa, Novo Acordo lists (livre acesso, © ILTEC)",
+ "directions": {
+  "pt_1973->ao1990-pt": {
+   "cases": 9833,
+   "correct": 9715,
+   "accuracy": 0.988,
+   "first_misses": [
+    {
+     "input": "Abril",
+     "output": "Abril",
+     "gold": [
+      "abril"
+     ]
+    },
+    {
+     "input": "Agosto",
+     "output": "Agosto",
+     "gold": [
+      "agosto"
+     ]
+    },
+    {
+     "input": "arco-de-deus",
+     "output": "arco de deus",
+     "gold": [
+      "arco de Deus"
+     ]
+    },
+    {
+     "input": "bálsamo-do-canadá",
+     "output": "bálsamo do canadá",
+     "gold": [
+      "bálsamo do Canadá"
+     ]
+    },
+    {
+     "input": "Beltrano",
+     "output": "Beltrano",
+     "gold": [
+      "beltrano"
+     ]
+    },
+    {
+     "input": "camisa-de-vénus",
+     "output": "camisa de vénus",
+     "gold": [
+      "camisa de Vénus",
+      "camisa de Vênus"
+     ]
+    },
+    {
+     "input": "dança-de-são-vito",
+     "output": "dança de são vito",
+     "gold": [
+      "dança de São Vito"
+     ]
+    },
+    {
+     "input": "Dezembro",
+     "output": "Dezembro",
+     "gold": [
+      "dezembro"
+     ]
+    },
+    {
+     "input": "Estio",
+     "output": "Estio",
+     "gold": [
+      "estio"
+     ]
+    },
+    {
+     "input": "febre-de-malta",
+     "output": "febre de malta",
+     "gold": [
+      "febre de Malta"
+     ]
+    },
+    {
+     "input": "Fevereiro",
+     "output": "Fevereiro",
+     "gold": [
+      "fevereiro"
+     ]
+    },
+    {
+     "input": "fogo-de-bengala",
+     "output": "fogo de bengala",
+     "gold": [
+      "fogo de Bengala"
+     ]
+    },
+    {
+     "input": "fogo-de-santelmo",
+     "output": "fogo de santelmo",
+     "gold": [
+      "fogo de Santelmo"
+     ]
+    },
+    {
+     "input": "fogo-de-santo-antão",
+     "output": "fogo de santo antão",
+     "gold": [
+      "fogo de Santo Antão"
+     ]
+    },
+    {
+     "input": "folha-de-flandres",
+     "output": "folha de flandres",
+     "gold": [
+      "folha de Flandres"
+     ]
+    },
+    {
+     "input": "fula-de-gabu",
+     "output": "fula de gabu",
+     "gold": [
+      "fula de Gabu"
+     ]
+    },
+    {
+     "input": "Fulano",
+     "output": "Fulano",
+     "gold": [
+      "fulano"
+     ]
+    },
+    {
+     "input": "gesso-de-paris",
+     "output": "gesso de paris",
+     "gold": [
+      "gesso de Paris"
+     ]
+    },
+    {
+     "input": "grosso-de-nápoles",
+     "output": "grosso de nápoles",
+     "gold": [
+      "grosso de Nápoles"
+     ]
+    },
+    {
+     "input": "Inverno",
+     "output": "Inverno",
+     "gold": [
+      "inverno"
+     ]
+    }
+   ]
+  },
+  "br_1971->ao1990-br": {
+   "cases": 10023,
+   "correct": 9915,
+   "accuracy": 0.9892,
+   "first_misses": [
+    {
+     "input": "antiinfeccioso",
+     "output": "antiinfeccioso",
+     "gold": [
+      "anti-infecioso",
+      "anti-infeccioso"
+     ]
+    },
+    {
+     "input": "antiinfecioso",
+     "output": "antiinfecioso",
+     "gold": [
+      "anti-infecioso",
+      "anti-infeccioso"
+     ]
+    },
+    {
+     "input": "arco-de-deus",
+     "output": "arco de deus",
+     "gold": [
+      "arco de Deus"
+     ]
+    },
+    {
+     "input": "bálsamo-do-canadá",
+     "output": "bálsamo do canadá",
+     "gold": [
+      "bálsamo do Canadá"
+     ]
+    },
+    {
+     "input": "camisa-de-vênus",
+     "output": "camisa de vênus",
+     "gold": [
+      "camisa de Vénus",
+      "camisa de Vênus"
+     ]
+    },
+    {
+     "input": "cistorréia",
+     "output": "cistorreia",
+     "gold": [
+      "cistiorreia"
+     ]
+    },
+    {
+     "input": "contra-erva",
+     "output": "contra-erva",
+     "gold": [
+      "contraerva"
+     ]
+    },
+    {
+     "input": "dança-de-são-vito",
+     "output": "dança de são vito",
+     "gold": [
+      "dança de São Vito"
+     ]
+    },
+    {
+     "input": "fato-de-macaco",
+     "output": "facto de macaco",
+     "gold": [
+      "fato de macaco"
+     ]
+    },
+    {
+     "input": "fato-de-saia-e-casaco",
+     "output": "facto de saia e casaco",
+     "gold": [
+      "fato de saia e casaco"
+     ]
+    },
+    {
+     "input": "febre-de-malta",
+     "output": "febre de malta",
+     "gold": [
+      "febre de Malta"
+     ]
+    },
+    {
+     "input": "fogo-de-bengala",
+     "output": "fogo de bengala",
+     "gold": [
+      "fogo de Bengala"
+     ]
+    },
+    {
+     "input": "fogo-de-santelmo",
+     "output": "fogo de santelmo",
+     "gold": [
+      "fogo de Santelmo"
+     ]
+    },
+    {
+     "input": "fogo-de-santo-antão",
+     "output": "fogo de santo antão",
+     "gold": [
+      "fogo de Santo Antão"
+     ]
+    },
+    {
+     "input": "folha-de-flandres",
+     "output": "folha de flandres",
+     "gold": [
+      "folha de Flandres"
+     ]
+    },
+    {
+     "input": "fotelectricidade",
+     "output": "fotelectricidade",
+     "gold": [
+      "foteletricidade"
+     ]
+    },
+    {
+     "input": "fula-de-gabu",
+     "output": "fula de gabu",
+     "gold": [
+      "fula de Gabu"
+     ]
+    },
+    {
+     "input": "gesso-de-paris",
+     "output": "gesso de paris",
+     "gold": [
+      "gesso de Paris"
+     ]
+    },
+    {
+     "input": "grosso-de-nápoles",
+     "output": "grosso de nápoles",
+     "gold": [
+      "grosso de Nápoles"
+     ]
+    },
+    {
+     "input": "herói-cômico",
+     "output": "herói-cômico",
+     "gold": [
+      "heroi-cómico",
+      "heroi-cômico"
+     ]
+    }
+   ]
+  },
+  "ao1990-pt->pt_1973": {
+   "cases": 5652,
+   "correct": 4916,
+   "accuracy": 0.8698,
+   "first_misses": [
+    {
+     "input": "acha de armas",
+     "output": "acha de armas",
+     "gold": [
+      "acha-de-armas"
+     ]
+    },
+    {
+     "input": "açúcar de madeira",
+     "output": "açúcar de madeira",
+     "gold": [
+      "açúcar-de-madeira"
+     ]
+    },
+    {
+     "input": "água de força",
+     "output": "água de força",
+     "gold": [
+      "água-de-força"
+     ]
+    },
+    {
+     "input": "água de lume",
+     "output": "água de lume",
+     "gold": [
+      "água-de-lume"
+     ]
+    },
+    {
+     "input": "água de mesa",
+     "output": "água de mesa",
+     "gold": [
+      "água-de-mesa"
+     ]
+    },
+    {
+     "input": "água de végeto",
+     "output": "água de végeto",
+     "gold": [
+      "água-de-végeto"
+     ]
+    },
+    {
+     "input": "ajudante de campo",
+     "output": "ajudante de campo",
+     "gold": [
+      "ajudante-de-campo"
+     ]
+    },
+    {
+     "input": "ajudante de ordens",
+     "output": "ajudante de ordens",
+     "gold": [
+      "ajudante-de-ordens"
+     ]
+    },
+    {
+     "input": "alfinete de ama",
+     "output": "alfinete de ama",
+     "gold": [
+      "alfinete-de-ama"
+     ]
+    },
+    {
+     "input": "algodão das laranjeiras",
+     "output": "algodão das laranjeiras",
+     "gold": [
+      "algodão-das-laranjeiras"
+     ]
+    },
+    {
+     "input": "algodão das oliveiras",
+     "output": "algodão das oliveiras",
+     "gold": [
+      "algodão-das-oliveiras"
+     ]
+    },
+    {
+     "input": "algodão de vidro",
+     "output": "algodão de vidro",
+     "gold": [
+      "algodão-de-vidro"
+     ]
+    },
+    {
+     "input": "algodão em rama",
+     "output": "algodão em rama",
+     "gold": [
+      "algodão-em-rama"
+     ]
+    },
+    {
+     "input": "alma do padeiro",
+     "output": "alma do padeiro",
+     "gold": [
+      "alma-do-padeiro"
+     ]
+    },
+    {
+     "input": "almécega do brasil",
+     "output": "almécega do brasil",
+     "gold": [
+      "almécega-do-brasil"
+     ]
+    },
+    {
+     "input": "ama de leite",
+     "output": "ama de leite",
+     "gold": [
+      "ama-de-leite"
+     ]
+    },
+    {
+     "input": "amigo da onça",
+     "output": "amigo da onça",
+     "gold": [
+      "amigo-da-onça"
+     ]
+    },
+    {
+     "input": "angu de caroço",
+     "output": "angu de caroço",
+     "gold": [
+      "angu-de-caroço"
+     ]
+    },
+    {
+     "input": "anjo da guarda",
+     "output": "anjo da guarda",
+     "gold": [
+      "anjo-da-guarda"
+     ]
+    },
+    {
+     "input": "arco da aliança",
+     "output": "arco da aliança",
+     "gold": [
+      "arco-da-aliança"
+     ]
+    }
+   ]
+  },
+  "ao1990-br->br_1971": {
+   "cases": 4685,
+   "correct": 3940,
+   "accuracy": 0.841,
+   "first_misses": [
+    {
+     "input": "abril",
+     "output": "Abril",
+     "gold": [
+      "abril"
+     ]
+    },
+    {
+     "input": "acha de armas",
+     "output": "acha de armas",
+     "gold": [
+      "acha-de-armas"
+     ]
+    },
+    {
+     "input": "açúcar de madeira",
+     "output": "açúcar de madeira",
+     "gold": [
+      "açúcar-de-madeira"
+     ]
+    },
+    {
+     "input": "agosto",
+     "output": "Agosto",
+     "gold": [
+      "agosto"
+     ]
+    },
+    {
+     "input": "água de força",
+     "output": "água de força",
+     "gold": [
+      "água-de-força"
+     ]
+    },
+    {
+     "input": "água de lume",
+     "output": "água de lume",
+     "gold": [
+      "água-de-lume"
+     ]
+    },
+    {
+     "input": "água de mesa",
+     "output": "água de mesa",
+     "gold": [
+      "água-de-mesa"
+     ]
+    },
+    {
+     "input": "água de végeto",
+     "output": "água de végeto",
+     "gold": [
+      "água-de-végeto"
+     ]
+    },
+    {
+     "input": "ajudante de campo",
+     "output": "ajudante de campo",
+     "gold": [
+      "ajudante-de-campo"
+     ]
+    },
+    {
+     "input": "ajudante de ordens",
+     "output": "ajudante de ordens",
+     "gold": [
+      "ajudante-de-ordens"
+     ]
+    },
+    {
+     "input": "alfinete de ama",
+     "output": "alfinete de ama",
+     "gold": [
+      "alfinete-de-ama"
+     ]
+    },
+    {
+     "input": "algodão das laranjeiras",
+     "output": "algodão das laranjeiras",
+     "gold": [
+      "algodão-das-laranjeiras"
+     ]
+    },
+    {
+     "input": "algodão das oliveiras",
+     "output": "algodão das oliveiras",
+     "gold": [
+      "algodão-das-oliveiras"
+     ]
+    },
+    {
+     "input": "algodão de vidro",
+     "output": "algodão de vidro",
+     "gold": [
+      "algodão-de-vidro"
+     ]
+    },
+    {
+     "input": "algodão em rama",
+     "output": "algodão em rama",
+     "gold": [
+      "algodão-em-rama"
+     ]
+    },
+    {
+     "input": "alma do padeiro",
+     "output": "alma do padeiro",
+     "gold": [
+      "alma-do-padeiro"
+     ]
+    },
+    {
+     "input": "almécega do brasil",
+     "output": "almécega do brasil",
+     "gold": [
+      "almécega-do-brasil"
+     ]
+    },
+    {
+     "input": "ama de leite",
+     "output": "ama de leite",
+     "gold": [
+      "ama-de-leite"
+     ]
+    },
+    {
+     "input": "amigo da onça",
+     "output": "amigo da onça",
+     "gold": [
+      "amigo-da-onça"
+     ]
+    },
+    {
+     "input": "angu de caroço",
+     "output": "angu de caroço",
+     "gold": [
+      "angu-de-caroço"
+     ]
+    }
+   ]
+  },
+  "verbs pt_1973->ao1990-pt": {
+   "cases": 94,
+   "correct": 46,
+   "accuracy": 0.4894,
+   "first_misses": [
+    {
+     "input": "adeqúe",
+     "output": "adeqúe",
+     "gold": [
+      "adeque"
+     ]
+    },
+    {
+     "input": "adeqúes",
+     "output": "adeqúes",
+     "gold": [
+      "adeques"
+     ]
+    },
+    {
+     "input": "agúe",
+     "output": "agúe",
+     "gold": [
+      "ague"
+     ]
+    },
+    {
+     "input": "agúes",
+     "output": "agúes",
+     "gold": [
+      "agues"
+     ]
+    },
+    {
+     "input": "antedêmos",
+     "output": "antedêmos",
+     "gold": [
+      "antedemos, antedêmos"
+     ]
+    },
+    {
+     "input": "apanigúe",
+     "output": "apanigúe",
+     "gold": [
+      "apanigue"
+     ]
+    },
+    {
+     "input": "apanigúes",
+     "output": "apanigúes",
+     "gold": [
+      "apanigues"
+     ]
+    },
+    {
+     "input": "apazigúe",
+     "output": "apazigúe",
+     "gold": [
+      "apazigue"
+     ]
+    },
+    {
+     "input": "apazigúes",
+     "output": "apazigúes",
+     "gold": [
+      "apazigues"
+     ]
+    },
+    {
+     "input": "apropinqúe",
+     "output": "apropinqúe",
+     "gold": [
+      "apropinque"
+     ]
+    },
+    {
+     "input": "apropinqúes",
+     "output": "apropinqúes",
+     "gold": [
+      "apropinques"
+     ]
+    },
+    {
+     "input": "atregúe",
+     "output": "atregúe",
+     "gold": [
+      "atregue"
+     ]
+    },
+    {
+     "input": "atregúes",
+     "output": "atregúes",
+     "gold": [
+      "atregues"
+     ]
+    },
+    {
+     "input": "averigúe",
+     "output": "averigúe",
+     "gold": [
+      "averigue"
+     ]
+    },
+    {
+     "input": "averigúes",
+     "output": "averigúes",
+     "gold": [
+      "averigues"
+     ]
+    },
+    {
+     "input": "circunvêem",
+     "output": "circunveem",
+     "gold": [
+      "circumveem"
+     ]
+    },
+    {
+     "input": "coliqúe",
+     "output": "coliqúe",
+     "gold": [
+      "colique"
+     ]
+    },
+    {
+     "input": "coliqúes",
+     "output": "coliqúes",
+     "gold": [
+      "coliques"
+     ]
+    },
+    {
+     "input": "contigúe",
+     "output": "contigúe",
+     "gold": [
+      "contigue"
+     ]
+    },
+    {
+     "input": "contigúes",
+     "output": "contigúes",
+     "gold": [
+      "contigues"
+     ]
+    }
+   ]
+  },
+  "verbs ao1990-pt->pt_1973": {
+   "cases": 94,
+   "correct": 2,
+   "accuracy": 0.0213,
+   "first_misses": [
+    {
+     "input": "aboio",
+     "output": "aboio",
+     "gold": [
+      "abóio"
+     ]
+    },
+    {
+     "input": "aboias",
+     "output": "aboias",
+     "gold": [
+      "abóias"
+     ]
+    },
+    {
+     "input": "aboiam",
+     "output": "aboiam",
+     "gold": [
+      "abóiam"
+     ]
+    },
+    {
+     "input": "aboie",
+     "output": "aboie",
+     "gold": [
+      "abóie"
+     ]
+    },
+    {
+     "input": "aboies",
+     "output": "aboies",
+     "gold": [
+      "abóies"
+     ]
+    },
+    {
+     "input": "aboiem",
+     "output": "aboiem",
+     "gold": [
+      "abóiem"
+     ]
+    },
+    {
+     "input": "adeque",
+     "output": "adeque",
+     "gold": [
+      "adeqúe"
+     ]
+    },
+    {
+     "input": "adeques",
+     "output": "adeques",
+     "gold": [
+      "adeqúes"
+     ]
+    },
+    {
+     "input": "ague",
+     "output": "ague",
+     "gold": [
+      "agúe"
+     ]
+    },
+    {
+     "input": "agues",
+     "output": "agues",
+     "gold": [
+      "agúes"
+     ]
+    },
+    {
+     "input": "antedeem",
+     "output": "antedeem",
+     "gold": [
+      "antedêem"
+     ]
+    },
+    {
+     "input": "antedemos, antedêmos",
+     "output": "antedemos, antedêmos",
+     "gold": [
+      "antedêmos"
+     ]
+    },
+    {
+     "input": "anteveem",
+     "output": "anteveem",
+     "gold": [
+      "antevêem"
+     ]
+    },
+    {
+     "input": "apanigue",
+     "output": "apanigue",
+     "gold": [
+      "apanigúe"
+     ]
+    },
+    {
+     "input": "apanigues",
+     "output": "apanigues",
+     "gold": [
+      "apanigúes"
+     ]
+    },
+    {
+     "input": "apazigue",
+     "output": "apazigue",
+     "gold": [
+      "apazigúe"
+     ]
+    },
+    {
+     "input": "apazigues",
+     "output": "apazigues",
+     "gold": [
+      "apazigúes"
+     ]
+    },
+    {
+     "input": "apropinque",
+     "output": "apropinque",
+     "gold": [
+      "apropinqúe"
+     ]
+    },
+    {
+     "input": "apropinques",
+     "output": "apropinques",
+     "gold": [
+      "apropinqúes"
+     ]
+    },
+    {
+     "input": "atregue",
+     "output": "atregue",
+     "gold": [
+      "atregúe"
+     ]
+    }
+   ]
+  },
+  "verbs br_1971->ao1990-br": {
+   "cases": 94,
+   "correct": 46,
+   "accuracy": 0.4894,
+   "first_misses": [
+    {
+     "input": "adeqúe",
+     "output": "adeqúe",
+     "gold": [
+      "adeque"
+     ]
+    },
+    {
+     "input": "adeqúes",
+     "output": "adeqúes",
+     "gold": [
+      "adeques"
+     ]
+    },
+    {
+     "input": "agúe",
+     "output": "agúe",
+     "gold": [
+      "ague"
+     ]
+    },
+    {
+     "input": "agúes",
+     "output": "agúes",
+     "gold": [
+      "agues"
+     ]
+    },
+    {
+     "input": "antedêmos",
+     "output": "antedêmos",
+     "gold": [
+      "antedemos, antedêmos"
+     ]
+    },
+    {
+     "input": "apanigúe",
+     "output": "apanigúe",
+     "gold": [
+      "apanigue"
+     ]
+    },
+    {
+     "input": "apanigúes",
+     "output": "apanigúes",
+     "gold": [
+      "apanigues"
+     ]
+    },
+    {
+     "input": "apazigúe",
+     "output": "apazigúe",
+     "gold": [
+      "apazigue"
+     ]
+    },
+    {
+     "input": "apazigúes",
+     "output": "apazigúes",
+     "gold": [
+      "apazigues"
+     ]
+    },
+    {
+     "input": "apropinqúe",
+     "output": "apropinqúe",
+     "gold": [
+      "apropinque"
+     ]
+    },
+    {
+     "input": "apropinqúes",
+     "output": "apropinqúes",
+     "gold": [
+      "apropinques"
+     ]
+    },
+    {
+     "input": "atregúe",
+     "output": "atregúe",
+     "gold": [
+      "atregue"
+     ]
+    },
+    {
+     "input": "atregúes",
+     "output": "atregúes",
+     "gold": [
+      "atregues"
+     ]
+    },
+    {
+     "input": "averigúe",
+     "output": "averigúe",
+     "gold": [
+      "averigue"
+     ]
+    },
+    {
+     "input": "averigúes",
+     "output": "averigúes",
+     "gold": [
+      "averigues"
+     ]
+    },
+    {
+     "input": "circunvêem",
+     "output": "circunveem",
+     "gold": [
+      "circumveem"
+     ]
+    },
+    {
+     "input": "coliqúe",
+     "output": "coliqúe",
+     "gold": [
+      "colique"
+     ]
+    },
+    {
+     "input": "coliqúes",
+     "output": "coliqúes",
+     "gold": [
+      "coliques"
+     ]
+    },
+    {
+     "input": "contigúe",
+     "output": "contigúe",
+     "gold": [
+      "contigue"
+     ]
+    },
+    {
+     "input": "contigúes",
+     "output": "contigúes",
+     "gold": [
+      "contigues"
+     ]
+    }
+   ]
+  },
+  "verbs ao1990-br->br_1971": {
+   "cases": 94,
+   "correct": 3,
+   "accuracy": 0.0319,
+   "first_misses": [
+    {
+     "input": "aboio",
+     "output": "aboio",
+     "gold": [
+      "abóio"
+     ]
+    },
+    {
+     "input": "aboias",
+     "output": "aboias",
+     "gold": [
+      "abóias"
+     ]
+    },
+    {
+     "input": "aboiam",
+     "output": "aboiam",
+     "gold": [
+      "abóiam"
+     ]
+    },
+    {
+     "input": "aboie",
+     "output": "aboie",
+     "gold": [
+      "abóie"
+     ]
+    },
+    {
+     "input": "aboies",
+     "output": "aboies",
+     "gold": [
+      "abóies"
+     ]
+    },
+    {
+     "input": "aboiem",
+     "output": "aboiem",
+     "gold": [
+      "abóiem"
+     ]
+    },
+    {
+     "input": "adeque",
+     "output": "adeque",
+     "gold": [
+      "adeqúe"
+     ]
+    },
+    {
+     "input": "adeques",
+     "output": "adeques",
+     "gold": [
+      "adeqúes"
+     ]
+    },
+    {
+     "input": "ague",
+     "output": "ague",
+     "gold": [
+      "agúe"
+     ]
+    },
+    {
+     "input": "agues",
+     "output": "agues",
+     "gold": [
+      "agúes"
+     ]
+    },
+    {
+     "input": "antedeem",
+     "output": "antedeem",
+     "gold": [
+      "antedêem"
+     ]
+    },
+    {
+     "input": "antedemos, antedêmos",
+     "output": "antedemos, antedêmos",
+     "gold": [
+      "antedêmos"
+     ]
+    },
+    {
+     "input": "anteveem",
+     "output": "anteveem",
+     "gold": [
+      "antevêem"
+     ]
+    },
+    {
+     "input": "apanigue",
+     "output": "apanigue",
+     "gold": [
+      "apanigúe"
+     ]
+    },
+    {
+     "input": "apanigues",
+     "output": "apanigues",
+     "gold": [
+      "apanigúes"
+     ]
+    },
+    {
+     "input": "apazigue",
+     "output": "apazigue",
+     "gold": [
+      "apazigúe"
+     ]
+    },
+    {
+     "input": "apazigues",
+     "output": "apazigues",
+     "gold": [
+      "apazigúes"
+     ]
+    },
+    {
+     "input": "apropinque",
+     "output": "apropinque",
+     "gold": [
+      "apropinqúe"
+     ]
+    },
+    {
+     "input": "apropinques",
+     "output": "apropinques",
+     "gold": [
+      "apropinqúes"
+     ]
+    },
+    {
+     "input": "atregue",
+     "output": "atregue",
+     "gold": [
+      "atregúe"
+     ]
+    }
+   ]
+  }
+ }
+}

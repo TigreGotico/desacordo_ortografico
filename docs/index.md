@@ -19,6 +19,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | [features.md](features.md) | The 28 conversion features by edge, a chart of the words each one changes, and the rules of the word maps and the 1911 accent guess |
 | [orthographies.md](orthographies.md) | The eight norms, the rules that separate them and the official source of each rule |
 | [data.md](data.md) | Each JSON data file, how rows cite their source, and the Hugging Face datasets |
+| [portal_benchmark.md](portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal «Novo Acordo» word lists, per direction |
 
 ## Pick a starting page
 
