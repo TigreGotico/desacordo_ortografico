@@ -23,6 +23,16 @@ from desacordo_ortografico import convert_vocabulary, vocabulary_revision
         ("A rapariga chegou.", "pt-PT", "pt-BR", "A rapariga chegou."),
         ("A rapariga chegou.", "pt-BR", "pt-PT", "A rapariga chegou."),
         ("Pego o ônibus.", "pt-BR", "pt-BR", "Pego o ônibus."),
+        ("Olho a tela.", "pt-BR", "pt-PT", "Olho o ecrã."),
+        ("Está na tela.", "pt-BR", "pt-PT", "Está no ecrã."),
+        ("A tela quebrou.", "pt-BR", "pt-PT", "O ecrã quebrou."),
+        ("Olho o ecrã.", "pt-PT", "pt-BR", "Olho a tela."),
+        ("Está no ecrã.", "pt-PT", "pt-BR", "Está na tela."),
+        ("O ecrã quebrou.", "pt-PT", "pt-BR", "A tela quebrou."),
+        ("Comprei uma geladeira.", "pt-BR", "pt-PT", "Comprei um frigorífico."),
+        ("O time ganhou.", "pt-BR", "pt-PT", "A equipa ganhou."),
+        ("Paguei o pedágio.", "pt-BR", "pt-PT", "Paguei a portagem."),
+        ("Pelo ônibus.", "pt-BR", "pt-PT", "Pelo autocarro."),
     ],
 )
 def test_convert_vocabulary(text, source, target, expected):

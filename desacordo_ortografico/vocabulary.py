@@ -7,20 +7,64 @@ from tugalex.version import VERSION_STR
 
 LECTS = ("pt-BR", "pt-PT")
 
+# feminine -> masculine; the reverse direction inverts the table
+_DETERMINERS = {
+    "a": "o", "as": "os", "uma": "um", "umas": "uns",
+    "da": "do", "das": "dos", "na": "no", "nas": "nos",
+    "numa": "num", "numas": "nuns", "duma": "dum", "dumas": "duns",
+    "pela": "pelo", "pelas": "pelos", "à": "ao", "às": "aos",
+    "essa": "esse", "essas": "esses", "dessa": "desse", "dessas": "desses",
+    "nessa": "nesse", "nessas": "nesses", "esta": "este", "estas": "estes",
+    "desta": "deste", "destas": "destes", "nesta": "neste", "nestas": "nestes",
+    "aquela": "aquele", "aquelas": "aqueles", "daquela": "daquele",
+    "daquelas": "daqueles", "naquela": "naquele", "naquelas": "naqueles",
+}
+_TO_FEMININE = {m: f for f, m in _DETERMINERS.items()}
+
 
 def vocabulary_revision() -> str:
     """Version of the tugalex pair list that `convert_vocabulary` reads."""
     return VERSION_STR
 
 
+def _genders(pos: str) -> tuple[str, str] | None:
+    """(pt-BR gender, pt-PT gender) when the pair field lists one per side and they differ.
+
+    The field reads "br / pt", as in "nome feminino / masculino".
+    """
+    parts = pos.split("/")
+    if len(parts) != 2:
+        return None
+    found = [next((g for g in ("feminino", "masculino") if g in part), None) for part in parts]
+    return (found[0], found[1]) if found[0] and found[1] and found[0] != found[1] else None
+
+
 @lru_cache(maxsize=2)
-def _table(source: str) -> tuple[re.Pattern, dict[str, str]]:
-    pairs = tugalex.br_to_pt_map() if source == "pt-BR" else tugalex.pt_to_br_map()
+def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None]]]:
+    """Pattern of the source words and, per word, its target and the gender change.
+
+    The gender change is "to_masculine", "to_feminine" or None.
+    """
     avoid = {word.lower() for word in tugalex.false_friends()}
-    forms = {word.lower(): targets[0] for word, targets in pairs.items() if word.lower() not in avoid}
+    forms: dict[str, tuple[str, str | None]] = {}
+    for pair in tugalex.variant_pairs():
+        if source == "pt-BR":
+            word, form, side = pair["br"], pair["pt"], 0
+        else:
+            word, form, side = pair["pt"], pair["br"], 1
+        word = word.lower()
+        if word in avoid or word in forms:
+            continue
+        genders = _genders(pair["pos"])
+        change = None
+        if genders:
+            change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
+        forms[word] = (form, change)
     phrases = sorted(forms, key=len, reverse=True)
+    determiners = "|".join(sorted(_DETERMINERS.keys() | _TO_FEMININE.keys(), key=len, reverse=True))
     pattern = re.compile(
-        r"(?<![\w-])(" + "|".join(re.escape(p) for p in phrases) + r")(?![\w-])",
+        rf"(?:(?<![\w-])(?P<det>{determiners})(?P<space>\s+))?"
+        rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
         re.IGNORECASE,
     )
     return pattern, forms
@@ -38,7 +82,8 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     """Replace words and phrases of `source` by their `target` forms.
 
     Only vocabulary changes: spelling and grammar stay as written. Words that
-    tugalex lists as false friends are never changed.
+    tugalex lists as false friends are never changed. When the two forms differ in
+    gender, the determiner right before the word follows; adjectives do not.
     """
     for lect in (source, target):
         if lect not in LECTS:
@@ -46,4 +91,15 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     if source == target:
         return text
     pattern, forms = _table(source)
-    return pattern.sub(lambda m: _keep_case(m.group(0), forms[m.group(0).lower()]), text)
+
+    def swap(match: re.Match) -> str:
+        form, change = forms[match["word"].lower()]
+        out = _keep_case(match["word"], form)
+        det = match["det"]
+        if det is None:
+            return out
+        table = _DETERMINERS if change == "to_masculine" else _TO_FEMININE
+        new = table.get(det.lower()) if change else None
+        return (_keep_case(det, new) if new else det) + match["space"] + out
+
+    return pattern.sub(swap, text)

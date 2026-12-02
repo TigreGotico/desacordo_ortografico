@@ -28,13 +28,20 @@ see: `api.md`, `quickstart.md`, `index.md`
 - A match must start and end on a word boundary. "tremer" keeps its "trem".
 - Matching ignores case. The result keeps the case of the source: "Ônibus" gives "Autocarro", "ÔNIBUS" gives "AUTOCARRO".
 - When a word has more than one target form, the first form is used.
+- When the two forms differ in gender, the determiner right before the word follows: "a tela" gives "o ecrã" and "na tela" gives "no ecrã". The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only that one token changes.
 
 ```python
+>>> convert_vocabulary("Abri a tela na tela.", "pt-BR", "pt-PT")
+'Abri o ecrã no ecrã.'
 >>> convert_vocabulary("Ônibus, ÔNIBUS e ônibus.", "pt-BR", "pt-PT")
 'Autocarro, AUTOCARRO e autocarro.'
 >>> convert_vocabulary("Vou tremer no trem.", "pt-BR", "pt-PT")
 'Vou tremer no comboio.'
 ```
+
+## Known limit
+
+Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Check such a text by hand.
 
 ## What the function never changes
 
