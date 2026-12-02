@@ -19,7 +19,13 @@ _DETERMINERS = {
     "aquela": "aquele", "aquelas": "aqueles", "daquela": "daquele",
     "daquelas": "daqueles", "naquela": "naquele", "naquelas": "naqueles",
 }
-_TO_FEMININE = {m: f for f, m in _DETERMINERS.items()}
+_POSSESSIVES = {
+    "minha": "meu", "minhas": "meus", "tua": "teu", "tuas": "teus",
+    "sua": "seu", "suas": "seus", "nossa": "nosso", "nossas": "nossos",
+    "vossa": "vosso", "vossas": "vossos",
+}
+_TO_MASCULINE = _DETERMINERS | _POSSESSIVES
+_TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
 
 
 def vocabulary_revision() -> str:
@@ -61,9 +67,14 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None]]]:
             change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
         forms[word] = (form, change)
     phrases = sorted(forms, key=len, reverse=True)
-    determiners = "|".join(sorted(_DETERMINERS.keys() | _TO_FEMININE.keys(), key=len, reverse=True))
+    def alternatives(*tables: dict) -> str:
+        words = {w for table in tables for w in (*table, *table.values())}
+        return "|".join(sorted(words, key=len, reverse=True))
+
+    determiners = alternatives(_DETERMINERS)
+    possessives = alternatives(_POSSESSIVES)
     pattern = re.compile(
-        rf"(?:(?<![\w-])(?P<det>{determiners})(?P<space>\s+))?"
+        rf"(?P<pre>(?<![\w-])(?:(?:{determiners})\s+)?(?:(?:{possessives})\s+)?)?"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
         re.IGNORECASE,
     )
@@ -95,11 +106,11 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     def swap(match: re.Match) -> str:
         form, change = forms[match["word"].lower()]
         out = _keep_case(match["word"], form)
-        det = match["det"]
-        if det is None:
-            return out
-        table = _DETERMINERS if change == "to_masculine" else _TO_FEMININE
-        new = table.get(det.lower()) if change else None
-        return (_keep_case(det, new) if new else det) + match["space"] + out
+        pre = match["pre"]
+        if not change or not pre:
+            return pre + out
+        table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
+        tokens = re.findall(r"\S+|\s+", pre)
+        return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens) + out
 
     return pattern.sub(swap, text)

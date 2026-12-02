@@ -28,7 +28,7 @@ see: `api.md`, `quickstart.md`, `index.md`
 - A match must start and end on a word boundary. "tremer" keeps its "trem".
 - Matching ignores case. The result keeps the case of the source: "Ônibus" gives "Autocarro", "ÔNIBUS" gives "AUTOCARRO".
 - When a word has more than one target form, the first form is used.
-- When the two forms differ in gender, the determiner right before the word follows: "a tela" gives "o ecrã" and "na tela" gives "no ecrã". The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only that one token changes.
+- When the two forms differ in gender, the determiner and the possessive right before the word follow: "a tela" gives "o ecrã", "na tela" gives "no ecrã" and "o meu time" gives "a minha equipa". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
 
 ```python
 >>> convert_vocabulary("Abri a tela na tela.", "pt-BR", "pt-PT")
