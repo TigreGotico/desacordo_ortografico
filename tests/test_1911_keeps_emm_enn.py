@@ -3,16 +3,19 @@
 Formulário Ortográfico de 1911, VII: "Nenhuma consoante se duplicará no interior ou fim de
 vocábulo, senão quando a pronunciação assim o exija, o que só acontece com rr, ss, mm, nn,
 como nas seguintes palavras: carro, cassa, emmalar, ennegrecer." XX prints "ennodoar".
+Cândido de Figueiredo, Novo Diccionário da Língua Portuguesa (1913), in the 1911 spelling,
+has the headwords Emmagrecer, Emmalar, Emmoldurar, Ennegrecer, Ennobrecer and Ennodoar.
 Acordo Ortográfico de 1945, Base XII: "não se admitem, quanto à escrita normal, as
-sequências mm e nn, as quais se reduzem, respectivamente, a m e a n: [...] enegrecer,
-enobrecer, e não [...] ennegrecer, ennobrecer". The Pequeno Vocabulário Ortográfico of 1943
-lists "emalar, v.", "enegrecer, v." and "enodoar, V.".
+sequências mm e nn, as quais se reduzem, respectivamente, a m e a n: [...] emagrecer,
+emoldurar, enegrecer, enobrecer, e não emmagrecer, emmoldurar, ennegrecer, ennobrecer". The
+Pequeno Vocabulário Ortográfico of 1943 lists each single-consonant form as "emalar, v.".
 """
 import pytest
 
 from desacordo_ortografico import convert, detect
 
-KEPT = [("emmalar", "emalar"), ("ennegrecer", "enegrecer"), ("ennodoar", "enodoar")]
+KEPT = [("emmalar", "emalar"), ("ennegrecer", "enegrecer"), ("ennodoar", "enodoar"),
+        ("emmagrecer", "emagrecer"), ("emmoldurar", "emoldurar"), ("ennobrecer", "enobrecer")]
 LATER = ["pt_1945", "br_1943", "pt_1973", "br_1971", "ao1990-pt", "ao1990-br"]
 
 
@@ -32,6 +35,7 @@ def test_later_norms_write_one_consonant(form, modern, target):
     ("emmalou", "emmalou", "emalou"),
     ("emmalaram", "emmalaram", "emalaram"),
     ("ennodoava", "ennodoava", "enodoava"),
+    ("emmoldurou", "emmoldurou", "emoldurou"),
 ])
 def test_regular_forms_of_a_listed_ar_verb(form, in_1911, later):
     assert convert(form, "etymological", "reforma_1911") == in_1911
@@ -41,10 +45,10 @@ def test_regular_forms_of_a_listed_ar_verb(form, in_1911, later):
 
 
 @pytest.mark.parametrize("old,new", [
-    ("anno", "ano"), ("commum", "comum"), ("immenso", "imenso"),
-    ("emmagrecer", "emagrecer"), ("ennobrecer", "enobrecer"), ("emmoldurar", "emoldurar"),
+    ("anno", "ano"), ("commum", "comum"), ("immenso", "imenso"), ("connosco", "connosco"),
+    ("immergir", "imergir"), ("innovação", "inovação"),
 ])
-def test_other_double_consonants_still_reduce_in_1911(old, new):
+def test_other_double_consonants_are_as_before_in_1911(old, new):
     assert convert(old, "etymological", "reforma_1911") == new
 
 

@@ -257,7 +257,8 @@ def test_every_row_out_of_1911_quotes_its_clause():
         (form, target) for form in ("quási", "tam", "quam", "teem", "veem")
         for target in ("pt_1945", "br_1943")} | {("scetro", "pt_1945")} | {
         (form, target)
-        for form in ("scena", "sciência", "emmalar", "ennegrecer", "ennodoar")
+        for form in ("scena", "sciência", "emmalar", "ennegrecer", "ennodoar",
+                     "emmagrecer", "emmoldurar", "ennobrecer")
         for target in ("pt_1945", "br_1943")}
     for r in rows:
         assert r["source"].startswith(("Acordo Ortográfico de 1945", "Acordo Ortográfico de 1931",
