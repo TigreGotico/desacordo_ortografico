@@ -16,14 +16,15 @@ A_WORDS = [
     ("càlidamente", "calidamente"),
     ("diàriamente", "diariamente"),
     ("agradàvelmente", "agradavelmente"),
+    # the 1973 decree page names pràticamente as the form still written in Portugal
+    ("pràticamente", "praticamente"),
     ("fàcilmente", "facilmente"),
     ("àvidamente", "avidamente"),
 ]
 
 
-# pràticamente is the Brazilian form printed on the 1945 page ("praticamente" in Portugal).
 @gate(174, "grave a kept on -mente adverbs (Lei 5.765/1971)")
-@pytest.mark.parametrize("word,expected", A_WORDS + [("pràticamente", "praticamente")])
+@pytest.mark.parametrize("word,expected", A_WORDS)
 def test_subtonic_grave_dropped_br(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
@@ -39,7 +40,7 @@ def test_subtonic_grave_dropped_pt(word, expected, dst):
 # differential circumflex where an open homograph exists. The open homographs are in the
 # 1943 PVOLP OCR (abl-pequeno-vocabulario-ortografico-1943.ocr.txt): "acordar, v. Pres.
 # ind.: acordo ..." (line 3183) and "desacordar, v. Pres. ind.: desacordo ..." (line 26176).
-# The OCR loses the circumflex on headwords.
+# The OCR loses the circumflex on some headwords.
 @gate(175, "differential circumflex kept on br_1943 -> br_1971 (open homograph in the PVOLP OCR)")
 @pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("desacôrdo", "desacordo")])
 def test_br_differential_circumflex_dropped(word, expected):
