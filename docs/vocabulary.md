@@ -39,9 +39,15 @@ see: `api.md`, `quickstart.md`, `index.md`
 'Vou tremer no comboio.'
 ```
 
+## Plurals
+
+A plural converts when both forms of the pair have a plain -s plural. That is the case when the first word of each form ends in a vowel and the form has no hyphen: "tela" and "ecrã" give "telas" and "ecrãs". In a phrase, the first word takes the -s: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
+
+A pair with another plural rule is converted in the singular only. A form that ends in a consonant, in -ão, or has a hyphen is such a form: "ônibus", "trem", "celular", "pedágio", "usuário", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
+
 ## Known limit
 
-Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Check such a text by hand.
+Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand.
 
 ## What the function never changes
 

@@ -33,6 +33,19 @@ def vocabulary_revision() -> str:
     return VERSION_STR
 
 
+def _plural(phrase: str) -> str | None:
+    """Plural of a noun or noun phrase, or None when the rule is not a plain -s.
+
+    The head is the first word. Only a head that ends in a vowel takes a plain -s.
+    A nasal -ão/-ãe/-õe ending, a consonant ending and a hyphenated compound have
+    other plural rules, so they return None.
+    """
+    head, _, rest = phrase.partition(" ")
+    if "-" in phrase or not head.endswith(tuple("aeiouáéíóúâêôãõ")) or head.endswith(("ão", "ãe", "õe")):
+        return None
+    return head + "s" + (" " + rest if rest else "")
+
+
 def _genders(pos: str) -> tuple[str, str] | None:
     """(pt-BR gender, pt-PT gender) when the pair field lists one per side and they differ.
 
@@ -46,13 +59,15 @@ def _genders(pos: str) -> tuple[str, str] | None:
 
 
 @lru_cache(maxsize=2)
-def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None]]]:
+def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]]]:
     """Pattern of the source words and, per word, its target and the gender change.
 
-    The gender change is "to_masculine", "to_feminine" or None.
+    The gender change is "to_masculine", "to_feminine" or None. The flag tells whether
+    the pair has a regular plural; a pair without one is left alone after a plural determiner.
     """
     avoid = {word.lower() for word in tugalex.false_friends()}
-    forms: dict[str, tuple[str, str | None]] = {}
+    forms: dict[str, tuple[str, str | None, bool]] = {}
+    plurals: dict[str, tuple[str, str | None, bool]] = {}
     for pair in tugalex.variant_pairs():
         if source == "pt-BR":
             word, form, side = pair["br"], pair["pt"], 0
@@ -65,7 +80,12 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None]]]:
         change = None
         if genders:
             change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
-        forms[word] = (form, change)
+        plural, plural_form = _plural(word), _plural(form)
+        forms[word] = (form, change, bool(plural and plural_form))
+        if plural and plural_form:
+            plurals[plural] = (plural_form, change, True)
+    for plural, entry in plurals.items():
+        forms.setdefault(plural, entry)
     phrases = sorted(forms, key=len, reverse=True)
     def alternatives(*tables: dict) -> str:
         words = {w for table in tables for w in (*table, *table.values())}
@@ -90,7 +110,7 @@ def _keep_case(found: str, form: str) -> str:
 
 
 def convert_vocabulary(text: str, source: str, target: str) -> str:
-    """Replace words and phrases of `source` by their `target` forms.
+    """Replace words and phrases, singular and regular plural, of `source` by their `target` forms.
 
     Only vocabulary changes: spelling and grammar stay as written. Words that
     tugalex lists as false friends are never changed. When the two forms differ in
@@ -104,9 +124,11 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     pattern, forms = _table(source)
 
     def swap(match: re.Match) -> str:
-        form, change = forms[match["word"].lower()]
+        form, change, has_plural = forms[match["word"].lower()]
         out = _keep_case(match["word"], form)
         pre = match["pre"]
+        if not has_plural and re.search(r"s\s", pre.lower() + " "):
+            return match.group(0)
         if not change or not pre:
             return pre + out
         table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
