@@ -38,7 +38,7 @@ WordFn = Callable[[str], str]
 FEATURES: FrozenSet[str] = frozenset({
     # Reforma de 1911
     "1911-word-map", "1911-digraphs", "1911-geminates", "1911-accent-restore",
-    # trema (PT 1945, AO1990)
+    # trema (PT 1945, BR 1971 on a hiatus, AO1990)
     "trema",
     # the edges out of 1911 (BR 1943, PT 1945): the word rows, the oxytones in -êm, the
     # grave on a u after q or g, the initial sc, and the PT 1945 differential circumflex
@@ -508,7 +508,8 @@ class OrthographyConverter:
         )
 
         # -- 1943 <-> 1971 (BR): differential-circumflex removal (êle->ele,
-        #    sôbre->sobre) + subtonic-grave removal. Trema survives until AO1990.
+        #    sôbre->sobre) + subtonic-grave removal + hiatus-trema removal (saüdade->
+        #    saudade). The trema after g or q survives until AO1990.
         #    Lei n.º 5.765, de 18 de dezembro de 1971, Art. 1.º: "fica abolido [...] o
         #    acento circunflexo diferencial na letra "e" e na letra "o" da sílaba tônica das
         #    palavras homógrafas de outras em que são abertas a letra "e" e a letra "o",
@@ -522,10 +523,11 @@ class OrthographyConverter:
                 ("differential-1971",
                  lambda w: rules.per_segment(w, get(lex.accent_71_73_old2new))),
                 ("subtonic-grave", rules.strip_subtonic_grave),
+                ("trema", rules.drop_hiatus_trema),
             ]),
             _Pass(steps=[("differential-1971", get(lex.accent_71_73_new2old))]),
             reversible_backward=False,
-            note="subtonic grave accents cannot be reintroduced by rule",
+            note="subtonic grave accents and the hiatus trema cannot be reintroduced by rule",
         )
 
         # -- pre-AO90 PT <-> AO1990 PT ---------------------------------------
