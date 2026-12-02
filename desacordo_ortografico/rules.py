@@ -805,19 +805,32 @@ def ao1990_drop_gu_qu_acute(word: str) -> str:
     return _GU_QU_ACUTE_RE.sub("u", word)
 
 
-# ----------------------------------------------------------- AO1990 trema
+# ------------------------------------------------------------------ trema
 # Portuguese writes the trema only after g or q (frequência, linguiça) and on a hiatus
-# (saüdade). AO1990 Base XIV 1º drops it there. Its Obs. keeps it in derivatives of
-# foreign names, where ü follows another consonant: "Conserva-se, no entanto, o trema, de
-# acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros:
+# (saüdade, vaïdade). The 1943 Formulário, 43, Obs. 2.ª, allows the hiatus trema: "É
+# lícito o emprego do trema quando se quer indicar que um encontro de vogais não forma
+# ditongo, mas hiato: saüdade, vaïdade". Lei n.º 5.765 of 1971, Art. 1.º, drops it: "fica
+# abolido o trema nos hiatos átonos". The trema after g or q stays until AO1990.
+_HIATUS_TREMA_RE = re.compile(r"(?<=[aeiouáàâãéêíóôõú])[üï]")
+_TREMA_BARE = str.maketrans("üï", "ui")
+
+
+def drop_hiatus_trema(word: str) -> str:
+    """ü -> u and ï -> i after a vowel (saüdade -> saudade); one-way."""
+    return _HIATUS_TREMA_RE.sub(lambda m: m[0].translate(_TREMA_BARE), word)
+
+
+# AO1990 Base XIV 1º drops every trema. Its Obs. keeps it in derivatives of foreign
+# names, where ü follows a consonant other than g or q: "Conserva-se, no entanto, o trema,
+# de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros:
 # hübneriano, de Hübner, mülleriano, de Müller". The Bases Analíticas of the Acordo of
 # 1945, 2, keep it too: "mülleriano, de Müller".
-_TREMA_RE = re.compile(r"(?<=[gqaeiouáàâãéêíóôõú])ü")
+_TREMA_RE = re.compile(r"(?<=[gq])ü")
 
 
 def ao1990_drop_trema(word: str) -> str:
-    """ü -> u after g, q or a vowel; reversible via lexicon only."""
-    return _TREMA_RE.sub("u", word)
+    """ü -> u after g, q or a vowel, ï -> i after a vowel; reversible via lexicon only."""
+    return _TREMA_RE.sub("u", drop_hiatus_trema(word))
 
 
 # --------------------------------------------------------- AO1990 months/seasons

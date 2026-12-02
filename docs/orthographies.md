@@ -115,6 +115,8 @@ Lei 5.765/1971 (Brazil) and Decreto-Lei 32/73 (Portugal). This reform is accent-
 
 - Abolition of the **grave/circumflex on subtonic syllables** of derived words (`sòmente→somente, cafèzinho→cafezinho`): deterministic (strip the grave accent).
 
+- Abolition of the **hiatus trema** in Brazil (`saüdade→saudade, vaïdade→vaidade`): deterministic. The 1943 Formulário (43, Obs. 2.ª) allows this trema, and Article 1 of Lei 5.765/1971 abolishes it. The trema on a u after g or q stays (`tranqüilo`) until AO1990.
+
 Portugal had dropped the differential circumflex in 1945 (Base XXII), so the 1945 → 1973 edge does not apply the list.
 
 Source: [Convenção Ortográfica de 1945 / 1973 accent reform (Priberam)](https://www.priberam.pt/docs/AcOrtog45_73.pdf)
@@ -139,7 +141,7 @@ Signed 16 Dec 1990 by the seven (then eight, with Timor-Leste) CPLP states. It t
 - Drop the circumflex on `ôo` and `-êem`: `vôo→voo, lêem→leem`.
 - Drop differential accents (closed list): `pára→para, pêlo→pelo, pólo→polo, pêra→pera` (kept: `pôr, pôde, têm, vêm`).
 
-**Trema** is abolished (`freqüência→frequência`): deterministic, with a Brazil-only effect. Base XIV 1º Obs. keeps it in derivatives of foreign names, so `mülleriano` (of Müller) stays.
+**Trema** is abolished (`freqüência→frequência`, `vaïdade→vaidade`): deterministic, with a Brazil-only effect. Base XIV 1º Obs. keeps it in derivatives of foreign names, so `mülleriano` (of Müller) stays.
 
 **Months and seasons** are lowercased: deterministic (closed list). A month that opens a sentence keeps the case it was written in, also after an opening quote: `«Janeiro chegou», disse ele.` stays as written.
 
