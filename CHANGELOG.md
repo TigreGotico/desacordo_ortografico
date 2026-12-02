@@ -1,12 +1,19 @@
 # Changelog
 
+## [0.5.6a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.6a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.6a1...0.5.6a2)
+
+**Merged pull requests:**
+
+- chore\(bench\): score convert\(\) on the ILTEC Portal Novo Acordo lists [\#165](https://github.com/TigreGotico/desacordo_ortografico/pull/165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.6a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.6a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.5a1...0.5.6a1)
 
 **Merged pull requests:**
 
-- chore\(bench\): score convert\(\) on the ILTEC Portal Novo Acordo lists [\#165](https://github.com/TigreGotico/desacordo_ortografico/pull/165) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: drop the acute on the stressed u of -gúe/-qúe verb forms \(AO1990 Base X 7º\) [\#164](https://github.com/TigreGotico/desacordo_ortografico/pull/164) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.5a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.5a1) (2026-12-01)
