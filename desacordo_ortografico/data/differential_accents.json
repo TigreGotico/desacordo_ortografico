@@ -2,6 +2,7 @@
   "_about": "AO1990 Bases VIII-IX: graphic accents removed on a closed list of words that previously carried a differential (diacritic) accent, plus the accents that AO1990 explicitly KEPT. Forward (old->new) drops the accent; backward (new->old) restores it only for these specific lemmas (it is otherwise ambiguous, e.g. modern 'para' may be the preposition which never had an accent).",
   "_sources": [
     "Acordo Ortografico de 1990, Base IX (acentuacao das paroxitonas) and Base VIII",
+    "Base IX 9.º drops the differential ('Prescinde-se, quer do acento agudo, quer do circunflexo, para distinguir palavras paroxítonas que, tendo respectivamente vogal tónica/tônica aberta ou fechada, são homógrafas de palavras proclíticas'), Base IX 6.º keeps pôde and lets dêmos keep it, Base VIII 3.º keeps pôr ('Excetua-se a forma verbal pôr, para a distinguir da preposição por'): Papers: Languages/Portuguese/Orthography and Dictionaries/portal-acordo-ortografico-1990.html",
     "https://www.flip.pt/acordo-ortografico/texto/base-ix-da-acentuacao-grafica-das-paroxitonas/"
   ],
   "dropped": {

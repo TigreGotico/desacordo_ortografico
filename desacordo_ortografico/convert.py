@@ -261,7 +261,7 @@ class OrthographyConverter:
             # Base XVI: a listed prefix joins its second element. The join runs here, once,
             # on the words of the target, so the VOLP and the dual cells decide each element
             # first (foto-recetores -> foto-receptores -> fotorreceptores). The older norms
-            # keep the hyphen (1945 Base XXIX, 1943 Formulário 5.º a), so only an AO1990
+            # keep the hyphen (1945 Base XXIX, 1943 Formulário 46 5.º a), so only an AO1990
             # target joins, and a route between two older norms through AO1990 does not.
             # A row of an AO1990 map whose feature is off stays as written (auto-retrato
             # without ao-map-join).
@@ -510,9 +510,9 @@ class OrthographyConverter:
         # -- 1943 <-> 1971 (BR): differential-circumflex removal (êle->ele,
         #    sôbre->sobre) + subtonic-grave removal. Trema survives until AO1990.
         #    Lei n.º 5.765, de 18 de dezembro de 1971, Art. 1.º: "fica abolido [...] o
-        #    acento circunflexo diferencial na letra e e na letra o, a sílaba tônica das
-        #    palavras homógrafas de outras em que são abertas a letra e e a letra o,
-        #    exceção feita da forma pôde, que se acentuará por oposição a pode". The
+        #    acento circunflexo diferencial na letra "e" e na letra "o" da sílaba tônica das
+        #    palavras homógrafas de outras em que são abertas a letra "e" e a letra "o",
+        #    exceção feita da forma "pôde", que se acentuará por oposição a "pode"". The
         #    table lists words with that accent in the 1943 Formulário (14.ª). Its
         #    inverse is the backward map, except for the forward-only rows (corte, deveras, colheres): they drop the
         #    accent and never restore it. The law abolishes the accent on the word, so each

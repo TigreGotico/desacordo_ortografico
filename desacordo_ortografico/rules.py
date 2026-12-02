@@ -167,7 +167,8 @@ def apply_to_words(
     or a name, not a lowercase word, and none of the three patterns can restore it: it
     is returned as written. When ``is_word`` is given, a word in capitals throughout
     whose lowercase form is no word is an acronym or a symbol, and it stays as written
-    (IPTU, PPD, the axis Y; AO1990 Base I 2º c)).
+    (IPTU, PPD, the axis Y; AO1990 Base I 2º c) and Base XIX 2º h): "Em siglas, símbolos
+    ou abreviaturas internacionais ou nacionalmente reguladas com maiúsculas").
     """
     return map_words(text, lambda _i, word: fn(word), is_word)[0]
 
@@ -356,8 +357,10 @@ def _match_case(original: str, transformed: str) -> str:
 
 
 # ----------------------------------------------------- Reforma de 1911 (digraphs)
-#: ⟨ch⟩ of [k] in words of Greek origin. 1911 replaced ⟨ch⟩ "com valor de [k]" by ⟨c⟩
-#: or ⟨qu⟩ (Reforma Ortográfica de 1911, the digraphs of Greek origin). In these words
+#: ⟨ch⟩ of [k] in words of Greek origin. Formulário Ortográfico of 1911, VI, drops the h
+#: of these groups and writes ⟨c⟩ or ⟨qu⟩: "escrever-se há teatro, retórica, aderir,
+#: aborrecer, sirgo, sorgo, caridade, cristão, Cristo, monarca, técnica, cloro, etc. O
+#: grupo ch, com o valor de k antes de e, i, será substituito por qu". In these words
 #: ⟨ch⟩ before ⟨r⟩, ⟨l⟩, ⟨n⟩ or ⟨th⟩ is [k] and becomes ⟨c⟩: christianismo, chloro,
 #: technica, ichthyologia. ⟨ch⟩ before other consonants and after ⟨s⟩ is left alone,
 #: because loanwords and names use it for other sounds (sandwichs, Utrecht, Richmond,

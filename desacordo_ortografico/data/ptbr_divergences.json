@@ -1,7 +1,8 @@
 {
   "_about": "PT vs BR spelling divergences that remain VALID under AO1990 because they reflect a real difference in pronunciation between the European and Brazilian norms, or because the official vocabularies of the two varieties list different forms (the VOP lists para-quedismo, the ABL VOLP paraquedismo). These are NOT spelling errors to be 'fixed' — both members of each pair are correct, one per norm. The library treats them as a variant-conversion layer (ao1990-pt <-> ao1990-br), never as old->new normalisation.",
   "_sources": [
-    "Acordo Ortografico de 1990, Base I (open/closed stressed vowels) and Base IV (dual consonants, see base_iv.json)",
+    "Acordo Ortografico de 1990, Base VIII 1.º a) Obs., Base IX 2.º Obs. and Base XI 3.º (open/closed stressed vowels before m or n) and Base IV (dual consonants, see base_iv.json)",
+    "Base XI 3.º: 'Levam acento agudo ou acento circunflexo as palavras proparoxítonas, reais ou aparentes, cujas vogais tónicas/tônicas grafadas e ou o estão em final de sílaba e são seguidas das consoantes nasais grafadas m ou n, conforme o seu timbre é, respetivamente, aberto ou fechado nas pronúncias cultas da língua: académico/acadêmico, anatómico/anatômico': Papers: Languages/Portuguese/Orthography and Dictionaries/portal-acordo-ortografico-1990.html",
     "https://vocabulario.acad-ciencias.pt/index.php/ortografia/nota-explicativa-do-ao90"
   ],
   "_nasal_vowel_rule": "Stressed open vowels e/o before nasal consonant (m/n): European norm writes acute (é/ó), Brazilian norm writes circumflex (ê/ô). This sub-rule is regular and is also applied generatively in rules.py (NasalVowelPTBR); the pairs below are the verified anchor set and the irregular lexical ones.",

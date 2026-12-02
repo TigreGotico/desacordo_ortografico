@@ -111,7 +111,7 @@ def write_doc(results):
     for d, r in results["directions"].items():
         lines.append(f"| `{d}` | {r['cases']:,} | {r['correct']:,} | {r['accuracy']:.2%} |")
     lines += ["", "`benchmark/results_portal.json` lists the first 20 misses of each direction.",
-              "", "---", "[← Data](data.md) · [Index](index.md)", ""]
+              "", "---", "[← Sources](sources.md) · [Home](index.md)", ""]
     with open(DOC, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 

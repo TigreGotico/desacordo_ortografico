@@ -26,4 +26,4 @@ A forward case converts each old form and accepts any form of `nova`. A backward
 `benchmark/results_portal.json` lists the first 20 misses of each direction.
 
 ---
-[← Data](data.md) · [Index](index.md)
+[← Sources](sources.md) · [Home](index.md)

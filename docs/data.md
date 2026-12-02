@@ -51,4 +51,4 @@ Each row of the spelling table names its norm and its source:
 Language models wrote a parallel silver corpus, and no person checked it. It is published as [TigreGotico/desacordo_ortografico](https://huggingface.co/datasets/TigreGotico/desacordo_ortografico). The [benchmark README](../benchmark/README.md) describes it.
 
 ---
-[← Orthographies](orthographies.md) · [Home](index.md)
+[← Orthographies](orthographies.md) · [Home](index.md) · [Sources →](sources.md)

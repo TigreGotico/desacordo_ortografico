@@ -19,6 +19,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | [features.md](features.md) | The 28 conversion features by edge, a chart of the words each one changes, and the rules of the word maps and the 1911 accent guess |
 | [orthographies.md](orthographies.md) | The eight norms, the rules that separate them and the official source of each rule |
 | [data.md](data.md) | Each JSON data file, how rows cite their source, and the Hugging Face datasets |
+| [sources.md](sources.md) | The saved official texts, the paragraph and quote behind each conversion feature, and the rules that no text supports |
 | [portal_benchmark.md](portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal «Novo Acordo» word lists, per direction |
 
 ## Pick a starting page
@@ -30,6 +31,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | Turn one conversion feature on or off, or see what it does | [features.md](features.md) |
 | Know why a form converts the way it does | [orthographies.md](orthographies.md) |
 | Add or correct a word row | [data.md](data.md) |
+| Find the official paragraph behind a rule | [sources.md](sources.md) |
 | Change the repository | [AGENTS.md](../AGENTS.md) |
 
 The [benchmark README](../benchmark/README.md) describes the silver corpus and the scoring scripts. The [tools README](../tools/README.md) describes the data-building and chart scripts.

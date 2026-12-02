@@ -2,6 +2,7 @@
   "_about": "AO1990 Base IV (consonantal sequences). Chiefly the c/p sequences -cc-, -cç-, -ct-, -pc-, -pç-, -pt-, plus the parallel b/g/m/t oscillations (subtil/sutil, súbdito/súdito, amígdala/amídala). Three classes: kept everywhere (pronounced in all norms), dropped everywhere (mute in all norms), and dual (pronounced in one norm, mute in another -> both spellings are official, one per norm). This classification is irreducibly lexical: it cannot be derived by regex. NB the dual direction is NOT always 'PT drops': for 'corrupto/corruto' the European norm pronounces (and keeps) the p while Brazil may drop it.",
   "_sources": [
     "Acordo Ortografico da Lingua Portuguesa de 1990, Base IV",
+    "Base IV 1.º a) to d) and 2.º, as saved in Papers: Languages/Portuguese/Orthography and Dictionaries/portal-acordo-ortografico-1990.html: 'b) Eliminam-se nos casos em que são invariavelmente mudos nas pronúncias cultas da língua: ação, acionar, afetivo'; 'c) Conservam-se ou eliminam-se facultativamente'",
     "https://www.flip.pt/Acordo-Ortografico/Texto/Base-IV-Das-sequencias-consonanticas/",
     "https://vocabulario.acad-ciencias.pt/index.php/ortografia/nota-explicativa-do-ao90"
   ],
