@@ -95,7 +95,7 @@ These features run on the `pt_1911_to_1945` and `br_1911_to_1943` edges. Four of
 
 | Feature | What it changes | Edges |
 | --- | --- | --- |
-| `trema` | ü -> u after g, q or a vowel, and ï -> i after a vowel (freqüência -> frequência, saüdade -> saudade, vaïdade -> vaidade). On `accent_1971` it changes only the hiatus trema, after a vowel (Lei 5.765/1971, Art. 1.º), so tranqüilo stays. A derivative of a foreign name keeps it (mülleriano, AO1990 Base XIV 1º Obs.) | pt_1911_to_1945, accent_1971, ao1990_pt, ao1990_br |
+| `trema` | ü -> u after g, q or a vowel, and ï -> i after a vowel in an unstressed syllable (freqüência -> frequência, saüdade -> saudade, vaïdade -> vaidade). On `accent_1971` it changes only the trema of an unstressed hiatus, after a vowel (Lei 5.765/1971, Art. 1.º), so tranqüilo stays. A stressed ï after a vowel marks a foreign word and stays (Anaïs, naïf). A derivative of a foreign name keeps the trema (mülleriano, AO1990 Base XIV 1º Obs.) | pt_1911_to_1945, accent_1971, ao1990_pt, ao1990_br |
 | `oxytone-em` | -êm, -êns -> -ém, -éns in an oxytone of more than one syllable (tambêm -> também); a compound of ter or vir in -têm, -vêm stays | pt_1911_to_1945, br_1911_to_1943 |
 | `grave-u` | qù, gù -> qu, gu toward 1945 and qü, gü toward 1943 (tranqùilo) | pt_1911_to_1945, br_1911_to_1943 |
 | `initial-sc` | initial sc -> c in the words of 1911 Base XI and their derivatives (sciência -> ciência, scintilava -> cintilava); an English word with the same letters (scientific, sceptical) loses its s too | pt_1911_to_1945, br_1911_to_1943 |

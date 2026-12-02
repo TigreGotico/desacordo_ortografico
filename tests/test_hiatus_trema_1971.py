@@ -44,5 +44,26 @@ def test_backward_adds_no_trema(word):
     assert convert(word, "br_1971", "br_1943") == word
 
 
+# "nos hiatos átonos": a stressed ï or ü after a vowel is in a foreign word. The stress is
+# on the last syllable of Anaïs, naïf and Saül, and on the ï of Raïssa (it ends in a).
+@pytest.mark.parametrize("word", ["Anaïs", "naïf", "Raïssa"])
+@pytest.mark.parametrize("path", [("br_1943", "br_1971"), ("br_1971", "ao1990-br"),
+                                  ("pt_1973", "ao1990-pt"), ("reforma_1911", "pt_1945")])
+def test_a_stressed_hiatus_trema_stays(word, path):
+    assert convert(word, *path) == word
+
+
+def test_1971_keeps_the_stressed_u_trema():
+    assert convert("Saül", "br_1943", "br_1971") == "Saül"
+
+
+# Acordo of 1945, Base XXVII: "O trema, sinal de diérese, é inteiramente suprimido em
+# palavras portuguesas ou aportuguesadas. [...] abstrai-se de sinal especial, quer para
+# distinguir, em sílaba átona, um i ou u de uma vogal da sílaba anterior"
+@pytest.mark.parametrize("source", ["etymological", "reforma_1911"])
+def test_1945_drops_the_unstressed_hiatus_trema(source):
+    assert convert("vaïdade", source, "pt_1945") == "vaidade"
+
+
 def test_feature_off_keeps_the_hiatus_trema():
     assert convert("saüdade", "br_1943", "br_1971", features={"differential-1971"}) == "saüdade"

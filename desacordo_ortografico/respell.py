@@ -41,8 +41,6 @@ _IX_3 = "AO1990 Base IX 3º (ideia, jiboia): rules.ao1990_drop_diphthong_accent"
 REWRITE: List[Dict[str, str]] = [
     {"pattern": "(?<=[gqaeiouáàâãéêíóôõú])ü", "template": "u",
      "source": "AO1990 Base XIV 1º (trema): rules.ao1990_drop_trema"},
-    {"pattern": "(?<=[aeiouáàâãéêíóôõú])ï", "template": "i",
-     "source": "AO1990 Base XIV 1º (trema): rules.ao1990_drop_trema"},
     {"pattern": "éi" + _DIPHTHONG, "template": "ei", "source": _IX_3},
     {"pattern": "ói" + _DIPHTHONG, "template": "oi", "source": _IX_3},
     {"pattern": "ôo", "template": "oo", "source": "AO1990 Base IX 8º (voo): rules.ao1990_drop_hiatus_accent"},
@@ -69,18 +67,15 @@ REWRITE_BR: List[Dict[str, str]] = [
     {"pattern": REWRITE[0]["pattern"], "template": "u",
      "source": f"{_AO} Base XIV 1º, line 103 (aguentar, frequentar, tranquilo; "
                "mülleriano keeps the trema): rules.ao1990_drop_trema"},
-    {"pattern": REWRITE[1]["pattern"], "template": "i",
-     "source": f"{_AO} Base XIV 1º, line 103 (the trema is suppressed in every Portuguese word): "
-               "rules.ao1990_drop_trema"},
-    {"pattern": REWRITE[2]["pattern"], "template": "ei",
+    {"pattern": REWRITE[1]["pattern"], "template": "ei",
      "source": f"{_AO} Base IX 3º, line 77 (assembleia, ideia): rules.ao1990_drop_diphthong_accent"},
-    {"pattern": REWRITE[3]["pattern"], "template": "oi",
+    {"pattern": REWRITE[2]["pattern"], "template": "oi",
      "source": f"{_AO} Base IX 3º, line 77 (heroico, jiboia): rules.ao1990_drop_diphthong_accent"},
     {"pattern": "ôo", "template": "oo",
      "source": f"{_AO} Base IX 8º, line 82 (enjoo, voo): rules.ao1990_drop_hiatus_accent"},
     {"pattern": "êem", "template": "eem",
      "source": f"{_AO} Base IX 7º, line 81 (creem, leem): rules.ao1990_drop_hiatus_accent"},
-    {"pattern": REWRITE[6]["pattern"], "template": "u",
+    {"pattern": REWRITE[5]["pattern"], "template": "u",
      "source": f"{_AO} Base X 7º, line 92 (averigue, enxague): rules.ao1990_drop_gu_qu_acute"},
 ]
 
