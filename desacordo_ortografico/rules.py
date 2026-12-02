@@ -816,12 +816,12 @@ _MONTHS = {
 }
 # estio: the Portal Novo Acordo list (portal-novoacordo-pe-e.html) gives Estio -> estio
 _SEASONS = {"primavera", "verão", "estio", "outono", "inverno"}
-# The 1945 Acordo, Base XLIX 40, writes Fulano, Sicrano, Beltrano "e respectivos
+# The 1945 Acordo, Base XL, writes Fulano, Sicrano, Beltrano "e respectivos
 # femininos" with a capital when they name a person, and in lowercase when they are a
-# common noun: "esse fulano; aquela fulana; um fulano qualquer". AO1990 drops the rule
-# (Base XIX 1º a): the Portal Novo Acordo list gives Fulano -> fulano.
+# common noun: "esse fulano; aquela fulana; um fulano qualquer". AO1990 has no such
+# rule; the Portal Novo Acordo list (portal-novoacordo-pe-f.html) gives Fulano -> fulano.
 _PERSONS = {"fulano", "fulana", "sicrano", "sicrana", "beltrano", "beltrana"}
-#: a word before Fulano that makes it a common noun (1945, Base XLIX 40)
+#: a word before Fulano that makes it a common noun (1945, Base XL)
 _PERSON_DETERMINERS = frozenset({
     "o", "a", "os", "as", "um", "uma", "uns", "umas", "esse", "essa", "esses", "essas",
     "este", "esta", "estes", "estas", "aquele", "aquela", "aqueles", "aquelas",
@@ -847,7 +847,7 @@ def recase_months(text: str, target: str) -> str:
     - ``"br"``: the Formulário of 1943, 49. 3.º Observação: "Os nomes dos meses devem
       escrever-se com inicial minúscula". A season is a common noun there too. Fulano
       stays as written.
-    - ``"pt"``: the 1945 Acordo, Base XLIX 39, writes "os nomes pertencentes ao
+    - ``"pt"``: the 1945 Acordo, Base XXXIX, writes "os nomes pertencentes ao
       calendário" with a capital (Abril, Outono, Primavera), and 40 writes Fulano with
       a capital unless a determiner comes before it (esse fulano).
     - any other value (etymological, 1911): a month takes a capital, a season inside a

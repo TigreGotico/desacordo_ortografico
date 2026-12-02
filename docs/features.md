@@ -217,7 +217,7 @@ The step gives each pt-BR word that `data/volp_ao1990_br.json` holds the form of
 The step sets the case of months, seasons and Fulano, Sicrano and Beltrano on every conversion.
 
 - Toward AO1990 these words take lowercase (Base XIX 1º b: outubro, primavera; the Portal Novo Acordo lists: Fulano -> fulano).
-- Toward pt_1945 and pt_1973 a month and a season take a capital (1945 Acordo, Base XLIX 39: Abril, Outono). Fulano takes a capital, but not after an article or a demonstrative (Base XLIX 40: esse fulano).
+- Toward pt_1945 and pt_1973 a month and a season take a capital (1945 Acordo, Base XXXIX: Abril, Outono). Fulano takes a capital, but not after an article or a demonstrative (Base XL: esse fulano).
 - Toward br_1943 and br_1971 a month and a season take lowercase (Formulário of 1943, 49. 3.º). Fulano stays as written.
 - Toward the etymological and the 1911 norm a month takes a capital, and a season inside a sentence takes lowercase.
 - At the start of a sentence a word keeps the case it was written in toward a lowercase norm, and takes a capital toward the other norms.

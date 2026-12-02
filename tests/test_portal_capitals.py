@@ -28,7 +28,7 @@ def test_season_and_person_lowercase_inside_a_sentence():
     assert convert("no Estio, disse o Fulano", "pt_1973", "ao1990-pt") == "no estio, disse o fulano"
 
 
-# 1945 Acordo, Base XLIX 39: "os nomes pertencentes ao calendário [...] escrevem-se todos
+# 1945 Acordo, Base XXXIX: "os nomes pertencentes ao calendário [...] escrevem-se todos
 # com maiúscula inicial [...] Abril, [...] Outono, Primavera"; 40: "Fulano, Sicrano,
 # Beltrano [...] Quando, porém, um destes vocábulos é sinónimo de indivíduo [...] esse
 # fulano; aquela fulana; um fulano qualquer".
