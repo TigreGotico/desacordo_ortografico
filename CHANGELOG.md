@@ -1,12 +1,21 @@
 # Changelog
 
+## [0.5.7a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.7a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.7a1...0.5.7a2)
+
+**Merged pull requests:**
+
+- fix: the 1911 step keeps emmalar and ennegrecer \(Formulário 1911 VII\) [\#171](https://github.com/TigreGotico/desacordo_ortografico/pull/171) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the hiatus trema on the 1971 step \(Lei 5.765 art. 1.º\) [\#170](https://github.com/TigreGotico/desacordo_ortografico/pull/170) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: cite the saved official texts for each rule [\#167](https://github.com/TigreGotico/desacordo_ortografico/pull/167) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.7a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.7a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.6a2...0.5.7a1)
 
 **Merged pull requests:**
 
-- docs: cite the saved official texts for each rule [\#167](https://github.com/TigreGotico/desacordo_ortografico/pull/167) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: AO1990 capitals of months, seasons, Fulano and locution names [\#166](https://github.com/TigreGotico/desacordo_ortografico/pull/166) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.6a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.6a2) (2026-12-02)
@@ -748,17 +757,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.17a1...0.1.18a1)
 
-**Merged pull requests:**
-
-- fix: keep ao1990-br tokens that a flat Priberam page cannot decide [\#29](https://github.com/TigreGotico/desacordo_ortografico/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.1.17a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.17a1) (2026-11-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.16a1...0.1.17a1)
-
-**Merged pull requests:**
-
-- fix: read a capitalised archaic form inside a sentence as a name [\#28](https://github.com/TigreGotico/desacordo_ortografico/pull/28) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.1.16a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.16a1) (2026-11-14)
 
