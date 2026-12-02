@@ -24,7 +24,7 @@ This page lists the data files that ship in the wheel, says what each one holds,
 | `ptbr_divergences.json` | The PT/BR divergence pairs and the nasal-vowel alternation (`connosco` and `conosco`). |
 | `sister_markers.json` | The markers that the guard uses for Mirandese, Galician and Barranquenho. |
 | `circumflex_backward.json` | The words that a backward pass writes without the circumflex: 7 rows toward `reforma_1911` and 17 toward `etymological`. Each row quotes the counts of the bare and accented form in the 13 pre-1911 books. `get_lexicon()` exposes the two lists as `reform1911_bare_backward` and `etymological_bare_backward`. |
-| `foreign_words.json` | 6 loanwords that the 1911 digraph and geminate rules would rewrite (apartheid, hall, byte), which the VOP and the VOLP mark as foreign. `get_lexicon()` exposes them as `foreign_words`, the forms the 1911 rules leave as written. |
+| `foreign_words.json` | 6 forms (4 words and 2 plurals: apartheid, affaire, hall, byte, apartheids, bytes) that the VOP or the VOLP marks as foreign, and that the 1911 digraph and geminate rules would rewrite. `get_lexicon()` exposes them as `foreign_words`, the forms the 1911 rules leave as written. |
 | `locution_names.json` | 38 AO1990 locutions with a proper noun in them, which keeps its capital (bálsamo do Canadá). Each row gives the form of the ILTEC Portal Novo Acordo list. `get_lexicon()` exposes them as `locution_names`, keyed by the lowercase form. |
 | `detector_nb.json` | The shipped Naive Bayes model of `detect(method="nb")`. |
 | `detector_perceptron.json` | The shipped averaged perceptron of `detect(method="perceptron")`. |

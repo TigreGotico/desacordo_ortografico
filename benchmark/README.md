@@ -233,7 +233,7 @@ python benchmark/diagnose.py           # attribute failures (rule vs silver, whe
 
 Every score below measures agreement with the cleaned silver corpus. `clean_silver.py`
 rewrites the AO1990 dual and divergence cells with the library's own word maps, and it
-drops rows that the library's rules flag. The AO1990 conversion scores, such as
+drops a sentence whose European or Brazilian line is internally inconsistent. The AO1990 conversion scores, such as
 `ao1990-br→ao1990-pt` at 91.3%, therefore measure agreement between the library and a
 corpus that the library helped to clean. They are not accuracy on independent data.
 
