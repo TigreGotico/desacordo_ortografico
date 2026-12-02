@@ -21,12 +21,14 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | [data.md](data.md) | Each JSON data file, how rows cite their source, and the Hugging Face datasets |
 | [sources.md](sources.md) | The saved official texts, the paragraph and quote behind each conversion feature, and the rules that no text supports |
 | [portal_benchmark.md](portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal «Novo Acordo» word lists, per direction |
+| [vocabulary.md](vocabulary.md) | `convert_vocabulary`: the pt-BR and pt-PT word and phrase swap, the tugalex pairs it uses and the words it never changes |
 
 ## Pick a starting page
 
 | You want to | Start with |
 |---|---|
 | Convert or detect text | [quickstart.md](quickstart.md) |
+| Swap pt-BR and pt-PT words | [vocabulary.md](vocabulary.md) |
 | Look up a function or a default | [api.md](api.md) |
 | Turn one conversion feature on or off, or see what it does | [features.md](features.md) |
 | Know why a form converts the way it does | [orthographies.md](orthographies.md) |
