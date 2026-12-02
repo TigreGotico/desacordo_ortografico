@@ -7,9 +7,9 @@ reports at the granularity that orthography actually supports: pre-1911 *etymolo
 the *1911 reform* spelling, *pre-AO1990* (PT/BR), and *AO1990* (PT/BR), with the variant
 left unset when no distinguishing marker is present.
 
-The confidence of a rules result is a measured number, not a score. It is the held-out
-precision of the label for its count of distinct evidence tokens (one, or two or more),
-from the measured population where that precision is lowest: pre-1911 books, the silver
+The confidence of a rules result is a measured number, not a score. It is the precision
+of the label on the calibration units for its count of distinct evidence tokens (one, or
+two or more), from the measured population where that precision is lowest: pre-1911 books, the silver
 corpus and modern news sentences. ``benchmark/confidence_table.py`` measures the table
 again. The evidence tokens of a label are its listed forms: pre-1911 forms for
 etymological, 1911 forms for reforma_1911, pre-AO1990 PT or BR forms for pt_1973 and

@@ -4,8 +4,8 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 ## Conversion
 
-| pair | exact-match | token-acc |
-|------|-------------|-----------|
+| pair | exact-match | token agreement |
+|------|-------------|-----------------|
 | etymological->pt_1973 | 1325/1329 = 99.7% | 100.0% |
 | etymological->ao1990-pt | 1314/1329 = 98.9% | 99.9% |
 | etymological->ao1990-br | 1211/1329 = 91.1% | 98.4% |
@@ -14,9 +14,9 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 | ao1990-pt->ao1990-br | 1208/1329 = 90.9% | 98.4% |
 | ao1990-br->ao1990-pt | 1213/1329 = 91.3% | 98.5% |
 
-**Overall: 95.8% exact-match, 99.3% token-accuracy over 9303 conversions.**
+**Overall: 95.8% exact-match, 99.3% token agreement over 9303 conversions.**
 
-### Conversion accuracy by feature family
+### Conversion agreement by feature family
 
 | feature | exact-match | n |
 |---------|-------------|---|
@@ -37,7 +37,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 ## Detection
 
-**Compatible accuracy: 95.4%** over 6645 renderings.
+**Compatible agreement: 95.4%** over 6645 renderings.
 
 Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects norms that are spelling-identical for a given sentence):
 
@@ -56,6 +56,6 @@ Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects no
 ## Summary
 
 - conversion exact-match: **95.8%**
-- conversion token-accuracy: **99.3%**
-- detection compatible accuracy: **95.4%**
+- conversion token agreement: **99.3%**
+- detection compatible agreement: **95.4%**
 - guard accuracy: **93.3%**

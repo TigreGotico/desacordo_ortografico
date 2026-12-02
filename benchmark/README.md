@@ -21,7 +21,7 @@ Each silver item is **one Portuguese sentence written in five orthographic norms
 (pre-AO1990 Brazilian), `ao1990-br`. From this, `run_benchmark.py` measures:
 
 - **Conversion** — convert the silver rendering of one norm into another and check it
-  reproduces the silver target (exact-match + token accuracy), per norm pair and per
+  reproduces the silver target (exact match + token agreement), per norm pair and per
   orthographic feature.
 - **Detection** — classify every rendering and check the predicted norm is *compatible*
   with the column(s) it came from (renderings that are spelled identically across norms
@@ -231,16 +231,22 @@ python benchmark/diagnose.py           # attribute failures (rule vs silver, whe
 
 ## Headline results
 
+Every score below measures agreement with the cleaned silver corpus. `clean_silver.py`
+rewrites the AO1990 dual and divergence cells with the library's own word maps, and it
+drops a sentence whose European or Brazilian line is internally inconsistent. The AO1990 conversion scores, such as
+`ao1990-br→ao1990-pt` at 91.3%, therefore measure agreement between the library and a
+corpus that the library helped to clean. They are not accuracy on independent data.
+
 ![summary](plots/summary.png)
 
-- **Conversion:** 95.8% sentence-level exact-match and 99.3% token accuracy over 9,303
+- **Conversion:** 95.8% sentence-level exact match and 99.3% token agreement over 9,303
   directed conversions. The same-line conversions are strongest (`br_1971→ao1990-br` 99.6%,
   `pt_1973→ao1990-pt` 99.2%). The cross-variant PT↔BR pairs score 90.9% toward pt-BR and
-  91.3% toward pt-PT. The pre-1911 directions score between 91.0% and 99.5%. The two
+  91.3% toward pt-PT. The pre-1911 directions score between 91.1% and 99.7%. The two
   forms of an AO1990 dual (AO1990 Base IV 1.º c) count as one token: a VOLP dual toward
   ao1990-br (fato, facto), and a dual cell of the pt-PT map toward ao1990-pt (setor,
   sector).
-- **Detection:** 95.6% compatible accuracy (rules) across 6,645 renderings. The learned
+- **Detection:** 95.4% compatible agreement (rules) across 6,645 renderings. The learned
   models reach 95.4% to 96.4% (below).
 - **Guard:** flags Mirandese / Galician / Barranquenho correctly and leaves Portuguese
   alone, modulo one Astur-Leonese sentence whose only cue is a medial diphthong the
@@ -262,7 +268,9 @@ near-identical rendering leaks across train/test). Both beat the rules on held-o
 | naive bayes | 48.5% | **96.4%** |
 | averaged perceptron | 48.0% | 95.4% |
 
-(Strict accuracy is capped well below 100% because many renderings are spelled
+The table comes from `detector_cv.json`, written by `train_detector.py`. Its rules row (92.6% compatible) differs from the 95.4% headline detection score, which comes from `results.json`, written by `run_benchmark.py`.
+
+(Strict agreement is capped well below 100% because many renderings are spelled
 identically across norms and cannot be told apart; *compatible* is the meaningful
 metric.) Both models ship (`data/detector_nb.json`, `data/detector_perceptron.json`)
 and are opt-in via `detect(text, method="nb"|"perceptron")`; the rule scorer stays the
