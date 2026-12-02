@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.5.9a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.9a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a1...0.5.9a2)
+
+**Merged pull requests:**
+
+- test: strict xfails for the audit defects [\#183](https://github.com/TigreGotico/desacordo_ortografico/pull/183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.5.9a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.9a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.8a1...0.5.9a1)
+
+## [0.5.8a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.8a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.7a2...0.5.8a1)
+
+## [0.5.7a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.7a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.7a1...0.5.7a2)
+
+**Merged pull requests:**
+
+- fix: the 1911 step keeps emmalar and ennegrecer \(Formulário 1911 VII\) [\#171](https://github.com/TigreGotico/desacordo_ortografico/pull/171) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: drop the hiatus trema on the 1971 step \(Lei 5.765 art. 1.º\) [\#170](https://github.com/TigreGotico/desacordo_ortografico/pull/170) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: cite the saved official texts for each rule [\#167](https://github.com/TigreGotico/desacordo_ortografico/pull/167) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.7a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.7a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.6a2...0.5.7a1)
@@ -730,10 +756,6 @@
 ## [0.1.20a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.20a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.19a1...0.1.20a1)
-
-**Merged pull requests:**
-
-- fix: read the ABL 1943 vocabulary before Priberam in br\_1971 cells [\#30](https://github.com/TigreGotico/desacordo_ortografico/pull/30) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.1.19a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.19a1) (2026-11-15)
 
