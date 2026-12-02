@@ -157,9 +157,9 @@ Sources: [Base IV, das sequências consonânticas (FLiP)](https://www.flip.pt/Ac
 
 These are recognized in the Iberian/Lusophone space but are **not** Portuguese orthographies. The library flags them (`NotPortuguese`) instead of mangling them.
 
-- **Mirandese** (`mwl`), an Astur-Leonese language, co-official in the Terra de Miranda (Lei 7/99). Markers: word-initial `lh-`, the article `l/ls`, `you`, `bós`.
+- **Mirandese** (`mwl`), an Astur-Leonese language, co-official in the Terra de Miranda (Lei 7/99). Markers: word-initial `lh-`, the article `l/ls`, `you`, `bós`. To translate European Portuguese to Mirandese, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese).
 - **Galician** (`gl`), the closest relative of Portuguese. The standard (RAG/ILG) uses `ñ, ll`, and the reintegrationist standard uses near-Portuguese spelling (`-çom, nom, umha`).
-- **Barranquenho**, a Portuguese-Spanish contact variety of Barrancos, recognized and protected as intangible cultural heritage by **Lei 97/2021** (not co-official). Its orthography (Univ. de Évora and CM Barrancos, June 2025) is a **draft in public consultation**, not a legally adopted norm, so it is flag-only. Markers: the aspiration grapheme `h` (`maih, ehtá`), betacism (`bê, labá`), and dropped infinitive `-r`.
+- **Barranquenho**, a Portuguese-Spanish contact variety of Barrancos, recognized and protected as intangible cultural heritage by **Lei 97/2021** (not co-official). Its orthography (Univ. de Évora and CM Barrancos, June 2025) is a **draft in public consultation**, not a legally adopted norm, so it is flag-only. Markers: the aspiration grapheme `h` (`maih, ehtá`), betacism (`bê, labá`), and dropped infinitive `-r`. To translate European Portuguese to Barranquenho, use [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
 
 Sources: [Lei 97/2021 (Diário da República)](https://files.dre.pt/1s/2021/12/25200/0000300004.pdf) · Lei 7/99 · [Língua mirandesa (Wikipedia)](https://pt.wikipedia.org/wiki/L%C3%ADngua_mirandesa) · [Reintegrationism (Wikipedia)](https://en.wikipedia.org/wiki/Reintegrationism)
 
