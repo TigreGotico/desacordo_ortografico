@@ -417,11 +417,20 @@ class OrthographyConverter:
         # the 1945 forms that keep a mute consonant; a pt-PT dual cell is left out, because
         # the 1911 -> 1943 edge does not drop its consonant (perfeccionista)
         kept_1945 = lex.ao_pt_old2new.keys() - lex.ao_pt_dual_forms
+        # the 1911 words of the rows toward 1945 and 1943: Formulário VII keeps mm and nn
+        # "quando a pronunciação assim o exija [...]: carro, cassa, emmalar, ennegrecer"
+        words_1911 = {form: form for form in (*lex.reform1911_to_1945, *lex.reform1911_to_1943)}
+
+        def geminates_1911(w: str) -> str:
+            if rules.lookup_with_ar_forms(w, words_1911) is not None:
+                return w
+            return rules.reform_1911_geminates(w, lex.wordset, kept_1945)
+
         reform_1911 = _Edge(
             _Pass(
                 steps=[
                     ("1911-digraphs", rules.reform_1911_digraphs),
-                    ("1911-geminates", lambda w: rules.reform_1911_geminates(w, lex.wordset, kept_1945)),
+                    ("1911-geminates", geminates_1911),
                 ],
                 table=lex.reform1911_forward, table_feature=word_map_1911, plurals=True,
                 skip=lambda w: rules.is_foreign_spelling(w) or lex.is_listed_foreign(w),
@@ -442,7 +451,8 @@ class OrthographyConverter:
 
         def from_1911(rows: Mapping[str, str]) -> WordFn:
             # only a form that ends in a, e or o takes the plural -s: the noun scetro
-            # (scetros), and not the adverbs quási, tam, quam or the verb forms teem, veem
+            # (scetros), and not the adverbs quási, tam, quam or the verb forms teem, veem.
+            # An -ar verb gives its regular forms (emmalou -> emalou).
             nouns = {form: value for form, value in rows.items() if form[-1:] in "aeo"}
 
             def read(word: str) -> str:
@@ -450,7 +460,8 @@ class OrthographyConverter:
                 if len(parts) > 1 and len({p.removesuffix("s") for p in parts}) == 1:  # tam-tams
                     return word
                 return rules.per_segment(
-                    word, lambda p: rows.get(p) or rules.lookup_with_plural(p, nouns) or p)
+                    word, lambda p: (rows.get(p) or rules.lookup_with_plural(p, nouns)
+                                     or rules.lookup_with_ar_forms(p, rows) or p))
 
             return read
 
