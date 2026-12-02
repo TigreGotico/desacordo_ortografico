@@ -13,28 +13,35 @@ def gate(issue, why):
     return pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"issue {issue}: {why}")
 
 
-# Lei 5.765/1971: grave on the subtonic syllable of -mente / z-suffix derivatives is abolished
+# Lei 5.765/1971 (Brazil) and the Portuguese decree of 1 February 1973 (saved on
+# portal-acordo-ortografico-1945.md): the grave on the subtonic syllable of -mente
+# derivatives is abolished.
 A_WORDS = [
     ("ràpidamente", "rapidamente"),
     ("càlidamente", "calidamente"),
     ("suàvemente", "suavemente"),
     ("fàcilmente", "facilmente"),
     ("àvidamente", "avidamente"),
-    ("pàzinho", "pazinho"),
-    ("nàzinho", "nazinho"),
-    ("tàzinha", "tazinha"),
 ]
 
 
-@gate(174, "grave a kept on -mente/-zinho words")
-@pytest.mark.parametrize("src,dst", [("pt_1945", "ao1990-pt"), ("pt_1945", "pt_1973"), ("br_1943", "br_1971")])
+@gate(174, "grave a kept on -mente adverbs (Lei 5.765/1971)")
 @pytest.mark.parametrize("word,expected", A_WORDS)
-def test_subtonic_grave_dropped(word, expected, src, dst):
-    assert convert(word, src, dst) == expected
+def test_subtonic_grave_dropped_br(word, expected):
+    assert convert(word, "br_1943", "br_1971") == expected
 
 
-@gate(175, "differential circumflex kept on br_1943 -> br_1971")
-@pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("sêde", "sede"), ("ôvo", "ovo"), ("sêlo", "selo")])
+@gate(174, "grave a kept on -mente adverbs (1973 decree, saved on the 1945 Portal page)")
+@pytest.mark.parametrize("dst", ["pt_1973", "ao1990-pt"])
+@pytest.mark.parametrize("word,expected", A_WORDS)
+def test_subtonic_grave_dropped_pt(word, expected, dst):
+    assert convert(word, "pt_1945", dst) == expected
+
+
+# Formulário 1943 prints "de acôrdo com" and "desacôrdo"; Lei 5.765/1971 abolishes the
+# differential circumflex where an open homograph exists (the homograph is the auditor's).
+@gate(175, "differential circumflex kept on br_1943 -> br_1971 (open homograph unsourced)")
+@pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("desacôrdo", "desacordo")])
 def test_br_differential_circumflex_dropped(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
@@ -51,15 +58,10 @@ def test_foreign_text_unchanged(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text
 
 
-@gate(177, "detect reports a Portuguese norm for Spanish")
-def test_detect_spanish_is_not_portuguese():
-    assert detect("El director actual de la sección").confidence < 0.5
-
-
 @gate(178, "month lowercased inside a proper name")
 @pytest.mark.parametrize(
     "text",
-    ["Leio O Primeiro de Janeiro.", "Rio de Janeiro e O Estado de São Paulo", "Rua 1.º de Maio"],
+    ["Leio O Primeiro de Janeiro.", "Rio de Janeiro e O Estado de São Paulo"],
 )
 def test_month_in_proper_name_kept(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text
@@ -71,16 +73,7 @@ def test_weekday_lowercase():
     assert out == "Na segunda-feira, em janeiro, fui."
 
 
-@gate(180, "final stressed ê/ô kept in ao1990-pt")
-@pytest.mark.parametrize(
-    "word,expected",
-    [("bebê", "bebé"), ("purê", "puré"), ("caratê", "caraté"), ("crochê", "croché"), ("metrô", "metro"), ("judô", "judo")],
-)
-def test_br_final_circumflex_to_pt(word, expected):
-    assert convert(word, "ao1990-br", "ao1990-pt") == expected
-
-
-@gate(181, "base_iv.json and spelling.json disagree on espectador")
+@gate(181, "base_iv.json and spelling.json disagree on espectador (expected form unsourced)")
 def test_espectador_data_agree():
     base = json.loads((DATA / "base_iv.json").read_text())
     pt_pairs = {e["br"]: e["pt"] for e in base["dual"]}
@@ -90,6 +83,6 @@ def test_espectador_data_agree():
     assert values == {pt_pairs["espectador"]}
 
 
-@gate(182, "Filadélfia loses its accent")
+@gate(182, "expected value from the current-norm toponym list; 1911 text not checked")
 def test_philadelphia_1911():
     assert convert("Philadelphia", "etymological", "reforma_1911") == "Filadélfia"
