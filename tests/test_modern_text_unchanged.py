@@ -53,7 +53,9 @@ def _params(cells, xfails=None):
 
 
 def test_silver_selection_counts():
-    assert (len(PT_CELLS), len(BR_CELLS)) == (758, 975)
+    # 1945 Base XXXIX gives a season a capital in pt_1973 (no Inverno), so the 10 rows
+    # with a season mid-sentence differ from ao1990-pt (no inverno)
+    assert (len(PT_CELLS), len(BR_CELLS)) == (748, 975)
 
 
 @pytest.mark.parametrize("source, features", [("pt_1973", None), ("etymological", PT_GROUP)])

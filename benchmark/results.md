@@ -6,7 +6,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 | pair | exact-match | token-acc |
 |------|-------------|-----------|
-| etymological->pt_1973 | 1323/1329 = 99.5% | 100.0% |
+| etymological->pt_1973 | 1325/1329 = 99.7% | 100.0% |
 | etymological->ao1990-pt | 1314/1329 = 98.9% | 99.9% |
 | etymological->ao1990-br | 1211/1329 = 91.1% | 98.4% |
 | pt_1973->ao1990-pt | 1318/1329 = 99.2% | 99.9% |
@@ -24,10 +24,10 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 | silent_pt | 93.9% | 378 |
 | divergence | 94.4% | 2058 |
 | months | 94.7% | 357 |
-| silent_ct | 94.7% | 2688 |
+| silent_ct | 94.8% | 2688 |
 | dual | 95.7% | 1358 |
 | nasal | 96.2% | 3605 |
-| differential | 96.3% | 511 |
+| differential | 96.5% | 511 |
 | digraph | 96.9% | 2023 |
 | ch_k | 97.9% | 567 |
 | diphthong | 97.9% | 1015 |
@@ -37,7 +37,7 @@ Corpus: `silver_corpus.jsonl` — 1329 parallel sentences (6645 renderings acros
 
 ## Detection
 
-**Compatible accuracy: 95.6%** over 6645 renderings.
+**Compatible accuracy: 95.4%** over 6645 renderings.
 
 Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects norms that are spelling-identical for a given sentence):
 
@@ -57,5 +57,5 @@ Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects no
 
 - conversion exact-match: **95.8%**
 - conversion token-accuracy: **99.3%**
-- detection compatible accuracy: **95.6%**
+- detection compatible accuracy: **95.4%**
 - guard accuracy: **93.3%**
