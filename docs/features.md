@@ -153,6 +153,7 @@ These features run on the `ao1990_pt` and `ao1990_br` edges.
 | `hyphen-lexical` | the AO1990 joined-compound list (manda-chuva -> mandachuva) | ao1990_pt, ao1990_br |
 | `diphthong-accent` | éi/ói in a paroxytone (jibóias -> jiboias). Oxytones (herói, rói-rói) and proparoxytones (alantóideo) keep it | ao1990_pt, ao1990_br |
 | `hiatus-accent` | ôo and êem (vôo -> voo) | ao1990_pt, ao1990_br |
+| `gu-qu-accent` | the stressed ú after g or q and before e or i (averigúe -> averigue, argúi -> argui) | ao1990_pt, ao1990_br |
 
 ### Features that read the whole path
 
