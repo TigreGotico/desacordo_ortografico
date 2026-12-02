@@ -268,6 +268,8 @@ near-identical rendering leaks across train/test). Both beat the rules on held-o
 | naive bayes | 48.5% | **96.4%** |
 | averaged perceptron | 48.0% | 95.4% |
 
+The table comes from `detector_cv.json`, written by `train_detector.py`. Its rules row (92.6% compatible) differs from the 95.4% headline detection score, which comes from `results.json`, written by `run_benchmark.py`.
+
 (Strict agreement is capped well below 100% because many renderings are spelled
 identically across norms and cannot be told apart; *compatible* is the meaningful
 metric.) Both models ship (`data/detector_nb.json`, `data/detector_perceptron.json`)

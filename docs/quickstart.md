@@ -39,7 +39,7 @@ True
 
 Detection works at the granularity that orthography supports: `etymological`, `reforma_1911` (the 1911 Portuguese spelling: tambêm, quási, armazêns, freqùente), `pt_1973` and `br_1971` (pre-AO1990, European and Brazilian), and `ao1990-pt` and `ao1990-br`. When no marker distinguishes the national variant, `variant` is `None`.
 
-With the default rules, `confidence` is the held-out precision of the label for one, or two or more, evidence tokens (`etym:pharmacia` and `etym-pattern:theatro` are two). The `reforma_1911` values are provisional copies of the `etymological` values. An `ao1990` result with a PT/BR lean marker and no AO1990 form gets 0.86. The [API reference](api.md) gives the table and the corpora that measure it.
+With the default rules, `confidence` is the precision of the label on the calibration units, for one, or two or more, evidence tokens (`etym:pharmacia` and `etym-pattern:theatro` are two). The silver corpus was written by language models and the rules were tuned on it, so its units do not measure accuracy on independent text. The `reforma_1911` values are provisional copies of the `etymological` values. An `ao1990` result with a PT/BR lean marker and no AO1990 form gets 0.86. The [API reference](api.md) gives the table and the corpora that measure it.
 
 Two learned models also ship, Naive Bayes and an averaged perceptron over character n-grams. Pass `method="nb"` or `method="perceptron"` to use one. They have no `reforma_1911` class, so only the rules return that label.
 
