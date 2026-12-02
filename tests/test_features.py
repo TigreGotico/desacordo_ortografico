@@ -61,6 +61,8 @@ CASES = {
     "diphthong-accent": (P, "assembléia", "assembleia"),
     # AO1990 Base IX 8º: ôo loses the accent
     "hiatus-accent": (P, "vôo", "voo"),
+    # AO1990 Base X 7º: the stressed u of averiguar loses the acute
+    "gu-qu-accent": (P, "averigúe", "averigue"),
     # AO1990 Base XVI 2º a)
     "prefix-rs": (P, "auto-regulável", "autorregulável"),
     # AO1990 Base XIX 1º: months take a lower-case initial

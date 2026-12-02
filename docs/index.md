@@ -20,6 +20,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | [orthographies.md](orthographies.md) | The eight norms, the rules that separate them and the official source of each rule |
 | [data.md](data.md) | Each JSON data file, how rows cite their source, and the Hugging Face datasets |
 | [sources.md](sources.md) | The saved official texts, the paragraph and quote behind each conversion feature, and the rules that no text supports |
+| [portal_benchmark.md](portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal «Novo Acordo» word lists, per direction |
 
 ## Pick a starting page
 

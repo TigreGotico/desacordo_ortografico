@@ -797,6 +797,17 @@ def ao1990_drop_hiatus_accent(word: str) -> str:
     return word.replace("ôo", "oo").replace("êem", "eem")
 
 
+# AO1990 Base X 7º: the rhizotonic forms of arguir, redarguir and the verbs of the type of
+# averiguar "prescindem do acento agudo na vogal tónica/tônica grafada u" (arguem,
+# averigue, enxague). The stressed u stands between g or q and e or i.
+_GU_QU_ACUTE_RE = re.compile(r"(?<=[gq])ú(?=[ei])")
+
+
+def ao1990_drop_gu_qu_acute(word: str) -> str:
+    """gúe/qúe/gúi -> gue/que/gui (averigúe->averigue, argúi->argui)."""
+    return _GU_QU_ACUTE_RE.sub("u", word)
+
+
 # ----------------------------------------------------------- AO1990 trema
 # Portuguese writes the trema only after g or q (frequência, linguiça) and on a hiatus
 # (saüdade). AO1990 Base XIV 1º drops it there. Its Obs. keeps it in derivatives of

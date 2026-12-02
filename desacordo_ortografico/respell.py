@@ -45,6 +45,8 @@ REWRITE: List[Dict[str, str]] = [
     {"pattern": "ói" + _DIPHTHONG, "template": "oi", "source": _IX_3},
     {"pattern": "ôo", "template": "oo", "source": "AO1990 Base IX 8º (voo): rules.ao1990_drop_hiatus_accent"},
     {"pattern": "êem", "template": "eem", "source": "AO1990 Base IX 7º (leem): rules.ao1990_drop_hiatus_accent"},
+    {"pattern": "(?<=[gq])ú(?=[ei])", "template": "u",
+     "source": "AO1990 Base X 7º (averigue, enxague): rules.ao1990_drop_gu_qu_acute"},
 ]
 
 #: The steps of the edge that a respell fragment cannot hold, with the reason.
@@ -73,6 +75,8 @@ REWRITE_BR: List[Dict[str, str]] = [
      "source": f"{_AO} Base IX 8º, line 82 (enjoo, voo): rules.ao1990_drop_hiatus_accent"},
     {"pattern": "êem", "template": "eem",
      "source": f"{_AO} Base IX 7º, line 81 (creem, leem): rules.ao1990_drop_hiatus_accent"},
+    {"pattern": REWRITE[5]["pattern"], "template": "u",
+     "source": f"{_AO} Base X 7º, line 92 (averigue, enxague): rules.ao1990_drop_gu_qu_acute"},
 ]
 
 UNSUPPORTED_BR: Dict[str, str] = dict(UNSUPPORTED)

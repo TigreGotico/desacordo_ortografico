@@ -53,6 +53,7 @@ FEATURES: FrozenSet[str] = frozenset({
     *(f"ao-map-{cls}" for cls in AO_ROW_CLASSES),
     # AO1990 rules and curated lists
     "differential", "hyphen-lexical", "silent-cp", "diphthong-accent", "hiatus-accent",
+    "gu-qu-accent",
     "prefix-rs",
     # the ABL VOLP decisions for pt-BR words
     "volp",
@@ -530,6 +531,7 @@ class OrthographyConverter:
                     ("trema", rules.ao1990_drop_trema),
                     ("diphthong-accent", rules.ao1990_drop_diphthong_accent),
                     ("hiatus-accent", rules.ao1990_drop_hiatus_accent),
+                    ("gu-qu-accent", rules.ao1990_drop_gu_qu_acute),
                 ],
                 table=lex.ao_pt_old2new_plural,
                 table_feature=ao_plural_row(lex.ao_pt_old2new_plural),
@@ -560,6 +562,7 @@ class OrthographyConverter:
                     ("trema", rules.ao1990_drop_trema),
                     ("diphthong-accent", rules.ao1990_drop_diphthong_accent),
                     ("hiatus-accent", rules.ao1990_drop_hiatus_accent),
+                    ("gu-qu-accent", rules.ao1990_drop_gu_qu_acute),
                 ],
                 table=lex.ao_br_old2new_plural,
                 table_feature=ao_plural_row(lex.ao_br_old2new_plural),

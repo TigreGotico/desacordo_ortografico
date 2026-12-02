@@ -112,4 +112,4 @@ These rules rest on the word lists or on counts, not on a paragraph of an offici
 The Portal da Língua Portuguesa list "Vocabulário de Mudança" (`portal-novoacordo-pe-n.html`, `portal-novoacordo-pb-n.html`, `portal-novoacordo-all-n.html`) gives «neo-republicano neorepublicano». AO1990 Base XVI 2.º a) doubles the r after a prefix that ends in a vowel: «Nas formações em que o prefixo ou falso prefixo termina em vogal e o segundo elemento começa por r ou s, devendo estas consoantes duplicar-se, prática aliás já generalizada em palavras deste tipo pertencentes aos domínios científico e técnico. Assim: antirreligioso, antissemita, contrarregra». The same list gives «neo-republicanismo neorrepublicanismo». So `desacordo_ortografico` writes neorrepublicano, and does not copy the list.
 
 ---
-[← Data files](data.md) · [Home](index.md)
+[← Data files](data.md) · [Home](index.md) · [Portal benchmark →](portal_benchmark.md)
