@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Benchmark desacordo_ortografico against the parallel silver corpus.
+"""Benchmark desacordo_ortografico against the parallel silver corpus (agreement, not accuracy).
 
 Measures conversion (directed norm pairs, overall + per feature family), detection
-(compatible accuracy + a nominal confusion matrix), and the sister-language guard.
+(compatible agreement + a nominal confusion matrix), and the sister-language guard.
 Writes ``results.md`` and ``results.json`` (the latter feeds ``plot_results.py``).
 
     python benchmark/run_benchmark.py [--corpus silver_corpus.jsonl]
@@ -154,7 +154,7 @@ def run(corpus="silver_corpus.jsonl"):
         "examples": examples,
     }
 
-    # -------- detection: compatible accuracy + confusion ----------
+    # -------- detection: compatible agreement + confusion ----------
     det_ok = det_n = 0
     confusion = defaultdict(Counter)  # nominal column -> predicted bucket
     for s in parallel:
@@ -197,19 +197,19 @@ def write_md(res):
       f"({res['n'] * 5} renderings across 5 norms).\n")
     c = res["conversion"]
     a("## Conversion\n")
-    a("| pair | exact-match | token-acc |")
-    a("|------|-------------|-----------|")
+    a("| pair | exact-match | token agreement |")
+    a("|------|-------------|-----------------|")
     for pair, st in c["by_pair"].items():
         a(f"| {pair} | {st['exact']}/{st['n']} = {st['exact']/st['n']:.1%} | {st['token_acc']:.1%} |")
     a(f"\n**Overall: {c['overall_exact']:.1%} exact-match, {c['overall_token']:.1%} "
-      f"token-accuracy over {c['n_conversions']} conversions.**\n")
-    a("### Conversion accuracy by feature family\n")
+      f"token agreement over {c['n_conversions']} conversions.**\n")
+    a("### Conversion agreement by feature family\n")
     a("| feature | exact-match | n |")
     a("|---------|-------------|---|")
     for ft in sorted(c["by_feature"], key=lambda k: c["by_feature"][k]):
         a(f"| {ft} | {c['by_feature'][ft]:.1%} | {c['by_feature_n'][ft]} |")
     d = res["detection"]
-    a(f"\n## Detection\n\n**Compatible accuracy: {d['compatible_acc']:.1%}** "
+    a(f"\n## Detection\n\n**Compatible agreement: {d['compatible_acc']:.1%}** "
       f"over {d['n']} renderings.\n")
     a("Confusion (nominal norm -> predicted, raw counts; off-diagonal often reflects "
       "norms that are spelling-identical for a given sentence):\n")
@@ -223,8 +223,8 @@ def write_md(res):
     a(f"\n## Sister-language guard\n\n**Accuracy: {g['acc']:.1%}** over {g['n']} samples.\n")
     a("## Summary\n")
     a(f"- conversion exact-match: **{c['overall_exact']:.1%}**")
-    a(f"- conversion token-accuracy: **{c['overall_token']:.1%}**")
-    a(f"- detection compatible accuracy: **{d['compatible_acc']:.1%}**")
+    a(f"- conversion token agreement: **{c['overall_token']:.1%}**")
+    a(f"- detection compatible agreement: **{d['compatible_acc']:.1%}**")
     a(f"- guard accuracy: **{g['acc']:.1%}**")
     return "\n".join(L)
 
