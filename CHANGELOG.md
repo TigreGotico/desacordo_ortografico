@@ -1,12 +1,27 @@
 # Changelog
 
+## [0.5.10a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.10a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a4...0.5.10a1)
+
+**Merged pull requests:**
+
+- fix: keep the capital of a month inside a proper name [\#189](https://github.com/TigreGotico/desacordo_ortografico/pull/189) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.9a4](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.9a4) (2026-12-02)
 
-[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a2...0.5.9a4)
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a3...0.5.9a4)
 
 **Merged pull requests:**
 
 - docs: link the Mirandese and Barranquenho translators [\#187](https://github.com/TigreGotico/desacordo_ortografico/pull/187) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.5.9a3](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.9a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a2...0.5.9a3)
+
+**Merged pull requests:**
+
 - docs: the silver score is agreement with a cleaned corpus [\#184](https://github.com/TigreGotico/desacordo_ortografico/pull/184) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.9a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.9a2) (2026-12-02)
@@ -741,10 +756,6 @@
 ## [0.1.23a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.23a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.22a1...0.1.23a1)
-
-**Merged pull requests:**
-
-- fix: write the ABL VOLP form of each pt-BR word in ao1990-br [\#33](https://github.com/TigreGotico/desacordo_ortografico/pull/33) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.22a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.22a1) (2026-11-15)
 
