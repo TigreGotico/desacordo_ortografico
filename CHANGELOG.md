@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.11a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.11a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.10a1...0.5.11a1)
+
+**Merged pull requests:**
+
+- test: run the orthography2ipa parity tests in CI [\#193](https://github.com/TigreGotico/desacordo_ortografico/pull/193) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: lowercase a month after a capitalised period noun [\#191](https://github.com/TigreGotico/desacordo_ortografico/pull/191) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.10a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.10a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.9a4...0.5.10a1)
@@ -749,10 +758,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.23a1...0.2.0a1)
 
-**Merged pull requests:**
-
-- feat: detect the 1911 Portuguese spelling as reforma\_1911 [\#35](https://github.com/TigreGotico/desacordo_ortografico/pull/35) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.1.23a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.23a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.22a1...0.1.23a1)
@@ -760,10 +765,6 @@
 ## [0.1.22a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.22a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.1.21a1...0.1.22a1)
-
-**Merged pull requests:**
-
-- fix: give detect\(\) a measured confidence instead of a score ratio [\#34](https://github.com/TigreGotico/desacordo_ortografico/pull/34) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.1.21a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.1.21a1) (2026-11-15)
 
