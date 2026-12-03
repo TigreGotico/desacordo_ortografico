@@ -49,3 +49,17 @@ def test_month_inside_a_name_keeps_its_capital(src, dst, text):
 @pytest.mark.parametrize("src, dst", PATHS)
 def test_month_after_a_lowercase_or_numeral_is_lowered(src, dst):
     assert convert("Chegou a 5 de Outubro.", src, dst) == "Chegou a 5 de outubro."
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text, expected", [
+    ("Início de Março foi frio.", "Início de março foi frio."),
+    ("Meados de Maio chegou.", "Meados de maio chegou."),
+    ("Fim de Janeiro", "Fim de janeiro"),
+    ("Final de Abril chegou.", "Final de abril chegou."),
+    ("Princípio de Outubro foi frio.", "Princípio de outubro foi frio."),
+])
+def test_month_after_a_period_noun_is_lowered(src, dst, text, expected):
+    """Base XIX 1.º b: "Nos nomes dos dias, meses, estações do ano: segunda-feira;
+    outubro; primavera". A period noun is a common noun, not part of a name."""
+    assert convert(text, src, dst) == expected

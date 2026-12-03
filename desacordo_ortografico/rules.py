@@ -881,6 +881,10 @@ _PERSON_DETERMINERS = frozenset({
 #: month as a common noun.
 _PARTICLES = frozenset({"de", "do", "da", "dos", "das"})
 
+#: a period noun is a common noun, so the month after it is not part of a name:
+#: Início de março, Meados de maio, Fim de janeiro (Base XIX 1º b)
+_PERIOD_NOUNS = frozenset({"início", "fim", "meados", "final", "princípio"})
+
 #: opening quotes and brackets that may stand before the first word of a sentence
 _OPENERS = "«“‘\"'(["
 
@@ -932,7 +936,8 @@ def recase_months(text: str, target: str) -> str:
         if not headword and (not prefix or prefix[-1] in ".!?:—"):
             return word if target in ("ao1990", "br") else cap
         previous = words(before)
-        if low in _MONTHS and len(previous) > 1 and previous[-1] in _PARTICLES and previous[-2][:1].isupper():
+        if low in _MONTHS and len(previous) > 1 and previous[-1] in _PARTICLES and previous[-2][:1].isupper() \
+                and previous[-2].lower() not in _PERIOD_NOUNS:
             return word
         if low in lower:
             return low
