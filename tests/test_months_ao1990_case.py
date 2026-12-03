@@ -35,3 +35,17 @@ def test_capital_opening_a_sentence_stays(src, dst):
                                   "Chegou em OUTUBRO."])
 def test_name_in_capitals_keeps_them(src, dst, text):
     assert convert(text, src, dst) == text
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text", ["Leio O Primeiro de Janeiro.", "Vive no Rio de Janeiro.",
+                                  "O Primeiro de Janeiro abriu em março."])
+def test_month_inside_a_name_keeps_its_capital(src, dst, text):
+    """Base XIX 2.º f: "Nos títulos de periódicos, que retêm o itálico: O Primeiro de
+    Janeiro, O Estado de São Paulo". 2.º b gives toponyms a capital: "Rio de Janeiro"."""
+    assert convert(text, src, dst) == text
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+def test_month_after_a_lowercase_or_numeral_is_lowered(src, dst):
+    assert convert("Chegou a 5 de Outubro.", src, dst) == "Chegou a 5 de outubro."

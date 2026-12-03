@@ -876,6 +876,11 @@ _PERSON_DETERMINERS = frozenset({
     "este", "esta", "estes", "estas", "aquele", "aquela", "aqueles", "aquelas",
 })
 
+#: a month after a capitalised word and one of these is part of a name: Rio de Janeiro,
+#: O Primeiro de Janeiro (AO1990 Base XIX 2º b, f). Base XIX 1º b lowercases only the
+#: month as a common noun.
+_PARTICLES = frozenset({"de", "do", "da", "dos", "das"})
+
 #: opening quotes and brackets that may stand before the first word of a sentence
 _OPENERS = "«“‘\"'(["
 
@@ -926,9 +931,11 @@ def recase_months(text: str, target: str) -> str:
         prefix = before.rstrip().rstrip(_OPENERS).rstrip()
         if not headword and (not prefix or prefix[-1] in ".!?:—"):
             return word if target in ("ao1990", "br") else cap
+        previous = words(before)
+        if low in _MONTHS and len(previous) > 1 and previous[-1] in _PARTICLES and previous[-2][:1].isupper():
+            return word
         if low in lower:
             return low
-        previous = words(before)
         if low in _PERSONS and previous and previous[-1].lower() in _PERSON_DETERMINERS:
             return low
         return cap

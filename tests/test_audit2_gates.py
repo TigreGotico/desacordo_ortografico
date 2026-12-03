@@ -59,7 +59,6 @@ def test_foreign_text_unchanged(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text
 
 
-@gate(178, "month lowercased inside a proper name")
 @pytest.mark.parametrize(
     "text",
     ["Leio O Primeiro de Janeiro.", "Rio de Janeiro e O Estado de São Paulo"],
