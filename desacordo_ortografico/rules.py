@@ -888,6 +888,13 @@ _PARTICLES = frozenset({"de", "do", "da", "dos", "das"})
 _PERIOD_NOUNS = frozenset({"início", "fim", "fins", "final", "finais", "meados", "princípio",
                            "princípios", "começo", "começos", "metade", "metades"})
 
+#: a capitalised article or preposition that opens a sentence is not part of a name:
+#: No Início de Março
+_FUNCTION_WORDS = frozenset({
+    "o", "a", "os", "as", "um", "uma", "no", "na", "nos", "nas", "em", "de", "do", "da",
+    "desde", "até", "por", "pelo", "pela", "para", "ao", "à", "aos", "às", "num", "numa",
+})
+
 #: opening quotes and brackets that may stand before the first word of a sentence
 _OPENERS = "«“‘\"'(["
 
@@ -905,8 +912,12 @@ def _opens_period_noun(before: str, previous: List[str]) -> bool:
     tokens = list(_WORD_RE.finditer(before))
     if len(tokens) < 3:
         return True
-    gap = before[tokens[-3].end(): tokens[-2].start()]
-    return tokens[-3].group()[:1].islower() or "\n" in gap or bool(re.search(r"[.!?]", gap))
+    first = tokens[-3]
+    gap = before[first.end(): tokens[-2].start()]
+    if first.group()[:1].islower() or "\n" in gap or re.search(r"[.!?]", gap):
+        return True
+    opening = before[: first.start()].rstrip().rstrip(_OPENERS).rstrip()
+    return first.group().lower() in _FUNCTION_WORDS and (not opening or opening[-1] in ".!?:—")
 
 
 def recase_months(text: str, target: str) -> str:

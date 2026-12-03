@@ -86,3 +86,20 @@ def test_period_noun_opening_a_phrase_or_after_lowercase_lowers_the_month(src, d
 def test_period_noun_after_a_capitalised_word_is_a_name(src, dst, text):
     """Base XIX 2.º b, 2.º f: a street name keeps the capital of the month."""
     assert convert(text, src, dst) == text
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text, expected", [
+    ("No Início de Março partimos.", "No Início de março partimos."),
+    ("Desde o Fim de Maio", "Desde o Fim de maio"),
+    ("Em Meados de Abril", "Em Meados de abril"),
+    ("Foi frio. No Início de Março partimos.", "Foi frio. No Início de março partimos."),
+])
+def test_article_or_preposition_opening_the_sentence_does_not_make_a_name(src, dst, text, expected):
+    assert convert(text, src, dst) == expected
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text", ["Avenida Fim de Maio", "Praça Final de Maio"])
+def test_street_opening_the_text_keeps_the_month_capital(src, dst, text):
+    assert convert(text, src, dst) == text
