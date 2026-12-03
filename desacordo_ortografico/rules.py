@@ -882,8 +882,18 @@ _PERSON_DETERMINERS = frozenset({
 _PARTICLES = frozenset({"de", "do", "da", "dos", "das"})
 
 #: a period noun is a common noun, so the month after it is not part of a name:
-#: Início de março, Meados de maio, Fim de janeiro (Base XIX 1º b)
-_PERIOD_NOUNS = frozenset({"início", "fim", "meados", "final", "princípio"})
+#: Início de março, Meados de maio, Fim de janeiro, Metade de agosto (Base XIX 1º b). The
+#: noun counts only at the start of a phrase or after a lowercase word: in Praça Final de
+#: Maio it is part of a name (2º b, f).
+_PERIOD_NOUNS = frozenset({"início", "fim", "fins", "final", "finais", "meados", "princípio",
+                           "princípios", "começo", "começos", "metade", "metades"})
+
+#: a capitalised article or preposition that opens a sentence is not part of a name:
+#: No Início de Março
+_FUNCTION_WORDS = frozenset({
+    "o", "a", "os", "as", "um", "uma", "no", "na", "nos", "nas", "em", "de", "do", "da",
+    "desde", "até", "por", "pelo", "pela", "para", "ao", "à", "aos", "às", "num", "numa",
+})
 
 #: opening quotes and brackets that may stand before the first word of a sentence
 _OPENERS = "«“‘\"'(["
@@ -892,6 +902,22 @@ _CALENDAR_RE = re.compile(
     r"\b(%s)\b" % "|".join(sorted(_MONTHS | _SEASONS | _PERSONS, key=len, reverse=True)),
     re.IGNORECASE,
 )
+
+
+def _opens_period_noun(before: str, previous: List[str]) -> bool:
+    """True when the last word of ``before`` is a period noun that starts a phrase or
+    follows a lowercase word."""
+    if previous[-2].lower() not in _PERIOD_NOUNS:
+        return False
+    tokens = list(_WORD_RE.finditer(before))
+    if len(tokens) < 3:
+        return True
+    first = tokens[-3]
+    gap = before[first.end(): tokens[-2].start()]
+    if first.group()[:1].islower() or "\n" in gap or re.search(r"[.!?]", gap):
+        return True
+    opening = before[: first.start()].rstrip().rstrip(_OPENERS).rstrip()
+    return first.group().lower() in _FUNCTION_WORDS and (not opening or opening[-1] in ".!?:—")
 
 
 def recase_months(text: str, target: str) -> str:
@@ -937,7 +963,7 @@ def recase_months(text: str, target: str) -> str:
             return word if target in ("ao1990", "br") else cap
         previous = words(before)
         if low in _MONTHS and len(previous) > 1 and previous[-1] in _PARTICLES and previous[-2][:1].isupper() \
-                and previous[-2].lower() not in _PERIOD_NOUNS:
+                and not _opens_period_noun(before, previous):
             return word
         if low in lower:
             return low

@@ -63,3 +63,43 @@ def test_month_after_a_period_noun_is_lowered(src, dst, text, expected):
     """Base XIX 1.º b: "Nos nomes dos dias, meses, estações do ano: segunda-feira;
     outubro; primavera". A period noun is a common noun, not part of a name."""
     assert convert(text, src, dst) == expected
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text, expected", [
+    ("Começo de Março foi frio.", "Começo de março foi frio."),
+    ("Fins de Maio chegou.", "Fins de maio chegou."),
+    ("Metade de Agosto passou.", "Metade de agosto passou."),
+    ("Foi frio. Começo de Março chegou.", "Foi frio. Começo de março chegou."),
+    ("Foi frio.\nMetade de Agosto passou.", "Foi frio.\nMetade de agosto passou."),
+    ("Chegou em fins de Maio.", "Chegou em fins de maio."),
+    ("Ficou com metade de Agosto.", "Ficou com metade de agosto."),
+])
+def test_period_noun_opening_a_phrase_or_after_lowercase_lowers_the_month(src, dst, text, expected):
+    """Base XIX 1.º b."""
+    assert convert(text, src, dst) == expected
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text", ["Praça Final de Maio", "A Rua Fim de Janeiro",
+                                  "Vive na Avenida Fins de Maio.", "Rua Começo de Março"])
+def test_period_noun_after_a_capitalised_word_is_a_name(src, dst, text):
+    """Base XIX 2.º b, 2.º f: a street name keeps the capital of the month."""
+    assert convert(text, src, dst) == text
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text, expected", [
+    ("No Início de Março partimos.", "No Início de março partimos."),
+    ("Desde o Fim de Maio", "Desde o Fim de maio"),
+    ("Em Meados de Abril", "Em Meados de abril"),
+    ("Foi frio. No Início de Março partimos.", "Foi frio. No Início de março partimos."),
+])
+def test_article_or_preposition_opening_the_sentence_does_not_make_a_name(src, dst, text, expected):
+    assert convert(text, src, dst) == expected
+
+
+@pytest.mark.parametrize("src, dst", PATHS)
+@pytest.mark.parametrize("text", ["Avenida Fim de Maio", "Praça Final de Maio"])
+def test_street_opening_the_text_keeps_the_month_capital(src, dst, text):
+    assert convert(text, src, dst) == text
