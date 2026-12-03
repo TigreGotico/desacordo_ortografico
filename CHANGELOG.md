@@ -1,12 +1,19 @@
 # Changelog
 
+## [0.5.11a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.11a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.11a1...0.5.11a2)
+
+**Merged pull requests:**
+
+- test: run the orthography2ipa parity tests in CI [\#193](https://github.com/TigreGotico/desacordo_ortografico/pull/193) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.11a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.11a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.5.10a1...0.5.11a1)
 
 **Merged pull requests:**
 
-- test: run the orthography2ipa parity tests in CI [\#193](https://github.com/TigreGotico/desacordo_ortografico/pull/193) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: lowercase a month after a capitalised period noun [\#191](https://github.com/TigreGotico/desacordo_ortografico/pull/191) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.5.10a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.5.10a1) (2026-12-03)
