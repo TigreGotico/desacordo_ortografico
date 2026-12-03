@@ -24,7 +24,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "orthography2ipa>=7.144.1a2"]
 benchmark = ["matplotlib"]
 
 [project.scripts]
