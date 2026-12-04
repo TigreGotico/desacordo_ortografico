@@ -115,3 +115,50 @@ def test_false_friends_follow_their_default_sense():
 
 def test_revision_is_tugalex_version():
     assert vocabulary_revision() == tugalex.version.VERSION_STR
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Vê https://banheiro.com hoje.",
+        "Escreve para ônibus@mail.com.",
+        "www.banheiro.pt",
+        "O ficheiro banheiro.txt",
+        "#banheiro",
+        "@rojão",
+    ],
+)
+def test_urls_emails_and_handles_are_unchanged(text):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Moro na Rua do Banheiro.",
+        "O Sr. Rojão chegou.",
+        "Sr. Rojão",
+        "A Maria Banheiro ligou.",
+    ],
+)
+def test_names_are_unchanged(text):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == text
+
+
+@pytest.mark.parametrize(
+    "text, source, target, expected",
+    [
+        ("Banheiro ocupado.", "pt-BR", "pt-PT", "Casa de banho ocupado."),
+        ("BANHEIRO OCUPADO", "pt-BR", "pt-PT", "CASA DE BANHO OCUPADO"),
+        ("A casa de banho está livre.", "pt-PT", "pt-BR", "O banheiro está livre."),
+        ("Vou à casa de banho.", "pt-PT", "pt-BR", "Vou ao banheiro."),
+        ("Venho da casa de banho.", "pt-PT", "pt-BR", "Venho do banheiro."),
+        ("Na casa de banho há sabão.", "pt-PT", "pt-BR", "No banheiro há sabão."),
+        ("Numa casa de banho há sabão.", "pt-PT", "pt-BR", "Num banheiro há sabão."),
+        ("Vi as casas de banho.", "pt-PT", "pt-BR", "Vi os banheiros."),
+        ("Vou às casas de banho.", "pt-PT", "pt-BR", "Vou aos banheiros."),
+        ("Vou ao banheiro.", "pt-BR", "pt-PT", "Vou à casa de banho."),
+    ],
+)
+def test_phrase_determiners_follow_the_gender_of_the_pair(text, source, target, expected):
+    assert convert_vocabulary(text, source, target) == expected

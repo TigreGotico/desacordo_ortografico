@@ -39,6 +39,30 @@ see: `api.md`, `quickstart.md`, `index.md`
 'Vou tremer no comboio.'
 ```
 
+## What is not converted
+
+The function leaves a word alone when it is part of a URL, an e-mail address, a file name, a hashtag or a handle. A word is in an address when its whitespace-delimited token has `/`, `@`, `#` or a dot followed by a letter.
+
+```python
+>>> convert_vocabulary("Vê https://banheiro.com hoje.", "pt-BR", "pt-PT")
+'Vê https://banheiro.com hoje.'
+>>> convert_vocabulary("Escreve para ônibus@mail.com.", "pt-BR", "pt-PT")
+'Escreve para ônibus@mail.com.'
+>>> convert_vocabulary("Siga @rojão e #banheiro.", "pt-BR", "pt-PT")
+'Siga @rojão e #banheiro.'
+```
+
+A capitalised word that does not open a sentence is a name. The function leaves a name alone, and so the determiner before it. A word in capitals is not a name, and a word that opens a sentence converts as usual.
+
+```python
+>>> convert_vocabulary("Moro na Rua do Banheiro.", "pt-BR", "pt-PT")
+'Moro na Rua do Banheiro.'
+>>> convert_vocabulary("O Sr. Rojão chegou.", "pt-BR", "pt-PT")
+'O Sr. Rojão chegou.'
+>>> convert_vocabulary("Banheiro ocupado.", "pt-BR", "pt-PT")
+'Casa de banho ocupado.'
+```
+
 ## Plurals
 
 A plural converts when both forms of the pair have a plain -s plural. That is the case when the first word of each form ends in a vowel and the form has no hyphen: "tela" and "ecrã" give "telas" and "ecrãs". In a phrase, the first word takes the -s: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
