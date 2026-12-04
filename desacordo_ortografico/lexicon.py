@@ -685,6 +685,19 @@ class Lexicon:
     def divergence_br2pt(self) -> Dict[str, str]:
         return _invert(self.divergence_pt2br)
 
+    @cached_property
+    def equipe_pt2br(self) -> Dict[str, str]:
+        return {r["pt"]: r["br"] for r in self._divergences["equipe_noun"]["rows"]}
+
+    @cached_property
+    def equipe_br2pt(self) -> Dict[str, str]:
+        return _invert(self.equipe_pt2br)
+
+    @cached_property
+    def equipe_before(self) -> FrozenSet[str]:
+        """The words that, before equipa or equipe, mark a noun and not a verb form."""
+        return frozenset(self._divergences["equipe_noun"]["before"])
+
     # ------------------------------------------------------- 1911 irregulars
     def _reform1911_rows(self) -> List[Dict[str, Any]]:
         return [r for r in self._spelling

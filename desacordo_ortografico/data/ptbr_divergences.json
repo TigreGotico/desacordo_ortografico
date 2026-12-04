@@ -24,6 +24,8 @@
   ],
   "other": [
     {"pt": "húmido", "br": "úmido"},
+    {"pt": "húmida", "br": "úmida"},
+    {"pt": "quotidiana", "br": "cotidiana"},
     {"pt": "amnistia", "br": "anistia"},
     {"pt": "connosco", "br": "conosco"},
     {"pt": "comummente", "br": "comumente"},
@@ -31,5 +33,13 @@
     {"pt": "indemnização", "br": "indenização"},
     {"pt": "registo", "br": "registro"},
     {"pt": "para-quedismo", "br": "paraquedismo", "source": "Vocabulário Ortográfico do Português, Portal da Língua Portuguesa (\"para-quedismo\", nome masculino; \"A palavra paraquedismo não se encontra no VOP\"); Vocabulário Ortográfico da Língua Portuguesa, Academia Brasileira de Letras (\"paraquedismo s.m.\")"}
-  ]
+  ],
+  "_equipe_noun_rule": "equipa and equipe (and their plurals) convert only as a noun, when the word before the token is in before. The verb equipar has the same forms (que ele equipe o carro). The clitic a or as before a verb form (que ele a equipe) matches before and converts; no rule separates it from the article.",
+  "equipe_noun": {
+    "before": ["a", "as", "uma", "umas", "da", "das", "de", "do", "dos", "em", "na", "nas", "no", "com", "por", "sem", "para", "pela", "pelas", "pelo", "pelos", "à", "às", "ao", "aos", "essa", "essas", "esta", "estas", "aquela", "aquelas", "nossa", "nossas", "nosso", "nossos", "minha", "minhas", "meu", "meus", "sua", "suas", "seu", "seus", "tua", "tuas", "teu", "teus", "cada", "toda", "todas", "todo", "todos", "outra", "outras", "outro", "outros", "mesma", "mesmas", "mesmo", "mesmos", "primeira", "segunda", "melhor", "nova", "grande"],
+    "rows": [
+      {"pt": "equipa", "br": "equipe"},
+      {"pt": "equipas", "br": "equipes"}
+    ]
+  }
 }

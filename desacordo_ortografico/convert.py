@@ -83,8 +83,16 @@ class _Pass:
     verbs: Optional[Callable[[str], Optional[str]]] = None
     verb_feature: Optional[Callable[[str, str], str]] = None
     skip: Optional[Callable[[str], bool]] = None
+    # the noun forms of a word that converts only after one of ``noun_before``
+    noun_forms: Mapping[str, str] = field(default_factory=dict)
+    noun_before: FrozenSet[str] = frozenset()
 
-    def apply(self, word: str, enabled: FrozenSet[str], decided: bool = False) -> str:
+    def apply(self, word: str, enabled: FrozenSet[str], decided: bool = False, before: str = "") -> str:
+        if self.noun_forms and before.lower() in self.noun_before and word.lower() in self.noun_forms:
+            if self.table_feature(word) not in enabled:
+                return word
+            form = self.noun_forms[word.lower()]
+            return form.capitalize() if word[0].isupper() else form
         if self.table is not None:
             form = (rules.lookup_with_plural(word, self.table) if self.plurals
                     else self.table.get(word))
@@ -224,11 +232,14 @@ class OrthographyConverter:
             # the words before it still line up one to one with the words after it
             tags = rules.align_tags(rules.words(out), pos_tags or []) if guess else []
             own = pt_words if edge_name == "ptbr_divergence" else {}
+            # the word before each word of ``out``, for the noun rule of equipe
+            previous = ["", *rules.words(out)] if edge_name == "ptbr_divergence" else []
 
             def step(i: int, w: str, p: _Pass = step_pass, k: Mapping[str, str] = own) -> Optional[str]:
                 if held[i]:
                     return None
-                form = k.get(w) or p.apply(w, enabled, decided[i])
+                before = previous[i] if previous else ""
+                form = k.get(w) or p.apply(w, enabled, decided[i], before)
                 return locution_names.get(form, form)
 
             out, sources = rules.map_words(out, step, is_word)
@@ -603,15 +614,19 @@ class OrthographyConverter:
 
         # -- AO1990 PT <-> AO1990 BR (lateral divergence) --------------------
         ptbr = _Edge(
-            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_br)],
+            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_br),
+                         ("ptbr-divergence", rules.regist_to_br)],
                   table=lex.divergence_pt2br, table_feature=ptbr_divergence, plurals=True,
-                  verbs=ar_forms(lex.divergence_pt2br), verb_feature=lambda _w, _form: "ptbr-divergence"),
+                  verbs=ar_forms(lex.divergence_pt2br), verb_feature=lambda _w, _form: "ptbr-divergence",
+                  noun_forms=lex.equipe_pt2br, noun_before=lex.equipe_before),
             # a VOLP dual form with the c or p (óptimo, colectivo) drops it where the
             # European norm does not say it (Base IV 1.º b), as from pt_1973
             _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt),
-                         ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset))],
+                         ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset)),
+                         ("ptbr-divergence", rules.regist_to_pt)],
                   table=lex.divergence_br2pt, table_feature=ptbr_divergence, plurals=True,
-                  verbs=ar_forms(lex.divergence_br2pt), verb_feature=lambda _w, _form: "ptbr-divergence"),
+                  verbs=ar_forms(lex.divergence_br2pt), verb_feature=lambda _w, _form: "ptbr-divergence",
+                  noun_forms=lex.equipe_br2pt, noun_before=lex.equipe_before),
             reversible_backward=False,
             note="a dropped c or p is not restored toward pt-BR",
         )
