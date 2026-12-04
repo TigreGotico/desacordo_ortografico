@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.2a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.2a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.2a1...0.7.2a2)
+
+**Merged pull requests:**
+
+- perf: convert\_vocabulary runs in linear time [\#204](https://github.com/TigreGotico/desacordo_ortografico/pull/204) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.1a1...0.7.2a1)
@@ -760,10 +768,6 @@
 ## [0.2.3a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.2.3a2) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.2.3a1...0.2.3a2)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#42](https://github.com/TigreGotico/desacordo_ortografico/pull/42) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.2.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.2.3a1) (2026-11-15)
 
