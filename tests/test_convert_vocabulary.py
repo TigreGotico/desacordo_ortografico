@@ -23,7 +23,9 @@ from desacordo_ortografico import convert_vocabulary, vocabulary_revision
         ("A rapariga chegou.", "pt-PT", "pt-BR", "A moça chegou."),
         ("Rapariga nova na turma.", "pt-PT", "pt-BR", "Moça nova na turma."),
         ("Fiquei na bicha do supermercado.", "pt-PT", "pt-BR", "Fiquei na fila do supermercado."),
-        ("O banheiro salvou a criança.", "pt-PT", "pt-BR", "O salva-vidas salvou a criança."),
+        ("O banheiro da praia salvou a criança.", "pt-PT", "pt-BR", "O salva-vidas da praia salvou a criança."),
+        ("O banheiro está ocupado.", "pt-PT", "pt-BR", "O banheiro está ocupado."),
+        ("Comi rojões ao almoço.", "pt-PT", "pt-BR", "Comi rojões ao almoço."),
         ("Atravessa na passadeira.", "pt-PT", "pt-BR", "Atravessa na faixa de pedestres."),
         ("Qual é o teu apelido?", "pt-PT", "pt-BR", "Qual é o teu sobrenome?"),
         ("Fez uma cueca ao defesa no jogo de futebol.", "pt-PT", "pt-BR", "Fez uma caneta ao defesa no jogo de futebol."),
@@ -74,6 +76,27 @@ def test_convert_vocabulary(text, source, target, expected):
 )
 def test_false_friend_noun_is_translated(text, source, target, noun):
     assert noun in convert_vocabulary(text, source, target)
+
+
+@pytest.mark.parametrize(
+    "text, source, target, expected",
+    [
+        ("O banheiro está ocupado.", "pt-BR", "pt-PT", "A casa de banho está ocupado."),
+        ("Qual é o seu apelido?", "pt-BR", "pt-PT", "Qual é a sua alcunha?"),
+        ("Comprei uma camisola nova.", "pt-PT", "pt-BR", "Comprei uma suéter nova."),
+        ("Foi a lançar rojões.", "pt-BR", "pt-PT", "Foi a lançar foguetes."),
+        ("Os banheiros estão ocupados.", "pt-BR", "pt-PT", "As casas de banho estão ocupados."),
+        ("As raparigas chegaram.", "pt-PT", "pt-BR", "As moças chegaram."),
+        ("Vieram dois putos.", "pt-PT", "pt-BR", "Vieram dois garotos."),
+    ],
+)
+def test_false_friends_agree_with_their_equivalent(text, source, target, expected):
+    assert convert_vocabulary(text, source, target) == expected
+
+
+@pytest.mark.xfail(raises=AssertionError, strict=True, reason="adjective agreement, see issue #186")
+def test_false_friend_adjective_agrees():
+    assert convert_vocabulary("O banheiro está ocupado.", "pt-BR", "pt-PT") == "A casa de banho está ocupada."
 
 
 def test_unknown_lect_raises():

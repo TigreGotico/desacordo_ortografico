@@ -47,7 +47,7 @@ A pair with another plural rule is converted in the singular only. A form that e
 
 ## Known limit
 
-Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand. The data gives no gender for a false friend, so the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 
@@ -57,7 +57,9 @@ A false friend is a word that has a different sense in each lect. The function c
 2. Without a cue, the default sense of the source lect is chosen.
 3. The word takes the equivalent of the chosen sense. When that sense has no equivalent, the word stays as written.
 
-A false friend never goes through the pair table. The regular plural of a false friend takes the plural of its equivalent. A false friend with no regular plural in the equivalent stays as written.
+A false friend never goes through the pair table. Its plural takes the plural of its equivalent. The plural of a false friend is its regular -s plural, or for a word in -ão, its -ões, -ães or -ãos plural: "rojões" is the plural of "rojão". A plural of the equivalent is formed as described above. An equivalent with no regular plural leaves the word as written.
+
+When the two lects give the false friend different genders, the determiner and the possessive before it follow the gender of the equivalent, as for a pair. Adjectives do not follow. The determiner and possessive stay as written when the data gives a gender of "mf" or none on either side.
 
 ```python
 >>> convert_vocabulary("Fiquei na bicha do supermercado.", "pt-PT", "pt-BR")
@@ -66,9 +68,15 @@ A false friend never goes through the pair table. The regular plural of a false 
 'Ele pagou suborno ao fiscal.'
 >>> convert_vocabulary("Paguei a propina da universidade.", "pt-PT", "pt-BR")
 'Paguei a propina da universidade.'
+>>> convert_vocabulary("O banheiro está ocupado.", "pt-BR", "pt-PT")
+'A casa de banho está ocupado.'
+>>> convert_vocabulary("Foi a lançar rojões.", "pt-BR", "pt-PT")
+'Foi a lançar foguetes.'
+>>> convert_vocabulary("O banheiro da praia salvou a criança.", "pt-PT", "pt-BR")
+'O salva-vidas da praia salvou a criança.'
 ```
 
-The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data.
+The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data. The adjective in "O banheiro está ocupado." stays "ocupado", as described in the known limit. The cue "praia" selects the lifeguard sense of "banheiro" in pt-PT, and "O banheiro está ocupado." without a cue keeps its bathroom sense.
 
 ## Where the pairs come from
 

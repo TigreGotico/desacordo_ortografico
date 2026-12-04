@@ -49,6 +49,28 @@ def _plural(phrase: str) -> str | None:
     return head + "s" + (" " + rest if rest else "")
 
 
+def _friend_plurals(phrase: str) -> list[str]:
+    """Plural forms of a false friend: -ões, -ães or -ãos for a head in -ão, else the regular plural.
+
+    The head is the first word. A head in -ão takes -ões (rojão, rojões), -ães or -ãos.
+    """
+    head, _, rest = phrase.partition(" ")
+    tail = " " + rest if rest else ""
+    if head.endswith("ão"):
+        return [head[:-2] + ending + tail for ending in ("ões", "ães", "ãos")]
+    plural = _plural(phrase)
+    return [plural] if plural else []
+
+
+def _agree(pre: str, change: str | None) -> str:
+    """`pre` with its determiners and possessives moved to the gender that `change` names."""
+    if not change or not pre:
+        return pre
+    table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
+    tokens = re.findall(r"\S+|\s+", pre)
+    return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens)
+
+
 def _genders(pos: str) -> tuple[str, str] | None:
     """(pt-BR gender, pt-PT gender) when the pair field lists one per side and they differ.
 
@@ -72,7 +94,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     friends = {word.lower() for word in tugalex.false_friends()}
     friend_base = {word: word for word in friends}
     for word in friends:
-        if plural := _plural(word):
+        for plural in _friend_plurals(word):
             friend_base[plural] = word
     forms: dict[str, tuple[str, str | None, bool]] = {}
     plurals: dict[str, tuple[str, str | None, bool]] = {}
@@ -151,7 +173,11 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
             form = _plural(form)
             if form is None:
                 return match.group(0)
-        return match["pre"] + _keep_case(match["word"], form)
+        source_gender, target_gender = tugalex.false_friend_gender(base, source, target, context)
+        change = None
+        if {source_gender, target_gender} == {"m", "f"}:
+            change = "to_masculine" if target_gender == "m" else "to_feminine"
+        return _agree(match["pre"], change) + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
         if match["word"].lower() in friend_base:
@@ -161,10 +187,6 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         pre = match["pre"]
         if not has_plural and re.search(r"s\s", pre.lower() + " "):
             return match.group(0)
-        if not change or not pre:
-            return pre + out
-        table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
-        tokens = re.findall(r"\S+|\s+", pre)
-        return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens) + out
+        return _agree(pre, change) + out
 
     return pattern.sub(swap, text)
