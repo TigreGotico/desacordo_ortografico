@@ -14,6 +14,8 @@ _SUBJECTS = frozenset(_DATA["subject_pronouns"])
 _OBJECT_CLITICS = frozenset(_DATA["object_clitics"])
 _ARTICLE_CUES = frozenset(_DATA["words_before_clitic_article"])
 _CUE_ADVERBS = frozenset(_DATA["adverbs_before_haver"])
+_PREPOSITIONS = frozenset(_DATA["prepositions_before_pronoun"])
+_CLAUSE_BREAK = re.compile(r"[.,;:?!—()\"«»]")
 
 
 def _alternation(words) -> str:
@@ -30,13 +32,16 @@ _PATTERN = re.compile(
 
 def _subject_or_clitic_before(before: str) -> bool:
     """Whether the words right before the auxiliary give it a subject or an object clitic."""
-    words = re.findall(r"\w+", before[-40:].lower())
+    clause = _CLAUSE_BREAK.split(before)[-1]
+    words = re.findall(r"\w+", clause[-40:].lower())
     if words and words[-1] in _CUE_ADVERBS:
         words.pop()
     if not words:
         return False
     last = words[-1]
-    if last in _SUBJECTS or last in _OBJECT_CLITICS:
+    if last in _SUBJECTS:
+        return len(words) < 2 or words[-2] not in _PREPOSITIONS
+    if last in _OBJECT_CLITICS:
         return True
     if last in ("o", "a", "os", "as", "se") and len(words) >= 2:
         return words[-2] in _SUBJECTS or (last != "se" and words[-2] in _ARTICLE_CUES)
