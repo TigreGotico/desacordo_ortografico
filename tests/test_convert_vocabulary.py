@@ -162,3 +162,34 @@ def test_names_are_unchanged(text):
 )
 def test_phrase_determiners_follow_the_gender_of_the_pair(text, source, target, expected):
     assert convert_vocabulary(text, source, target) == expected
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Aviso: Ônibus atrasado.", "Aviso: Autocarro atrasado."),
+        ("Ele disse: Banheiro fechado.", "Ele disse: Casa de banho fechado."),
+        ("Use a tela/teclado.", "Use o ecrã/teclado."),
+        ("Use a tela e/ou o ônibus.", "Use o ecrã e/ou o autocarro."),
+    ],
+)
+def test_word_after_colon_and_slash_converts(text, expected):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "https://banheiro.com/a/b",
+        "docs/banheiro.md",
+        "foo@banheiro.pt",
+        "Rua do Banheiro",
+        "Sr. Rojão",
+    ],
+)
+def test_address_and_name_guards_hold_after_colon_and_slash_fix(text):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == text
+
+
+def test_title_case_text_stays_unconverted():
+    assert convert_vocabulary("Onde Fica o Banheiro", "pt-BR", "pt-PT") == "Onde Fica o Banheiro"
