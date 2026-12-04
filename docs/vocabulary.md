@@ -28,8 +28,15 @@ see: `api.md`, `quickstart.md`, `index.md`
 - A match must start and end on a word boundary. "tremer" keeps its "trem".
 - Matching ignores case. The result keeps the case of the source: "Ônibus" gives "Autocarro", "ÔNIBUS" gives "AUTOCARRO".
 - When a word has more than one target form, the first form is used.
-- When the two forms differ in gender, the words right before the word follow, as long as each one agrees with the noun: determiners, possessives, quantifiers and ordinals. "a tela" gives "o ecrã", "na tela" gives "no ecrã", "o meu time" gives "a minha equipa" and "um dos times" gives "uma das equipas". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
-- The chain is the run of agreeing words that directly precedes the noun. A word separated from the noun by another word does not change. "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".
+- When the two forms differ in gender, the chain of agreeing words right before the word follows. "a tela" gives "o ecrã", "na tela" gives "no ecrã", "o meu time" gives "a minha equipa" and "um dos times" gives "uma das equipas". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
+- The chain is read from the noun leftwards. It has these parts, and nothing else joins it:
+  1. Any number of post-determiners directly before the noun: "outra", "mesmo", "próprio", "primeiro", "segundo", "último", "novo", "único", "dois" and the possessives.
+  2. At most one core determiner: an article, a demonstrative or a contraction, such as "do", "pelo" or "nesse".
+  3. Before a definite article or a demonstrative ("todos esses times" gives "todas essas equipas"), at most one pre-determiner: "todo", "toda", "todos", "todas", "ambos" or "ambas". The pre-determiner agrees in number with that word and in gender with the noun.
+  4. Before a plural contraction of "de" ("dos", "das", "desses", "daquelas"), at most one partitive: "um", "uma", "nenhum", "algumas", "dois" and the others like them. "cada um dos" gives "cada uma das".
+- Two determiners joined by "ou" or by "nem ... nem" agree together when they stand directly before the noun: "um ou outro time" gives "uma ou outra equipa", and "nem uma nem outra tela" gives "nem um nem outro ecrã".
+- Without a core determiner, a pre-determiner or a partitive directly before the noun is the chain: "Toda tela quebrou." gives "Todo ecrã quebrou.".
+- A word before the article keeps its form. "a outra" in "a outra a geladeira" keeps "outra", and "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".
 
 ```python
 >>> convert_vocabulary("Abri a tela na tela.", "pt-BR", "pt-PT")
@@ -38,6 +45,10 @@ see: `api.md`, `quickstart.md`, `index.md`
 'Toda a equipa chegou.'
 >>> convert_vocabulary("Mesmo o time perdeu.", "pt-BR", "pt-PT")
 'Mesmo a equipa perdeu.'
+>>> convert_vocabulary("Uma comprou a tela e a outra a geladeira.", "pt-BR", "pt-PT")
+'Uma comprou o ecrã e a outra o frigorífico.'
+>>> convert_vocabulary("Nem uma nem outra tela.", "pt-BR", "pt-PT")
+'Nem um nem outro ecrã.'
 >>> convert_vocabulary("Ônibus, ÔNIBUS e ônibus.", "pt-BR", "pt-PT")
 'Autocarro, AUTOCARRO e autocarro.'
 >>> convert_vocabulary("Vou tremer no trem.", "pt-BR", "pt-PT")
@@ -96,7 +107,7 @@ A pair converts its plural only when both forms have a regular plural. "celular"
 
 ## Known limit
 
-Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. The words "mesmo", "primeiro" and "segundo" keep their form when they open a chain, so "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 
