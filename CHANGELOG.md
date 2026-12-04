@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.0a1...0.7.1a1)
+
+**Merged pull requests:**
+
+- fix: convert\_grammar ignores a pronoun after a preposition and stops the cue at punctuation [\#201](https://github.com/TigreGotico/desacordo_ortografico/pull/201) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.6.1a1...0.7.0a1)
@@ -756,10 +764,6 @@
 ## [0.2.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.2.3a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.2.2a2...0.2.3a1)
-
-**Merged pull requests:**
-
-- fix: keep a name the VOLP lists as written in ao1990-br [\#40](https://github.com/TigreGotico/desacordo_ortografico/pull/40) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.2.2a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.2.2a2) (2026-11-15)
 
