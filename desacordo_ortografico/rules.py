@@ -635,16 +635,24 @@ def nasal_vowel_to_pt(word: str) -> str:
 
 _RE_REGISTR = re.compile("^(regist)r(?=[%s])" % _VOWELS, re.IGNORECASE)
 _RE_REGIST = re.compile("^(regist)(?=[%s])" % _VOWELS, re.IGNORECASE)
+# English words that share the stem keep their spelling: register, registered, registration.
+_REGIST_ENGLISH = re.compile("(?:er|ers|ered|ering|ation|ations|ant|ants|able|ar's)", re.IGNORECASE)
 
 
 def regist_to_pt(word: str) -> str:
     """registr- -> regist- before a vowel (registrar -> registar, registração -> registação)."""
-    return _RE_REGISTR.sub(r"\1", word)
+    m = _RE_REGISTR.match(word)
+    if m is None or _REGIST_ENGLISH.fullmatch(word, m.end()):
+        return word
+    return m.group(1) + word[m.end():]
 
 
 def regist_to_br(word: str) -> str:
     """regist- -> registr- before a vowel (registar -> registrar, registo -> registro)."""
-    return _RE_REGIST.sub(r"\1r", word)
+    m = _RE_REGIST.match(word)
+    if m is None or _REGIST_ENGLISH.fullmatch(word, m.end()):
+        return word
+    return m.group(1) + "r" + word[m.end():]
 
 
 # ---------------------------------------- the edges out of 1911 (BR 1943, PT 1945)
