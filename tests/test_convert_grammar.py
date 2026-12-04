@@ -124,3 +124,41 @@ def test_unknown_lect_raises_like_convert_vocabulary():
         convert_grammar("Ele havia sido avisado.", "pt-BR", "pt-AO")
     with pytest.raises(ValueError):
         convert_grammar("Ele havia sido avisado.", "pt", "pt-PT")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Para ele havia pedido de sobra.",
+        "Com ela houve resultado.",
+        "Entre nós havia sentido de humor.",
+        "Para você haverá mercado.",
+        "Sem eles haveria mercado.",
+        "Para nós houve resultado.",
+        "Contra ela havia resultado.",
+        "Sobre você haverá pedido.",
+        "E eu? Havia pedido de mais.",
+        "Ele, havia pedido.",
+    ],
+)
+def test_pronoun_after_a_preposition_or_punctuation_is_not_a_cue(text):
+    assert convert_grammar(text, "pt-BR", "pt-PT") == text
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Ele já havia saído.", "Ele já tinha saído."),
+        ("Para ele, ela havia sido clara.", "Para ele, ela tinha sido clara."),
+    ],
+)
+def test_cue_after_a_preposition_or_punctuation_still_converts(text, expected):
+    assert convert_grammar(text, "pt-BR", "pt-PT") == expected
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="desacordo_ortografico#200: plural existential haver before a bare noun",
+)
+def test_plural_existential_haver_before_a_bare_noun_is_unchanged():
+    assert convert_grammar("Houveram resultado e festa.", "pt-BR", "pt-PT") == "Houveram resultado e festa."

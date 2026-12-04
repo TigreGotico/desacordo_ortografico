@@ -53,5 +53,9 @@
   "subject_pronouns": ["eu", "tu", "ele", "ela", "você", "nós", "vós", "eles", "elas", "vocês"],
   "object_clitics": ["me", "te", "lhe", "nos", "vos", "lhes"],
   "adverbs_before_haver": ["não", "já", "nunca", "ainda", "também", "sempre"],
-  "words_before_clitic_article": ["não", "que", "já", "nunca", "quem", "se"]
+  "words_before_clitic_article": ["não", "que", "já", "nunca", "quem", "se"],
+  "prepositions_before_pronoun": [
+    "a", "de", "em", "para", "pra", "por", "com", "sem", "sob", "sobre", "entre", "contra",
+    "desde", "até", "perante", "após", "ante"
+  ]
 }

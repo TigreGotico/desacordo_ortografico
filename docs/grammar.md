@@ -36,6 +36,7 @@ The function changes a form of *haver* when all of these hold:
    - The form is not third person singular. *Haviam*, *havíamos*, *houveram* and the other plural and second person forms are never existential. They always convert.
    - The participle is *sido*.
    - A subject pronoun or an object clitic stands before the form. One adverb from *não*, *já*, *nunca*, *ainda*, *também* or *sempre* may stand between them.
+     A subject pronoun after a preposition is not a cue, and a cue must stand in the same clause: punctuation between the cue and the form breaks it.
    - An enclitic follows the form, as in *havia-o*.
 
 The auxiliary takes the same person and tense of *ter*. The participle stays as written. The first letter keeps its case: "Havia" gives "Tinha", and "HAVIA" gives "TINHA".
@@ -76,6 +77,13 @@ The function leaves these forms as written:
 'Houve feriado.'
 >>> convert_grammar("Havia gelado na mesa.", "pt-BR", "pt-PT")
 'Havia gelado na mesa.'
+```
+
+- A subject pronoun after a preposition, which is not a cue:
+
+```python
+>>> convert_grammar("Para ele havia pedido de sobra.", "pt-BR", "pt-PT")
+'Para ele havia pedido de sobra.'
 ```
 
 - Existential *haver* that is not followed by a participle: "Havia muita gente na rua."
