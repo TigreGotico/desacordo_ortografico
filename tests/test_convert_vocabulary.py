@@ -1,3 +1,5 @@
+import time
+
 import pytest
 import tugalex
 
@@ -258,3 +260,23 @@ def test_capitalised_run_after_a_colon_is_a_name(text):
 )
 def test_template_slots_are_unchanged(text, source, target, expected):
     assert convert_vocabulary(text, source, target) == expected
+
+
+_SENTENCE = "O usuário abriu a tela com o mouse e foi ao banheiro de ônibus. "
+
+
+def _best_time(text):
+    best = float("inf")
+    for _ in range(3):
+        start = time.perf_counter()
+        convert_vocabulary(text, "pt-BR", "pt-PT")
+        best = min(best, time.perf_counter() - start)
+    return best
+
+
+def test_convert_vocabulary_scales_linearly():
+    assert _best_time(_SENTENCE * 1600) < 8 * _best_time(_SENTENCE * 400)
+
+
+def test_repeated_sentences_convert_like_one():
+    assert convert_vocabulary(_SENTENCE * 3, "pt-BR", "pt-PT") == convert_vocabulary(_SENTENCE, "pt-BR", "pt-PT") * 3

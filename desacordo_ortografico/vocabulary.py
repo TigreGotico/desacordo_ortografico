@@ -184,10 +184,25 @@ def _is_address(token: str) -> bool:
             or any(_DOT_LETTER.search(part) for part in token.split("/")))
 
 
-def _in_address(text: str, start: int, end: int) -> bool:
-    """Whether the word at ``text[start:end]`` sits in an address token."""
-    token_start = re.search(r"\S*$", text[:start]).start()
-    token_end = end + re.match(r"\S*", text[end:]).end()
+def _in_address(text: str, starts: list[int], ends: list[int], start: int, end: int) -> bool:
+    """Whether the word at ``text[start:end]`` sits in an address token.
+
+    `starts` and `ends` are the offsets of the whitespace-delimited tokens of `text`.
+    A word right after a newline takes the token before the newline as its start,
+    because the original end-of-string anchor matched before a final newline.
+    """
+    token_start = start
+    left = start - 1
+    if start and text[left] == "\n":
+        token_start = left
+        left -= 1
+    k = bisect.bisect_right(starts, left) - 1
+    if left >= 0 and k >= 0 and ends[k] > left:
+        token_start = starts[k]
+    token_end = end
+    k = bisect.bisect_right(starts, end) - 1
+    if k >= 0 and ends[k] > end:
+        token_end = ends[k]
     return _is_address(text[token_start:token_end])
 
 
@@ -197,13 +212,17 @@ def _slot_spans(text: str) -> list[tuple[int, int]]:
 
 
 def _in_slot(spans: list[tuple[int, int]], start: int, end: int) -> bool:
-    """Whether ``text[start:end]`` overlaps one of the slot spans."""
-    return any(s < end and start < e for s, e in spans)
+    """Whether ``text[start:end]`` overlaps one of the slot spans, which are sorted and disjoint."""
+    j = bisect.bisect_left(spans, (end,))
+    return j > 0 and spans[j - 1][1] > start
+
+
+_MASK = " _ "
 
 
 def _mask_slots(text: str) -> str:
     """`text` with each template slot replaced by a word that is no cue."""
-    return _SLOT.sub(" _ ", text)
+    return _SLOT.sub(_MASK, text)
 
 
 def _keep_case(found: str, form: str) -> str:
@@ -231,6 +250,9 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     bounds = _sentence_bounds(text)
     name_starts = _name_starts(text)
     slots = _slot_spans(text)
+    tokens = [m.span() for m in re.finditer(r"\S+", text)]
+    starts = [s for s, _ in tokens]
+    ends = [e for _, e in tokens]
 
     def swap_friend(match: re.Match) -> str:
         key = match["word"].lower()
@@ -254,7 +276,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     def swap(match: re.Match) -> str:
         start, end = match.span("word")
         is_name = any(start + m.start() in name_starts for m in _WORD_RE.finditer(match["word"]))
-        if _in_slot(slots, start, end) or is_name or _in_address(text, start, end):
+        if _in_slot(slots, start, end) or is_name or _in_address(text, starts, ends, start, end):
             return match.group(0)
         if match["word"].lower() in friend_base:
             return swap_friend(match)

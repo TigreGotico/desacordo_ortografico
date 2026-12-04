@@ -1,9 +1,10 @@
 """Grammar conversion between pt-BR and pt-PT, from ``data/grammar_haver_ter.json``."""
+import bisect
 import json
 import os
 import re
 
-from .vocabulary import LECTS, _in_slot, _keep_case, _mask_slots, _slot_spans
+from .vocabulary import LECTS, _MASK, _in_slot, _keep_case, _mask_slots, _slot_spans
 
 with open(os.path.join(os.path.dirname(__file__), "data", "grammar_haver_ter.json"), encoding="utf-8") as _f:
     _DATA = json.load(_f)
@@ -30,10 +31,18 @@ _PATTERN = re.compile(
 )
 
 
-def _subject_or_clitic_before(before: str) -> bool:
+def _clause_words(masked: str, breaks: list[int], end: int) -> list[str]:
+    """Words of the last 40 characters of the clause that ends at ``masked[:end]``.
+
+    `breaks` are the clause-break offsets of `masked`, sorted.
+    """
+    k = bisect.bisect_left(breaks, end)
+    clause_start = breaks[k - 1] + 1 if k else 0
+    return re.findall(r"\w+", masked[max(clause_start, end - 40):end].lower())
+
+
+def _subject_or_clitic_before(words: list[str]) -> bool:
     """Whether the words right before the auxiliary give it a subject or an object clitic."""
-    clause = _CLAUSE_BREAK.split(before)[-1]
-    words = re.findall(r"\w+", clause[-40:].lower())
     if words and words[-1] in _CUE_ADVERBS:
         words.pop()
     if not words:
@@ -48,24 +57,16 @@ def _subject_or_clitic_before(before: str) -> bool:
     return False
 
 
-def _becomes_ter(match: re.Match, before: str) -> bool:
+def _becomes_ter(match: re.Match, words: list[str]) -> bool:
     """Whether the match is a haver form that the data takes for the auxiliary *haver*.
 
     The existential forms are third person singular. They convert with a cue: the
     participle is *sido*, the auxiliary has an enclitic, or a subject or clitic comes before it.
-    The other forms are never existential and always convert.
+    The other forms are never existential and always convert. `words` are the cue words before the auxiliary.
     """
     if match["clitic"] or not _FORMS[match["aux"].lower()][1]:
         return True
-    return match["part"].lower() == "sido" or _subject_or_clitic_before(before)
-
-
-def _swap(match: re.Match, slots: list[tuple[int, int]]) -> str:
-    aux = match["aux"]
-    before = _mask_slots(match.string[:match.start("aux")])
-    if _in_slot(slots, match.start(), match.end()) or not _becomes_ter(match, before):
-        return match.group(0)
-    return _keep_case(aux, _FORMS[aux.lower()][0]) + match.string[match.end("aux"):match.end()]
+    return match["part"].lower() == "sido" or _subject_or_clitic_before(words)
 
 
 def convert_grammar(text: str, source: str, target: str) -> str:
@@ -81,4 +82,22 @@ def convert_grammar(text: str, source: str, target: str) -> str:
     if (source, target) != ("pt-BR", "pt-PT"):
         return text
     slots = _slot_spans(text)
-    return _PATTERN.sub(lambda match: _swap(match, slots), text)
+    masked = _mask_slots(text)
+    breaks = [m.start() for m in _CLAUSE_BREAK.finditer(masked)]
+    slot_ends = [end for _, end in slots]
+    # offset in `masked` of each text position, as a running sum of the slot length changes
+    shift = [0]
+    for start, end in slots:
+        shift.append(shift[-1] + len(_MASK) - (end - start))
+
+    def swap(match: re.Match) -> str:
+        if _in_slot(slots, match.start(), match.end()):
+            return match.group(0)
+        aux_start = match.start("aux")
+        masked_end = aux_start + shift[bisect.bisect_right(slot_ends, aux_start)]
+        if not _becomes_ter(match, _clause_words(masked, breaks, masked_end)):
+            return match.group(0)
+        aux = match["aux"]
+        return _keep_case(aux, _FORMS[aux.lower()][0]) + match.string[match.end("aux"):match.end()]
+
+    return _PATTERN.sub(swap, text)
