@@ -70,3 +70,13 @@ def test_portuguese_br_to_pt(br, pt):
 ])
 def test_portuguese_pt_to_br(pt, br):
     assert convert(pt, PT, BR) == br
+
+
+@pytest.mark.parametrize("br, pt", [
+    ("registrou-o", "registou-o"), ("registrou-a", "registou-a"), ("registraram-na", "registaram-na"),
+    ("registram-nos", "registam-nos"), ("Registramo-nos", "Registamo-nos"), ("registrámo-lo", "registámo-lo"),
+    ("registrá-lo-ei", "registá-lo-ei"), ("registral", "registal"), ("registrinho", "registinho"),
+])
+def test_every_portuguese_tail_converts(br, pt):
+    assert convert(br, BR, PT) == pt
+    assert convert(pt, PT, BR) == br
