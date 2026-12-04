@@ -193,3 +193,46 @@ def test_address_and_name_guards_hold_after_colon_and_slash_fix(text):
 
 def test_title_case_text_stays_unconverted():
     assert convert_vocabulary("Onde Fica o Banheiro", "pt-BR", "pt-PT") == "Onde Fica o Banheiro"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "/home/user/banheiro",
+        "C:/banheiro/x",
+        "./banheiro/tela",
+        "../banheiro",
+        "~/banheiro",
+        "/banheiro",
+    ],
+)
+def test_rooted_paths_stay_unchanged(text):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == text
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Use a tela/teclado.", "Use o ecrã/teclado."),
+        ("ônibus/trem/metrô", "autocarro/comboio/metrô"),
+        ("Caminhão/ônibus", "Camião/autocarro"),
+    ],
+)
+def test_words_joined_by_a_slash_convert(text, expected):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == expected
+
+
+def test_slash_path_without_a_leading_mark_converts():
+    # Documents today's behaviour: a relative path with no leading ./ or ../ reads as prose.
+    assert convert_vocabulary("src/banheiro/tela", "pt-BR", "pt-PT") == "src/casa de banho/ecrã"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Banco do Brasil: Ônibus Grátis",
+        "Equipe: Banheiro Limpo Lda.",
+    ],
+)
+def test_capitalised_run_after_a_colon_is_a_name(text):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == text

@@ -12,6 +12,8 @@ LECTS = ("pt-BR", "pt-PT")
 # a hashtag, handle, e-mail address or file name
 _NOT_PROSE = re.compile(r"[@#]|\.\w")
 _DOT_LETTER = re.compile(r"\.[^\W\d_]")
+# a root, a home or relative path, or a Windows drive
+_ROOTED = re.compile(r"(?:[/~]|\.{1,2}/|[A-Za-z]:[/\\])")
 
 # feminine -> masculine; the reverse direction inverts the table
 _DETERMINERS = {
@@ -151,13 +153,18 @@ def _name_starts(text: str) -> set[int]:
     """Offsets of the capitalised words that do not open a sentence. A word in capitals is not a name."""
     matches = list(_WORD_RE.finditer(text))
     out = set()
-    for prev, match in zip(matches, matches[1:]):
+    for i in range(1, len(matches)):
+        prev, match = matches[i - 1], matches[i]
         gap = text[prev.end():match.start()]
         if prev.group(0).lower() in _ABBREVIATIONS:
             gap = gap.removeprefix(".")
         word = match.group(0)
-        if not (_SENTENCE_END.search(gap) or ":" in gap) and word[:1].isupper() and not word.isupper():
-            out.add(match.start())
+        if _SENTENCE_END.search(gap) or not word[:1].isupper() or word.isupper():
+            continue
+        # after a colon, a single capitalised word is a clause start; a run of capitals is a name
+        if ":" in gap and not (i + 1 < len(matches) and matches[i + 1].group(0)[:1].isupper()):
+            continue
+        out.add(match.start())
     return out
 
 
@@ -167,6 +174,8 @@ def _is_address(token: str) -> bool:
     A token with a slash is an address only with a scheme, a leading ``www.``, an ``@``
     or a dotted part. Otherwise each side of the slash is prose.
     """
+    if _ROOTED.match(token):
+        return True
     if "/" not in token:
         return _NOT_PROSE.search(token) is not None
     return ("://" in token or token.startswith("www.") or "@" in token
