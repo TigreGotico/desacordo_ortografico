@@ -635,16 +635,34 @@ def nasal_vowel_to_pt(word: str) -> str:
 
 _RE_REGISTR = re.compile("^(regist)r(?=[%s])" % _VOWELS, re.IGNORECASE)
 _RE_REGIST = re.compile("^(regist)(?=[%s])" % _VOWELS, re.IGNORECASE)
+# The text after the stem must be a Portuguese ending, so English words such as register,
+# registration or registrant keep their spelling. An -ar verb takes the endings of
+# _AR_ENDINGS, a noun or an adjective takes the endings below, and an enclitic may follow.
+_REGIST_NOUN_ENDINGS = frozenset({
+    "ar", "á", "ação", "ações", "ador", "adora", "adores", "adoras", "ável", "áveis",
+})
+_REGIST_CLITICS = ("lo", "la", "los", "las", "lhe", "lhes", "me", "te", "se", "nos", "vos")
+_REGIST_TAIL = re.compile(
+    "(?:%s)(?:-(?:%s))?" % (
+        "|".join(sorted(_AR_ENDINGS | _REGIST_NOUN_ENDINGS, key=len, reverse=True)),
+        "|".join(_REGIST_CLITICS)),
+    re.IGNORECASE)
 
 
 def regist_to_pt(word: str) -> str:
     """registr- -> regist- before a vowel (registrar -> registar, registração -> registação)."""
-    return _RE_REGISTR.sub(r"\1", word)
+    m = _RE_REGISTR.match(word)
+    if m is None or not _REGIST_TAIL.fullmatch(word, m.end()):
+        return word
+    return m.group(1) + word[m.end():]
 
 
 def regist_to_br(word: str) -> str:
     """regist- -> registr- before a vowel (registar -> registrar, registo -> registro)."""
-    return _RE_REGIST.sub(r"\1r", word)
+    m = _RE_REGIST.match(word)
+    if m is None or not _REGIST_TAIL.fullmatch(word, m.end()):
+        return word
+    return m.group(1) + "r" + word[m.end():]
 
 
 # ---------------------------------------- the edges out of 1911 (BR 1943, PT 1945)
