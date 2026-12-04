@@ -36,7 +36,7 @@ _POSSESSIVES = {
 }
 # quantifiers and ordinal or adjective words that agree with the noun before it
 _AGREEING = {
-    "toda": "todo", "todas": "todos", "nenhuma": "nenhum", "alguma": "algum",
+    "toda": "todo", "todas": "todos", "ambas": "ambos", "nenhuma": "nenhum", "alguma": "algum",
     "algumas": "alguns", "muitas": "muitos", "várias": "vários", "duas": "dois",
     "mesma": "mesmo", "mesmas": "mesmos", "outra": "outro", "outras": "outros",
     "própria": "próprio", "próprias": "próprios", "primeira": "primeiro",
@@ -44,14 +44,26 @@ _AGREEING = {
     "última": "último", "últimas": "últimos", "nova": "novo", "novas": "novos",
     "única": "único", "únicas": "únicos",
 }
-# these words are also adverbs or prepositions, so they keep their form when they open a chain
-_ADVERB_PRONE = {"mesmo", "mesma", "mesmos", "mesmas", "primeiro", "primeira", "primeiros",
-                 "primeiras", "segundo", "segunda", "segundos", "segundas"}
-# a word that joins a chain and does not agree
-_CHAIN_ONLY = {"cada"}
 _TO_MASCULINE = _DETERMINERS | _POSSESSIVES | _AGREEING
 _TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
+_CHANGING = {*_TO_MASCULINE, *_TO_MASCULINE.values()}
+_TOKEN = re.compile(r"\S+")
 _GENDER_WORDS = {"m": "masculino", "f": "feminino"}
+# the agreement chain, read from the noun leftwards: post-determiners, one core determiner,
+# then a pre-determiner before a definite article or a partitive before "dos" or "das"
+_CORE = {*_DETERMINERS, *_DETERMINERS.values()}
+_DEFINITE = {"o", "a", "os", "as"}
+_PRE_DETERMINERS = {"todo", "toda", "todos", "todas", "ambos", "ambas"}
+_PARTITIVES = {"um", "uma", "nenhum", "nenhuma", "algum", "alguma", "alguns", "algumas",
+               "muitos", "muitas", "vários", "várias", "dois", "duas"}
+_POST_DETERMINERS = {
+    *_POSSESSIVES, *_POSSESSIVES.values(),
+    "outro", "outra", "outros", "outras", "mesmo", "mesma", "mesmos", "mesmas",
+    "próprio", "própria", "próprios", "próprias", "primeiro", "primeira", "primeiros",
+    "primeiras", "segundo", "segunda", "segundos", "segundas", "último", "última",
+    "últimos", "últimas", "novo", "nova", "novos", "novas", "único", "única", "únicos",
+    "únicas", "dois", "duas",
+}
 
 
 def vocabulary_revision() -> str:
@@ -93,25 +105,53 @@ def _friend_plurals(phrase: str) -> list[str]:
     return [plural] if plural else []
 
 
-def _agree(pre: str, change: str | None) -> str:
-    """`pre` with its agreeing words moved to the gender that `change` names.
+def _chain_start(words: list[str], source_fem: bool) -> int:
+    """Index of the first word of the agreement chain among the words before a noun.
 
-    An adverb-prone word that opens the chain stays, as in "Mesmo o time perdeu."
+    A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. Otherwise
+    the chain is the post-determiners, one core determiner, and one pre-determiner or partitive.
+    """
+    n = len(words)
+    if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
+        return n - 4
+    if n >= 3 and words[-2] == "ou" and words[-3] in _CHANGING and words[-1] in _CHANGING:
+        return n - 3
+    i = n
+    while i and words[i - 1] in _POST_DETERMINERS:
+        i -= 1
+    if i and words[i - 1] in _CORE:
+        core = words[i - 1]
+        i -= 1
+        if core in _DEFINITE and i and words[i - 1] in _PRE_DETERMINERS:
+            pre = words[i - 1]
+            if pre.endswith("s") == core.endswith("s") and pre.endswith(("a", "as")) == source_fem:
+                i -= 1
+        elif core in ("dos", "das") and i and words[i - 1] in _PARTITIVES:
+            i -= 1
+    elif i and words[i - 1] in _PRE_DETERMINERS | _PARTITIVES and words[i - 1].endswith(("a", "as")) == source_fem:
+        i -= 1
+    return i
+
+
+def _agree(pre: str, change: str | None) -> str:
+    """`pre` with its agreement chain moved to the gender that `change` names.
+
+    Words before the chain keep their form, as in "Mesmo o time perdeu." and "Ela própria a tela consertou."
     """
     if not change or not pre:
         return pre
+    tokens = list(_TOKEN.finditer(pre))
+    start = _chain_start([t.group(0).lower() for t in tokens], change == "to_masculine")
+    if start == len(tokens):
+        return pre
     table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
-    out = []
-    first = True
-    for token in re.findall(r"\S+|\s+", pre):
-        key = token.lower()
-        if token.isspace():
-            out.append(token)
-            continue
-        keep = key not in table or (first and key in _ADVERB_PRONE)
-        out.append(token if keep else _keep_case(token, table[key]))
-        first = False
-    return "".join(out)
+    cut = tokens[start].start()
+
+    def move(match: re.Match) -> str:
+        word = match.group(0)
+        return _keep_case(word, table[word.lower()]) if word.lower() in table else word
+
+    return pre[:cut] + _TOKEN.sub(move, pre[cut:])
 
 
 def _head_genders(br: str, pt: str) -> tuple[str, str] | None:
@@ -167,7 +207,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    chain = "|".join(sorted({*_TO_MASCULINE, *_TO_MASCULINE.values(), *_CHAIN_ONLY}, key=len, reverse=True))
+    chain = "|".join(sorted({*_CHANGING, "ou", "nem"}, key=len, reverse=True))
     pattern = re.compile(
         rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
