@@ -22,6 +22,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 | [sources.md](sources.md) | The saved official texts, the paragraph and quote behind each conversion feature, and the rules that no text supports |
 | [portal_benchmark.md](portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal «Novo Acordo» word lists, per direction |
 | [vocabulary.md](vocabulary.md) | `convert_vocabulary`: the pt-BR and pt-PT word and phrase swap, the tugalex pairs it uses and the words it never changes |
+| [grammar.md](grammar.md) | `convert_grammar`: the pt-BR to pt-PT swap of auxiliary *haver* for *ter* before a participle, the forms it swaps and the forms it leaves alone |
 
 ## Pick a starting page
 
@@ -29,6 +30,7 @@ A conversion is a path through a graph of eight norms, applied edge by edge. Cle
 |---|---|
 | Convert or detect text | [quickstart.md](quickstart.md) |
 | Swap pt-BR and pt-PT words | [vocabulary.md](vocabulary.md) |
+| Swap pt-BR *haver* + participle for *ter* | [grammar.md](grammar.md) |
 | Look up a function or a default | [api.md](api.md) |
 | Turn one conversion feature on or off, or see what it does | [features.md](features.md) |
 | Know why a form converts the way it does | [orthographies.md](orthographies.md) |

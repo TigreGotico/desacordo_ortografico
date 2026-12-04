@@ -9,8 +9,11 @@ from tugalex.version import VERSION_STR
 from .rules import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
 
 LECTS = ("pt-BR", "pt-PT")
-# a URL, e-mail address, file name, hashtag or handle
-_NOT_PROSE = re.compile(r"[/@#]|\.\w")
+# a hashtag, handle, e-mail address or file name
+_NOT_PROSE = re.compile(r"[@#]|\.\w")
+_DOT_LETTER = re.compile(r"\.[^\W\d_]")
+# a root, a home or relative path, or a Windows drive
+_ROOTED = re.compile(r"(?:[/~]|\.{1,2}/|[A-Za-z]:[/\\])")
 
 # feminine -> masculine; the reverse direction inverts the table
 _DETERMINERS = {
@@ -150,21 +153,40 @@ def _name_starts(text: str) -> set[int]:
     """Offsets of the capitalised words that do not open a sentence. A word in capitals is not a name."""
     matches = list(_WORD_RE.finditer(text))
     out = set()
-    for prev, match in zip(matches, matches[1:]):
+    for i in range(1, len(matches)):
+        prev, match = matches[i - 1], matches[i]
         gap = text[prev.end():match.start()]
         if prev.group(0).lower() in _ABBREVIATIONS:
             gap = gap.removeprefix(".")
         word = match.group(0)
-        if not _SENTENCE_END.search(gap) and word[:1].isupper() and not word.isupper():
-            out.add(match.start())
+        if _SENTENCE_END.search(gap) or not word[:1].isupper() or word.isupper():
+            continue
+        # after a colon, a single capitalised word is a clause start; a run of capitals is a name
+        if ":" in gap and not (i + 1 < len(matches) and matches[i + 1].group(0)[:1].isupper()):
+            continue
+        out.add(match.start())
     return out
 
 
+def _is_address(token: str) -> bool:
+    """Whether a whitespace-delimited token is a URL, an e-mail address, a file name, a hashtag or a handle.
+
+    A token with a slash is an address only with a scheme, a leading ``www.``, an ``@``
+    or a dotted part. Otherwise each side of the slash is prose.
+    """
+    if _ROOTED.match(token):
+        return True
+    if "/" not in token:
+        return _NOT_PROSE.search(token) is not None
+    return ("://" in token or token.startswith("www.") or "@" in token
+            or any(_DOT_LETTER.search(part) for part in token.split("/")))
+
+
 def _in_address(text: str, start: int, end: int) -> bool:
-    """Whether the word at ``text[start:end]`` sits in a URL, an e-mail address, a file name, a hashtag or a handle."""
+    """Whether the word at ``text[start:end]`` sits in an address token."""
     token_start = re.search(r"\S*$", text[:start]).start()
     token_end = end + re.match(r"\S*", text[end:]).end()
-    return _NOT_PROSE.search(text[token_start:token_end]) is not None
+    return _is_address(text[token_start:token_end])
 
 
 def _keep_case(found: str, form: str) -> str:

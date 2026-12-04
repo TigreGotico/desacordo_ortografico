@@ -109,4 +109,4 @@ The pairs come from `tugalex` (`br_to_pt_map`, `pt_to_br_map` and `false_friends
 `vocabulary_revision()` returns the version of `tugalex` that supplies the pairs.
 
 ---
-[← Portal benchmark](portal_benchmark.md) · [Home](index.md)
+[← Portal benchmark](portal_benchmark.md) · [Home](index.md) · [Grammar conversion →](grammar.md)
