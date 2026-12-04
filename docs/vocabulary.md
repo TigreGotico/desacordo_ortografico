@@ -1,7 +1,7 @@
 # Vocabulary conversion
 
 <!-- agent-hint
-covers: how convert_vocabulary swaps pt-BR and pt-PT words and phrases, which pairs it uses and what it never changes
+covers: how convert_vocabulary swaps pt-BR and pt-PT words and phrases, which pairs it uses and how it translates false friends
 source: `desacordo_ortografico/vocabulary.py`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/vocabulary.md > $d/v.txt && python -I -m doctest $d/v.txt
@@ -47,16 +47,28 @@ A pair with another plural rule is converted in the singular only. A form that e
 
 ## Known limit
 
-Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand.
+Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand. The data gives no gender for a false friend, so the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
-## What the function never changes
+## False friends
 
-A word in the false-friend list of `tugalex` stays as written, in both directions. The word has a different sense in each lect, so a swap would change the meaning. "rapariga" is one such word.
+A false friend is a word that has a different sense in each lect. The function chooses the sense from the sentence that holds the word. The sentence ends at `.`, `!`, `?`, `…` or a line break.
+
+1. A sense is chosen when one of its cue words occurs in the same sentence. The word itself does not count as a cue.
+2. Without a cue, the default sense of the source lect is chosen.
+3. The word takes the equivalent of the chosen sense. When that sense has no equivalent, the word stays as written.
+
+A false friend never goes through the pair table. The regular plural of a false friend takes the plural of its equivalent. A false friend with no regular plural in the equivalent stays as written.
 
 ```python
->>> convert_vocabulary("A rapariga chegou.", "pt-PT", "pt-BR")
-'A rapariga chegou.'
+>>> convert_vocabulary("Fiquei na bicha do supermercado.", "pt-PT", "pt-BR")
+'Fiquei na fila do supermercado.'
+>>> convert_vocabulary("Ele pagou propina ao fiscal.", "pt-BR", "pt-PT")
+'Ele pagou suborno ao fiscal.'
+>>> convert_vocabulary("Paguei a propina da universidade.", "pt-PT", "pt-BR")
+'Paguei a propina da universidade.'
 ```
+
+The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data.
 
 ## Where the pairs come from
 

@@ -20,7 +20,20 @@ from desacordo_ortografico import convert_vocabulary, vocabulary_revision
         ("Atravesse na faixa de pedestres.", "pt-BR", "pt-PT", "Atravesse na passadeira."),
         ("O trem chegou.", "pt-BR", "pt-PT", "O comboio chegou."),
         ("Vou tremer de frio.", "pt-BR", "pt-PT", "Vou tremer de frio."),
-        ("A rapariga chegou.", "pt-PT", "pt-BR", "A rapariga chegou."),
+        ("A rapariga chegou.", "pt-PT", "pt-BR", "A moça chegou."),
+        ("Rapariga nova na turma.", "pt-PT", "pt-BR", "Moça nova na turma."),
+        ("Fiquei na bicha do supermercado.", "pt-PT", "pt-BR", "Fiquei na fila do supermercado."),
+        ("O banheiro salvou a criança.", "pt-PT", "pt-BR", "O salva-vidas salvou a criança."),
+        ("Atravessa na passadeira.", "pt-PT", "pt-BR", "Atravessa na faixa de pedestres."),
+        ("Qual é o teu apelido?", "pt-PT", "pt-BR", "Qual é o teu sobrenome?"),
+        ("Fez uma cueca ao defesa no jogo de futebol.", "pt-PT", "pt-BR", "Fez uma caneta ao defesa no jogo de futebol."),
+        ("Paguei a propina da universidade.", "pt-PT", "pt-BR", "Paguei a propina da universidade."),
+        ("Ele pagou propina ao fiscal.", "pt-BR", "pt-PT", "Ele pagou suborno ao fiscal."),
+        ("Ela dormiu de camisola.", "pt-BR", "pt-PT", "Ela dormiu de camisa de dormir."),
+        ("Que legal!", "pt-BR", "pt-PT", "Que legal!"),
+        ("A passadeira do corredor é vermelha.", "pt-BR", "pt-PT", "A passadeira do corredor é vermelha."),
+        ("Ganhou um broche de ouro.", "pt-BR", "pt-PT", "Ganhou um broche de ouro."),
+        ("A passadeira passou a roupa a ferro.", "pt-BR", "pt-PT", "A engomadeira passou a roupa a ferro."),
         ("A rapariga chegou.", "pt-BR", "pt-PT", "A rapariga chegou."),
         ("Pego o ônibus.", "pt-BR", "pt-BR", "Pego o ônibus."),
         ("Olho a tela.", "pt-BR", "pt-PT", "Olho o ecrã."),
@@ -51,6 +64,18 @@ def test_convert_vocabulary(text, source, target, expected):
     assert convert_vocabulary(text, source, target) == expected
 
 
+@pytest.mark.parametrize(
+    "text, source, target, noun",
+    [
+        ("O banheiro está ocupado.", "pt-BR", "pt-PT", "casa de banho"),
+        ("Qual é o seu apelido?", "pt-BR", "pt-PT", "alcunha"),
+        ("Comprei uma camisola nova.", "pt-PT", "pt-BR", "suéter"),
+    ],
+)
+def test_false_friend_noun_is_translated(text, source, target, noun):
+    assert noun in convert_vocabulary(text, source, target)
+
+
 def test_unknown_lect_raises():
     with pytest.raises(ValueError):
         convert_vocabulary("ônibus", "pt-BR", "pt-AO")
@@ -58,10 +83,11 @@ def test_unknown_lect_raises():
         convert_vocabulary("ônibus", "pt", "pt-PT")
 
 
-def test_false_friends_are_never_changed():
+def test_false_friends_follow_their_default_sense():
     for word in tugalex.false_friends():
         for source, target in (("pt-BR", "pt-PT"), ("pt-PT", "pt-BR")):
-            assert convert_vocabulary(word, source, target) == word
+            expected = tugalex.false_friend_equivalent(word, source, target) or word
+            assert convert_vocabulary(word, source, target) == expected
 
 
 def test_revision_is_tugalex_version():

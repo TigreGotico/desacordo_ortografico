@@ -1,9 +1,12 @@
 """Vocabulary conversion between pt-BR and pt-PT, from the tugalex pair list."""
+import bisect
 import re
 from functools import lru_cache
 
 import tugalex
 from tugalex.version import VERSION_STR
+
+from .rules import _SENTENCE_END
 
 LECTS = ("pt-BR", "pt-PT")
 
@@ -59,13 +62,18 @@ def _genders(pos: str) -> tuple[str, str] | None:
 
 
 @lru_cache(maxsize=2)
-def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]]]:
-    """Pattern of the source words and, per word, its target and the gender change.
+def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]], dict[str, str]]:
+    """Pattern of the source words, per word its target and the gender change, and the false friends.
 
     The gender change is "to_masculine", "to_feminine" or None. The flag tells whether
     the pair has a regular plural; a pair without one is left alone after a plural determiner.
+    The false friends map each singular and regular plural to its singular.
     """
-    avoid = {word.lower() for word in tugalex.false_friends()}
+    friends = {word.lower() for word in tugalex.false_friends()}
+    friend_base = {word: word for word in friends}
+    for word in friends:
+        if plural := _plural(word):
+            friend_base[plural] = word
     forms: dict[str, tuple[str, str | None, bool]] = {}
     plurals: dict[str, tuple[str, str | None, bool]] = {}
     for pair in tugalex.variant_pairs():
@@ -74,7 +82,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
         else:
             word, form, side = pair["pt"], pair["br"], 1
         word = word.lower()
-        if word in avoid or word in forms:
+        if word in friends or word in forms:
             continue
         genders = _genders(pair["pos"])
         change = None
@@ -86,7 +94,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
             plurals[plural] = (plural_form, change, True)
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
-    phrases = sorted(forms, key=len, reverse=True)
+    phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
     def alternatives(*tables: dict) -> str:
         words = {w for table in tables for w in (*table, *table.values())}
         return "|".join(sorted(words, key=len, reverse=True))
@@ -98,7 +106,12 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
         re.IGNORECASE,
     )
-    return pattern, forms
+    return pattern, forms, friend_base
+
+
+def _sentence_bounds(text: str) -> list[int]:
+    """Start offsets of the sentences in `text`, closed by the end offset."""
+    return [0, *(m.end() for m in _SENTENCE_END.finditer(text)), len(text)]
 
 
 def _keep_case(found: str, form: str) -> str:
@@ -112,18 +125,37 @@ def _keep_case(found: str, form: str) -> str:
 def convert_vocabulary(text: str, source: str, target: str) -> str:
     """Replace words and phrases, singular and regular plural, of `source` by their `target` forms.
 
-    Only vocabulary changes: spelling and grammar stay as written. Words that
-    tugalex lists as false friends are never changed. When the two forms differ in
-    gender, the determiner right before the word follows; adjectives do not.
+    Only vocabulary changes: spelling and grammar stay as written. A false friend
+    takes the equivalent of its sense in the sentence; without one it stays as written.
+    When the two forms differ in gender, the determiner right before the word follows;
+    adjectives do not.
     """
     for lect in (source, target):
         if lect not in LECTS:
             raise ValueError(f"unknown lect {lect!r}: use one of {LECTS}")
     if source == target:
         return text
-    pattern, forms = _table(source)
+    pattern, forms, friend_base = _table(source)
+    bounds = _sentence_bounds(text)
+
+    def swap_friend(match: re.Match) -> str:
+        key = match["word"].lower()
+        base = friend_base[key]
+        start = bisect.bisect_right(bounds, match.start()) - 1
+        sentence = text[bounds[start]:bounds[start + 1]]
+        context = [w for w in re.findall(r"\w+", sentence.lower()) if w not in (key, base)]
+        form = tugalex.false_friend_equivalent(base, source, target, context)
+        if form is None:
+            return match.group(0)
+        if key != base:
+            form = _plural(form)
+            if form is None:
+                return match.group(0)
+        return match["pre"] + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
+        if match["word"].lower() in friend_base:
+            return swap_friend(match)
         form, change, has_plural = forms[match["word"].lower()]
         out = _keep_case(match["word"], form)
         pre = match["pre"]
