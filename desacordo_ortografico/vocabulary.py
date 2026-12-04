@@ -14,6 +14,8 @@ _NOT_PROSE = re.compile(r"[@#]|\.\w")
 _DOT_LETTER = re.compile(r"\.[^\W\d_]")
 # a root, a home or relative path, or a Windows drive
 _ROOTED = re.compile(r"(?:[/~]|\.{1,2}/|[A-Za-z]:[/\\])")
+# a template slot: {name}, {{name}}, <name>, %(name)s, %s, %d, $name, ${name}
+_SLOT = re.compile(r"\{\{[^{}\n]*\}\}|\{[^{}\n]*\}|<[^<>\s]+>|%\(\w+\)s|%[sd]|\$\{\w+\}|\$\w+")
 
 # feminine -> masculine; the reverse direction inverts the table
 _DETERMINERS = {
@@ -189,6 +191,21 @@ def _in_address(text: str, start: int, end: int) -> bool:
     return _is_address(text[token_start:token_end])
 
 
+def _slot_spans(text: str) -> list[tuple[int, int]]:
+    """Offsets of the template slots in `text`, as (start, end) pairs."""
+    return [m.span() for m in _SLOT.finditer(text)]
+
+
+def _in_slot(spans: list[tuple[int, int]], start: int, end: int) -> bool:
+    """Whether ``text[start:end]`` overlaps one of the slot spans."""
+    return any(s < end and start < e for s, e in spans)
+
+
+def _mask_slots(text: str) -> str:
+    """`text` with each template slot replaced by a word that is no cue."""
+    return _SLOT.sub(" _ ", text)
+
+
 def _keep_case(found: str, form: str) -> str:
     if len(found) > 1 and found.isupper():
         return form.upper()
@@ -213,6 +230,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     pattern, forms, friend_base = _table(source)
     bounds = _sentence_bounds(text)
     name_starts = _name_starts(text)
+    slots = _slot_spans(text)
 
     def swap_friend(match: re.Match) -> str:
         key = match["word"].lower()
@@ -236,7 +254,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     def swap(match: re.Match) -> str:
         start, end = match.span("word")
         is_name = any(start + m.start() in name_starts for m in _WORD_RE.finditer(match["word"]))
-        if is_name or _in_address(text, start, end):
+        if _in_slot(slots, start, end) or is_name or _in_address(text, start, end):
             return match.group(0)
         if match["word"].lower() in friend_base:
             return swap_friend(match)

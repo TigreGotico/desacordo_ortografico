@@ -3,7 +3,7 @@ import json
 import os
 import re
 
-from .vocabulary import LECTS, _keep_case
+from .vocabulary import LECTS, _in_slot, _keep_case, _mask_slots, _slot_spans
 
 with open(os.path.join(os.path.dirname(__file__), "data", "grammar_haver_ter.json"), encoding="utf-8") as _f:
     _DATA = json.load(_f)
@@ -60,9 +60,10 @@ def _becomes_ter(match: re.Match, before: str) -> bool:
     return match["part"].lower() == "sido" or _subject_or_clitic_before(before)
 
 
-def _swap(match: re.Match) -> str:
+def _swap(match: re.Match, slots: list[tuple[int, int]]) -> str:
     aux = match["aux"]
-    if not _becomes_ter(match, match.string[:match.start("aux")]):
+    before = _mask_slots(match.string[:match.start("aux")])
+    if _in_slot(slots, match.start(), match.end()) or not _becomes_ter(match, before):
         return match.group(0)
     return _keep_case(aux, _FORMS[aux.lower()][0]) + match.string[match.end("aux"):match.end()]
 
@@ -72,10 +73,12 @@ def convert_grammar(text: str, source: str, target: str) -> str:
 
     The rule has one direction. Every other pair of lects returns the text unchanged.
     The auxiliary keeps its person and tense. The participle and the rest of the text stay as written.
+    A template slot is never changed and never counts as a cue.
     """
     for lect in (source, target):
         if lect not in LECTS:
             raise ValueError(f"unknown lect {lect!r}: use one of {LECTS}")
     if (source, target) != ("pt-BR", "pt-PT"):
         return text
-    return _PATTERN.sub(_swap, text)
+    slots = _slot_spans(text)
+    return _PATTERN.sub(lambda match: _swap(match, slots), text)

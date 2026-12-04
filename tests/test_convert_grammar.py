@@ -162,3 +162,17 @@ def test_cue_after_a_preposition_or_punctuation_still_converts(text, expected):
 )
 def test_plural_existential_haver_before_a_bare_noun_is_unchanged():
     assert convert_grammar("Houveram resultado e festa.", "pt-BR", "pt-PT") == "Houveram resultado e festa."
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("{ele} havia sido avisado.", "{ele} tinha sido avisado."),
+        ("Ele {havia} sido avisado.", "Ele {havia} sido avisado."),
+        ("Ele havia {sido} avisado.", "Ele havia {sido} avisado."),
+        ("Ele {havia pedido} ajuda.", "Ele {havia pedido} ajuda."),
+        ("{ele} havia pedido ajuda.", "{ele} havia pedido ajuda."),
+    ],
+)
+def test_template_slots_are_not_converted_nor_cues(text, expected):
+    assert convert_grammar(text, "pt-BR", "pt-PT") == expected

@@ -40,6 +40,7 @@ The function changes a form of *haver* when all of these hold:
    - An enclitic follows the form, as in *havia-o*.
 
 The auxiliary takes the same person and tense of *ter*. The participle stays as written. The first letter keeps its case: "Havia" gives "Tinha", and "HAVIA" gives "TINHA".
+A template slot, such as `{havia pedido}`, stays unchanged, and a word in a slot is never a cue.
 
 ```python
 >>> convert_grammar("Se houvéssemos ido, saberíamos.", "pt-BR", "pt-PT")

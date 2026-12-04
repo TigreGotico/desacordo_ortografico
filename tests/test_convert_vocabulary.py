@@ -236,3 +236,25 @@ def test_slash_path_without_a_leading_mark_converts():
 )
 def test_capitalised_run_after_a_colon_is_a_name(text):
     assert convert_vocabulary(text, "pt-BR", "pt-PT") == text
+
+
+@pytest.mark.parametrize(
+    "text, source, target, expected",
+    [
+        ("Olá {usuário}, abra a {tela} com o mouse.", "pt-BR", "pt-PT", "Olá {usuário}, abra a {tela} com o rato."),
+        ("Abra a {tela}.", "pt-BR", "pt-PT", "Abra a {tela}."),
+        ("{banheiro}", "pt-BR", "pt-PT", "{banheiro}"),
+        ("O {ônibus} chegou.", "pt-BR", "pt-PT", "O {ônibus} chegou."),
+        ("{{tela}}", "pt-BR", "pt-PT", "{{tela}}"),
+        ("<tela>", "pt-BR", "pt-PT", "<tela>"),
+        ("%(tela)s", "pt-BR", "pt-PT", "%(tela)s"),
+        ("$tela", "pt-BR", "pt-PT", "$tela"),
+        ("${tela}", "pt-BR", "pt-PT", "${tela}"),
+        ("[tela]", "pt-BR", "pt-PT", "[ecrã]"),
+        ("{tela e o mouse", "pt-BR", "pt-PT", "{ecrã e o rato"),
+        ("A tela {size} é nova.", "pt-BR", "pt-PT", "O ecrã {size} é nova."),
+        ("{rato}", "pt-PT", "pt-BR", "{rato}"),
+    ],
+)
+def test_template_slots_are_unchanged(text, source, target, expected):
+    assert convert_vocabulary(text, source, target) == expected
