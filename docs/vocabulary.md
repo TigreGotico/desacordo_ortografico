@@ -63,6 +63,19 @@ A capitalised word that does not open a sentence is a name. The function leaves 
 'Casa de banho ocupado.'
 ```
 
+## Template slots
+
+A template slot holds a name that a caller fills later. The function leaves every slot unchanged, with its content. The slot forms are `{name}`, `{{name}}`, `<name>`, `%(name)s`, `%s`, `%d`, `$name` and `${name}`. A brace without a closing brace is ordinary text, and so are square brackets.
+
+```python
+>>> convert_vocabulary("Olá {usuário}, abra a {tela} com o mouse.", "pt-BR", "pt-PT")
+'Olá {usuário}, abra a {tela} com o rato.'
+>>> convert_vocabulary("Abra a {tela}.", "pt-BR", "pt-PT")
+'Abra a {tela}.'
+>>> convert_vocabulary("Veja [tela].", "pt-BR", "pt-PT")
+'Veja [ecrã].'
+```
+
 ## Plurals
 
 A plural converts when both forms of the pair have a plain -s plural. That is the case when the first word of each form ends in a vowel and the form has no hyphen: "tela" and "ecrã" give "telas" and "ecrãs". In a phrase, the first word takes the -s: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
