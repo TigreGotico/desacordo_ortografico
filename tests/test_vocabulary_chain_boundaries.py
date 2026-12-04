@@ -51,3 +51,20 @@ def test_chain_boundary_rows(text, source, target, expected):
 def test_second_pass_changes_nothing(text, source, target, expected):
     once = convert_vocabulary(text, source, target)
     assert convert_vocabulary(once, source, target) == once
+
+
+@pytest.mark.parametrize("br, pt", [
+    ("Todas essas telas.", "Todos esses ecrãs."),
+    ("Todos esses times.", "Todas essas equipas."),
+    ("Toda essa tela.", "Todo esse ecrã."),
+    ("Todos aqueles times.", "Todas aquelas equipas."),
+    ("Uma dessas telas.", "Um desses ecrãs."),
+    ("Um desses times.", "Uma dessas equipas."),
+    ("Nenhuma destas telas.", "Nenhum destes ecrãs."),
+    ("Algumas daquelas telas.", "Alguns daqueles ecrãs."),
+    ("Cada uma dessas telas.", "Cada um desses ecrãs."),
+    ("Muitas dessas telas.", "Muitos desses ecrãs."),
+])
+def test_chain_before_a_demonstrative(br, pt):
+    assert convert_vocabulary(br, "pt-BR", "pt-PT") == pt
+    assert convert_vocabulary(pt, "pt-PT", "pt-BR") == br

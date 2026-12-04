@@ -32,8 +32,8 @@ see: `api.md`, `quickstart.md`, `index.md`
 - The chain is read from the noun leftwards. It has these parts, and nothing else joins it:
   1. Any number of post-determiners directly before the noun: "outra", "mesmo", "próprio", "primeiro", "segundo", "último", "novo", "único", "dois" and the possessives.
   2. At most one core determiner: an article, a demonstrative or a contraction, such as "do", "pelo" or "nesse".
-  3. Before a definite article only, at most one pre-determiner: "todo", "toda", "todos", "todas", "ambos" or "ambas". The pre-determiner agrees in number with the article and in gender with the noun.
-  4. Before "dos" or "das" only, at most one partitive: "um", "uma", "nenhum", "algumas", "dois" and the others like them. "cada um dos" gives "cada uma das".
+  3. Before a definite article or a demonstrative ("todos esses times" gives "todas essas equipas"), at most one pre-determiner: "todo", "toda", "todos", "todas", "ambos" or "ambas". The pre-determiner agrees in number with that word and in gender with the noun.
+  4. Before a plural contraction of "de" ("dos", "das", "desses", "daquelas"), at most one partitive: "um", "uma", "nenhum", "algumas", "dois" and the others like them. "cada um dos" gives "cada uma das".
 - Two determiners joined by "ou" or by "nem ... nem" agree together when they stand directly before the noun: "um ou outro time" gives "uma ou outra equipa", and "nem uma nem outra tela" gives "nem um nem outro ecrã".
 - Without a core determiner, a pre-determiner or a partitive directly before the noun is the chain: "Toda tela quebrou." gives "Todo ecrã quebrou.".
 - A word before the article keeps its form. "a outra" in "a outra a geladeira" keeps "outra", and "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".

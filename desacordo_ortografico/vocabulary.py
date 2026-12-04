@@ -53,6 +53,7 @@ _GENDER_WORDS = {"m": "masculino", "f": "feminino"}
 # then a pre-determiner before a definite article or a partitive before "dos" or "das"
 _CORE = {*_DETERMINERS, *_DETERMINERS.values()}
 _DEFINITE = {"o", "a", "os", "as"}
+_DEMONSTRATIVE = ("est", "ess", "aquel")
 _PRE_DETERMINERS = {"todo", "toda", "todos", "todas", "ambos", "ambas"}
 _PARTITIVES = {"um", "uma", "nenhum", "nenhuma", "algum", "alguma", "alguns", "algumas",
                "muitos", "muitas", "vários", "várias", "dois", "duas"}
@@ -122,11 +123,11 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
     if i and words[i - 1] in _CORE:
         core = words[i - 1]
         i -= 1
-        if core in _DEFINITE and i and words[i - 1] in _PRE_DETERMINERS:
+        if (core in _DEFINITE or core.startswith(_DEMONSTRATIVE)) and i and words[i - 1] in _PRE_DETERMINERS:
             pre = words[i - 1]
             if pre.endswith("s") == core.endswith("s") and pre.endswith(("a", "as")) == source_fem:
                 i -= 1
-        elif core in ("dos", "das") and i and words[i - 1] in _PARTITIVES:
+        elif core.startswith("d") and core.endswith("s") and i and words[i - 1] in _PARTITIVES:
             i -= 1
     elif i and words[i - 1] in _PRE_DETERMINERS | _PARTITIVES and words[i - 1].endswith(("a", "as")) == source_fem:
         i -= 1
