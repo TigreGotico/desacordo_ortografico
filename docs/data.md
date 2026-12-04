@@ -23,6 +23,9 @@ This page lists the data files that ship in the wheel, says what each one holds,
 | `hyphen_loanwords.json` | The hyphenated loanwords that the VOLP (pt-BR) and the *Vocabulário Ortográfico do Português* (VOP, pt-PT) mark as foreign. The prefix join leaves the rows of each variety as written: `mini-system` stays at ao1990-br and br_1971. |
 | `ptbr_divergences.json` | The PT/BR divergence pairs and the nasal-vowel alternation (`connosco` and `conosco`). |
 | `sister_markers.json` | The markers that the guard uses for Mirandese, Galician and Barranquenho. |
+| `circumflex_backward.json` | The words that a backward pass writes without the circumflex: 7 rows toward `reforma_1911` and 17 toward `etymological`. Each row quotes the counts of the bare and accented form in the 13 pre-1911 books. `get_lexicon()` exposes the two lists as `reform1911_bare_backward` and `etymological_bare_backward`. |
+| `foreign_words.json` | 6 forms (4 words and 2 plurals: apartheid, affaire, hall, byte, apartheids, bytes) that the VOP or the VOLP marks as foreign, and that the 1911 digraph and geminate rules would rewrite. `get_lexicon()` exposes them as `foreign_words`, the forms the 1911 rules leave as written. |
+| `locution_names.json` | 38 AO1990 locutions with a proper noun in them, which keeps its capital (bálsamo do Canadá). Each row gives the form of the ILTEC Portal Novo Acordo list. `get_lexicon()` exposes them as `locution_names`, keyed by the lowercase form. |
 | `detector_nb.json` | The shipped Naive Bayes model of `detect(method="nb")`. |
 | `detector_perceptron.json` | The shipped averaged perceptron of `detect(method="perceptron")`. |
 
@@ -48,7 +51,7 @@ Each row of the spelling table names its norm and its source:
 
 `--dry-run DIR` writes each CSV and its dataset card to `DIR/<dataset>/` and uploads nothing. `--upload --base DIR` uploads a reviewed dry run. A change to the table reaches the Hub only after an upload. The script needs `huggingface_hub`, which the package does not install.
 
-Language models wrote a parallel silver corpus, and no person checked it. It is published as [TigreGotico/desacordo_ortografico](https://huggingface.co/datasets/TigreGotico/desacordo_ortografico). The [benchmark README](../benchmark/README.md) describes it.
+Language models wrote a parallel silver corpus, and no person checked it. It is published as [TigreGotico/desacordo_ortografico](https://huggingface.co/datasets/TigreGotico/desacordo_ortografico). The [benchmark README](../benchmark/README.md) describes it. Scores on the silver corpus measure agreement with the cleaned silver corpus, not accuracy on independent data, because the library's maps helped to clean the AO1990 cells.
 
 ---
 [← Orthographies](orthographies.md) · [Home](index.md) · [Sources →](sources.md)

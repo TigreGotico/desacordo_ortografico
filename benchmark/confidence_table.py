@@ -1,7 +1,7 @@
 """Build the confidence table of ``detect(method="rules")``.
 
-``detect()`` gives a label a fixed confidence: the held-out precision of that label for
-its number of distinct evidence tokens (one, or two or more), from the population where
+``detect()`` gives a label a fixed confidence: the precision of that label on the
+calibration units for its number of distinct evidence tokens (one, or two or more), from the population where
 that precision is lowest. This script measures those precisions on the "cal" split and
 prints the table that ``desacordo_ortografico/detect.py`` holds as ``_CONFIDENCE``. It
 also prints the expected calibration error of the confidence that the installed
