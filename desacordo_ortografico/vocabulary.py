@@ -34,7 +34,22 @@ _POSSESSIVES = {
     "sua": "seu", "suas": "seus", "nossa": "nosso", "nossas": "nossos",
     "vossa": "vosso", "vossas": "vossos",
 }
-_TO_MASCULINE = _DETERMINERS | _POSSESSIVES
+# quantifiers and ordinal or adjective words that agree with the noun before it
+_AGREEING = {
+    "toda": "todo", "todas": "todos", "nenhuma": "nenhum", "alguma": "algum",
+    "algumas": "alguns", "muitas": "muitos", "várias": "vários", "duas": "dois",
+    "mesma": "mesmo", "mesmas": "mesmos", "outra": "outro", "outras": "outros",
+    "própria": "próprio", "próprias": "próprios", "primeira": "primeiro",
+    "primeiras": "primeiros", "segunda": "segundo", "segundas": "segundos",
+    "última": "último", "últimas": "últimos", "nova": "novo", "novas": "novos",
+    "única": "único", "únicas": "únicos",
+}
+# these words are also adverbs or prepositions, so they keep their form when they open a chain
+_ADVERB_PRONE = {"mesmo", "mesma", "mesmos", "mesmas", "primeiro", "primeira", "primeiros",
+                 "primeiras", "segundo", "segunda", "segundos", "segundas"}
+# a word that joins a chain and does not agree
+_CHAIN_ONLY = {"cada"}
+_TO_MASCULINE = _DETERMINERS | _POSSESSIVES | _AGREEING
 _TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
 _GENDER_WORDS = {"m": "masculino", "f": "feminino"}
 
@@ -45,16 +60,24 @@ def vocabulary_revision() -> str:
 
 
 def _plural(phrase: str) -> str | None:
-    """Plural of a noun or noun phrase, or None when the rule is not a plain -s.
+    """Plural of a noun or noun phrase, or None when no regular rule applies.
 
-    The head is the first word. Only a head that ends in a vowel takes a plain -s.
-    A nasal -ão/-ãe/-õe ending, a consonant ending and a hyphenated compound have
-    other plural rules, so they return None.
+    The head is the first word. A head that ends in a vowel takes -s, a head in -r or -z
+    takes -es, and a head in -m takes -ns. A nasal -ão/-ãe/-õe ending, another consonant
+    ending and a hyphenated compound have other plural rules, so they return None.
     """
     head, _, rest = phrase.partition(" ")
-    if "-" in phrase or not head.endswith(tuple("aeiouáéíóúâêôãõ")) or head.endswith(("ão", "ãe", "õe")):
+    if "-" in phrase or head.endswith(("ão", "ãe", "õe")):
         return None
-    return head + "s" + (" " + rest if rest else "")
+    if head.endswith(tuple("aeiouáéíóúâêôãõ")):
+        plural = head + "s"
+    elif head.endswith(("r", "z")):
+        plural = head + "es"
+    elif head.endswith("m"):
+        plural = head[:-1] + "ns"
+    else:
+        return None
+    return plural + (" " + rest if rest else "")
 
 
 def _friend_plurals(phrase: str) -> list[str]:
@@ -71,12 +94,24 @@ def _friend_plurals(phrase: str) -> list[str]:
 
 
 def _agree(pre: str, change: str | None) -> str:
-    """`pre` with its determiners and possessives moved to the gender that `change` names."""
+    """`pre` with its agreeing words moved to the gender that `change` names.
+
+    An adverb-prone word that opens the chain stays, as in "Mesmo o time perdeu."
+    """
     if not change or not pre:
         return pre
     table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
-    tokens = re.findall(r"\S+|\s+", pre)
-    return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens)
+    out = []
+    first = True
+    for token in re.findall(r"\S+|\s+", pre):
+        key = token.lower()
+        if token.isspace():
+            out.append(token)
+            continue
+        keep = key not in table or (first and key in _ADVERB_PRONE)
+        out.append(token if keep else _keep_case(token, table[key]))
+        first = False
+    return "".join(out)
 
 
 def _head_genders(br: str, pt: str) -> tuple[str, str] | None:
@@ -132,14 +167,9 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    def alternatives(*tables: dict) -> str:
-        words = {w for table in tables for w in (*table, *table.values())}
-        return "|".join(sorted(words, key=len, reverse=True))
-
-    determiners = alternatives(_DETERMINERS)
-    possessives = alternatives(_POSSESSIVES)
+    chain = "|".join(sorted({*_TO_MASCULINE, *_TO_MASCULINE.values(), *_CHAIN_ONLY}, key=len, reverse=True))
     pattern = re.compile(
-        rf"(?P<pre>(?<![\w-])(?:(?:{determiners})\s+)?(?:(?:{possessives})\s+)?)?"
+        rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
         re.IGNORECASE,
     )

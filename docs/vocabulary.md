@@ -28,11 +28,16 @@ see: `api.md`, `quickstart.md`, `index.md`
 - A match must start and end on a word boundary. "tremer" keeps its "trem".
 - Matching ignores case. The result keeps the case of the source: "Ônibus" gives "Autocarro", "ÔNIBUS" gives "AUTOCARRO".
 - When a word has more than one target form, the first form is used.
-- When the two forms differ in gender, the determiner and the possessive right before the word follow: "a tela" gives "o ecrã", "na tela" gives "no ecrã" and "o meu time" gives "a minha equipa". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
+- When the two forms differ in gender, the words right before the word follow, as long as each one agrees with the noun: determiners, possessives, quantifiers and ordinals. "a tela" gives "o ecrã", "na tela" gives "no ecrã", "o meu time" gives "a minha equipa" and "um dos times" gives "uma das equipas". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
+- The chain is the run of agreeing words that directly precedes the noun. A word separated from the noun by another word does not change. "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".
 
 ```python
 >>> convert_vocabulary("Abri a tela na tela.", "pt-BR", "pt-PT")
 'Abri o ecrã no ecrã.'
+>>> convert_vocabulary("Todo o time chegou.", "pt-BR", "pt-PT")
+'Toda a equipa chegou.'
+>>> convert_vocabulary("Mesmo o time perdeu.", "pt-BR", "pt-PT")
+'Mesmo a equipa perdeu.'
 >>> convert_vocabulary("Ônibus, ÔNIBUS e ônibus.", "pt-BR", "pt-PT")
 'Autocarro, AUTOCARRO e autocarro.'
 >>> convert_vocabulary("Vou tremer no trem.", "pt-BR", "pt-PT")
@@ -78,13 +83,20 @@ A template slot holds a name that a caller fills later. The function leaves ever
 
 ## Plurals
 
-A plural converts when both forms of the pair have a plain -s plural. That is the case when the first word of each form ends in a vowel and the form has no hyphen: "tela" and "ecrã" give "telas" and "ecrãs". In a phrase, the first word takes the -s: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
+The regular plural of the first word of a form depends on its last letter. A vowel takes -s: "tela" gives "telas". The letters -r and -z take -es: "utilizador" gives "utilizadores". The letter -m takes -ns: "trem" gives "trens". In a phrase, the first word takes the plural: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
 
-A pair with another plural rule is converted in the singular only. A form that ends in a consonant, in -ão, or has a hyphen is such a form: "ônibus", "trem", "celular", "pedágio", "usuário", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
+A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares", but "telemóvel" ends in -l and has no regular plural in this function, so "os celulares" stays as written. A form in -ão, a form that ends in another consonant and a form with a hyphen have no regular plural here: "ônibus", "telemóvel", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
+
+```python
+>>> convert_vocabulary("Os usuários entraram.", "pt-BR", "pt-PT")
+'Os utilizadores entraram.'
+>>> convert_vocabulary("Os trens chegaram.", "pt-BR", "pt-PT")
+'Os comboios chegaram.'
+```
 
 ## Known limit
 
-Adjectives, participles and other words that agree with the noun stay as written. "A tela quebrada" gives "O ecrã quebrada". Numerals such as "duas" do not follow the gender change either. Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. The words "mesmo", "primeiro" and "segundo" keep their form when they open a chain, so "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 
