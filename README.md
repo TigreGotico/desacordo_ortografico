@@ -49,6 +49,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | [docs/features.md](docs/features.md) | The 28 conversion features and what each one changes |
 | [docs/orthographies.md](docs/orthographies.md) | The eight norms, their graph and the official source of each rule |
 | [docs/data.md](docs/data.md) | The JSON data files and the Hugging Face datasets |
+| [docs/grammar.md](docs/grammar.md) | `convert_grammar`: the pt-BR to pt-PT swap of auxiliary *haver* for *ter* before a participle |
 
 ## License
 

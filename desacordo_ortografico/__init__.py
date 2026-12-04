@@ -17,6 +17,7 @@ See :func:`detect` for classification and :func:`convert` (or
 from .convert import FEATURES, ConversionResult, OrthographyConverter, convert
 from .detect import Orthography, detect
 from .eras import EDGES, NORMS, Era, Norm, Variant, find_path
+from .grammar import convert_grammar
 from .guard import NotPortuguese, detect_sister
 from .lexicon import Lexicon, get_lexicon
 from .version import VERSION_STR as __version__
@@ -26,6 +27,7 @@ __all__ = [
     "detect",
     "convert",
     "convert_vocabulary",
+    "convert_grammar",
     "vocabulary_revision",
     "FEATURES",
     "Orthography",
