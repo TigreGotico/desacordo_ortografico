@@ -20,10 +20,13 @@ from .eras import EDGES, NORMS, Era, Norm, Variant, find_path
 from .guard import NotPortuguese, detect_sister
 from .lexicon import Lexicon, get_lexicon
 from .version import VERSION_STR as __version__
+from .vocabulary import convert_vocabulary, vocabulary_revision
 
 __all__ = [
     "detect",
     "convert",
+    "convert_vocabulary",
+    "vocabulary_revision",
     "FEATURES",
     "Orthography",
     "NotPortuguese",

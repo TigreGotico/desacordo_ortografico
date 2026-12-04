@@ -1,0 +1,192 @@
+"""Vocabulary conversion between pt-BR and pt-PT, from the tugalex pair list."""
+import bisect
+import re
+from functools import lru_cache
+
+import tugalex
+from tugalex.version import VERSION_STR
+
+from .rules import _SENTENCE_END
+
+LECTS = ("pt-BR", "pt-PT")
+
+# feminine -> masculine; the reverse direction inverts the table
+_DETERMINERS = {
+    "a": "o", "as": "os", "uma": "um", "umas": "uns",
+    "da": "do", "das": "dos", "na": "no", "nas": "nos",
+    "numa": "num", "numas": "nuns", "duma": "dum", "dumas": "duns",
+    "pela": "pelo", "pelas": "pelos", "à": "ao", "às": "aos",
+    "essa": "esse", "essas": "esses", "dessa": "desse", "dessas": "desses",
+    "nessa": "nesse", "nessas": "nesses", "esta": "este", "estas": "estes",
+    "desta": "deste", "destas": "destes", "nesta": "neste", "nestas": "nestes",
+    "aquela": "aquele", "aquelas": "aqueles", "daquela": "daquele",
+    "daquelas": "daqueles", "naquela": "naquele", "naquelas": "naqueles",
+}
+_POSSESSIVES = {
+    "minha": "meu", "minhas": "meus", "tua": "teu", "tuas": "teus",
+    "sua": "seu", "suas": "seus", "nossa": "nosso", "nossas": "nossos",
+    "vossa": "vosso", "vossas": "vossos",
+}
+_TO_MASCULINE = _DETERMINERS | _POSSESSIVES
+_TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
+
+
+def vocabulary_revision() -> str:
+    """Version of the tugalex pair list that `convert_vocabulary` reads."""
+    return VERSION_STR
+
+
+def _plural(phrase: str) -> str | None:
+    """Plural of a noun or noun phrase, or None when the rule is not a plain -s.
+
+    The head is the first word. Only a head that ends in a vowel takes a plain -s.
+    A nasal -ão/-ãe/-õe ending, a consonant ending and a hyphenated compound have
+    other plural rules, so they return None.
+    """
+    head, _, rest = phrase.partition(" ")
+    if "-" in phrase or not head.endswith(tuple("aeiouáéíóúâêôãõ")) or head.endswith(("ão", "ãe", "õe")):
+        return None
+    return head + "s" + (" " + rest if rest else "")
+
+
+def _friend_plurals(phrase: str) -> list[str]:
+    """Plural forms of a false friend: -ões, -ães or -ãos for a head in -ão, else the regular plural.
+
+    The head is the first word. A head in -ão takes -ões (rojão, rojões), -ães or -ãos.
+    """
+    head, _, rest = phrase.partition(" ")
+    tail = " " + rest if rest else ""
+    if head.endswith("ão"):
+        return [head[:-2] + ending + tail for ending in ("ões", "ães", "ãos")]
+    plural = _plural(phrase)
+    return [plural] if plural else []
+
+
+def _agree(pre: str, change: str | None) -> str:
+    """`pre` with its determiners and possessives moved to the gender that `change` names."""
+    if not change or not pre:
+        return pre
+    table = _TO_MASCULINE if change == "to_masculine" else _TO_FEMININE
+    tokens = re.findall(r"\S+|\s+", pre)
+    return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens)
+
+
+def _genders(pos: str) -> tuple[str, str] | None:
+    """(pt-BR gender, pt-PT gender) when the pair field lists one per side and they differ.
+
+    The field reads "br / pt", as in "nome feminino / masculino".
+    """
+    parts = pos.split("/")
+    if len(parts) != 2:
+        return None
+    found = [next((g for g in ("feminino", "masculino") if g in part), None) for part in parts]
+    return (found[0], found[1]) if found[0] and found[1] and found[0] != found[1] else None
+
+
+@lru_cache(maxsize=2)
+def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]], dict[str, str]]:
+    """Pattern of the source words, per word its target and the gender change, and the false friends.
+
+    The gender change is "to_masculine", "to_feminine" or None. The flag tells whether
+    the pair has a regular plural; a pair without one is left alone after a plural determiner.
+    The false friends map each singular and regular plural to its singular.
+    """
+    friends = {word.lower() for word in tugalex.false_friends()}
+    friend_base = {word: word for word in friends}
+    for word in friends:
+        for plural in _friend_plurals(word):
+            friend_base[plural] = word
+    forms: dict[str, tuple[str, str | None, bool]] = {}
+    plurals: dict[str, tuple[str, str | None, bool]] = {}
+    for pair in tugalex.variant_pairs():
+        if source == "pt-BR":
+            word, form, side = pair["br"], pair["pt"], 0
+        else:
+            word, form, side = pair["pt"], pair["br"], 1
+        word = word.lower()
+        if word in friends or word in forms:
+            continue
+        genders = _genders(pair["pos"])
+        change = None
+        if genders:
+            change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
+        plural, plural_form = _plural(word), _plural(form)
+        forms[word] = (form, change, bool(plural and plural_form))
+        if plural and plural_form:
+            plurals[plural] = (plural_form, change, True)
+    for plural, entry in plurals.items():
+        forms.setdefault(plural, entry)
+    phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
+    def alternatives(*tables: dict) -> str:
+        words = {w for table in tables for w in (*table, *table.values())}
+        return "|".join(sorted(words, key=len, reverse=True))
+
+    determiners = alternatives(_DETERMINERS)
+    possessives = alternatives(_POSSESSIVES)
+    pattern = re.compile(
+        rf"(?P<pre>(?<![\w-])(?:(?:{determiners})\s+)?(?:(?:{possessives})\s+)?)?"
+        rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
+        re.IGNORECASE,
+    )
+    return pattern, forms, friend_base
+
+
+def _sentence_bounds(text: str) -> list[int]:
+    """Start offsets of the sentences in `text`, closed by the end offset."""
+    return [0, *(m.end() for m in _SENTENCE_END.finditer(text)), len(text)]
+
+
+def _keep_case(found: str, form: str) -> str:
+    if len(found) > 1 and found.isupper():
+        return form.upper()
+    if found[0].isupper():
+        return form[0].upper() + form[1:]
+    return form
+
+
+def convert_vocabulary(text: str, source: str, target: str) -> str:
+    """Replace words and phrases, singular and regular plural, of `source` by their `target` forms.
+
+    Only vocabulary changes: spelling and grammar stay as written. A false friend
+    takes the equivalent of its sense in the sentence; without one it stays as written.
+    When the two forms differ in gender, the determiner right before the word follows;
+    adjectives do not.
+    """
+    for lect in (source, target):
+        if lect not in LECTS:
+            raise ValueError(f"unknown lect {lect!r}: use one of {LECTS}")
+    if source == target:
+        return text
+    pattern, forms, friend_base = _table(source)
+    bounds = _sentence_bounds(text)
+
+    def swap_friend(match: re.Match) -> str:
+        key = match["word"].lower()
+        base = friend_base[key]
+        start = bisect.bisect_right(bounds, match.start()) - 1
+        sentence = text[bounds[start]:bounds[start + 1]]
+        context = [w for w in re.findall(r"\w+", sentence.lower()) if w not in (key, base)]
+        form = tugalex.false_friend_equivalent(base, source, target, context)
+        if form is None:
+            return match.group(0)
+        if key != base:
+            form = _plural(form)
+            if form is None:
+                return match.group(0)
+        source_gender, target_gender = tugalex.false_friend_gender(base, source, target, context)
+        change = None
+        if {source_gender, target_gender} == {"m", "f"}:
+            change = "to_masculine" if target_gender == "m" else "to_feminine"
+        return _agree(match["pre"], change) + _keep_case(match["word"], form)
+
+    def swap(match: re.Match) -> str:
+        if match["word"].lower() in friend_base:
+            return swap_friend(match)
+        form, change, has_plural = forms[match["word"].lower()]
+        out = _keep_case(match["word"], form)
+        pre = match["pre"]
+        if not has_plural and re.search(r"s\s", pre.lower() + " "):
+            return match.group(0)
+        return _agree(pre, change) + out
+
+    return pattern.sub(swap, text)
