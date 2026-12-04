@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.2a2...0.7.3a1)
+
+**Merged pull requests:**
+
+- fix: convert\_vocabulary agrees pre-nominal words and forms consonant-final plurals [\#209](https://github.com/TigreGotico/desacordo_ortografico/pull/209) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: registrar family, equipe/equipa and inflected divergences between ao1990-br and ao1990-pt [\#207](https://github.com/TigreGotico/desacordo_ortografico/pull/207) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.2a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.2a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.2a1...0.7.2a2)
@@ -729,10 +738,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.3a2...0.3.4a1)
 
-**Merged pull requests:**
-
-- fix: decide the 1911 rows for kilo, scena and sciencia, with their backward rows [\#45](https://github.com/TigreGotico/desacordo_ortografico/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.3.3a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.3a2) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.3a1...0.3.3a2)
@@ -756,10 +761,6 @@
 ## [0.3.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.1a1) (2026-11-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.0a1...0.3.1a1)
-
-**Merged pull requests:**
-
-- fix: read the plural only for the noun row out of 1911 [\#43](https://github.com/TigreGotico/desacordo_ortografico/pull/43) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.0a1) (2026-11-15)
 
