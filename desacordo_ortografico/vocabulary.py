@@ -6,9 +6,11 @@ from functools import lru_cache
 import tugalex
 from tugalex.version import VERSION_STR
 
-from .rules import _SENTENCE_END
+from .rules import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
 
 LECTS = ("pt-BR", "pt-PT")
+# a URL, e-mail address, file name, hashtag or handle
+_NOT_PROSE = re.compile(r"[/@#]|\.\w")
 
 # feminine -> masculine; the reverse direction inverts the table
 _DETERMINERS = {
@@ -29,6 +31,7 @@ _POSSESSIVES = {
 }
 _TO_MASCULINE = _DETERMINERS | _POSSESSIVES
 _TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
+_GENDER_WORDS = {"m": "masculino", "f": "feminino"}
 
 
 def vocabulary_revision() -> str:
@@ -71,6 +74,13 @@ def _agree(pre: str, change: str | None) -> str:
     return "".join(_keep_case(t, table[t.lower()]) if t.lower() in table else t for t in tokens)
 
 
+def _head_genders(br: str, pt: str) -> tuple[str, str] | None:
+    """(pt-BR gender, pt-PT gender) of the head word of each form, when they differ."""
+    found = [_GENDER_WORDS.get(tugalex.TugaLexicon.get_noun_gender(form.split(" ", 1)[0]))
+             for form in (br, pt)]
+    return (found[0], found[1]) if None not in found and found[0] != found[1] else None
+
+
 def _genders(pos: str) -> tuple[str, str] | None:
     """(pt-BR gender, pt-PT gender) when the pair field lists one per side and they differ.
 
@@ -106,7 +116,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
         word = word.lower()
         if word in friends or word in forms:
             continue
-        genders = _genders(pair["pos"])
+        genders = _genders(pair["pos"]) or _head_genders(pair["br"], pair["pt"])
         change = None
         if genders:
             change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
@@ -136,6 +146,27 @@ def _sentence_bounds(text: str) -> list[int]:
     return [0, *(m.end() for m in _SENTENCE_END.finditer(text)), len(text)]
 
 
+def _name_starts(text: str) -> set[int]:
+    """Offsets of the capitalised words that do not open a sentence. A word in capitals is not a name."""
+    matches = list(_WORD_RE.finditer(text))
+    out = set()
+    for prev, match in zip(matches, matches[1:]):
+        gap = text[prev.end():match.start()]
+        if prev.group(0).lower() in _ABBREVIATIONS:
+            gap = gap.removeprefix(".")
+        word = match.group(0)
+        if not _SENTENCE_END.search(gap) and word[:1].isupper() and not word.isupper():
+            out.add(match.start())
+    return out
+
+
+def _in_address(text: str, start: int, end: int) -> bool:
+    """Whether the word at ``text[start:end]`` sits in a URL, an e-mail address, a file name, a hashtag or a handle."""
+    token_start = re.search(r"\S*$", text[:start]).start()
+    token_end = end + re.match(r"\S*", text[end:]).end()
+    return _NOT_PROSE.search(text[token_start:token_end]) is not None
+
+
 def _keep_case(found: str, form: str) -> str:
     if len(found) > 1 and found.isupper():
         return form.upper()
@@ -159,6 +190,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         return text
     pattern, forms, friend_base = _table(source)
     bounds = _sentence_bounds(text)
+    name_starts = _name_starts(text)
 
     def swap_friend(match: re.Match) -> str:
         key = match["word"].lower()
@@ -180,6 +212,10 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         return _agree(match["pre"], change) + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
+        start, end = match.span("word")
+        is_name = any(start + m.start() in name_starts for m in _WORD_RE.finditer(match["word"]))
+        if is_name or _in_address(text, start, end):
+            return match.group(0)
         if match["word"].lower() in friend_base:
             return swap_friend(match)
         form, change, has_plural = forms[match["word"].lower()]
