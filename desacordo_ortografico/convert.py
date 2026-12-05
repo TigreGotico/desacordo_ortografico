@@ -169,10 +169,10 @@ class OrthographyConverter:
         An English or Spanish sentence and a code span stay as written, see
         :func:`guard.portuguese_spans`.
         """
+        text = unicodedata.normalize("NFC", text)
         # one token with no code character cannot be foreign or code
         if "`" not in text and len(text.split()) < 2 and not any(c in text for c in "/_."):
             return self._convert(text, source, target, variant, features, pos_tags)
-        text = unicodedata.normalize("NFC", text)
         spans = portuguese_spans(text, self.lex)
         if len(spans) == 1 and spans[0][1]:
             return self._convert(text, source, target, variant, features, pos_tags)

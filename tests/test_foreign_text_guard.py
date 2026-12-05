@@ -4,6 +4,8 @@ Each English and Spanish sentence holds a word that the converter rewrites when 
 the text as Portuguese. The Portuguese controls hold the output of the converter before the
 guard existed.
 """
+import unicodedata
+
 import pytest
 
 from desacordo_ortografico import NotPortuguese, convert, detect
@@ -213,3 +215,8 @@ def test_no_space_after_the_full_stop_keeps_one_sentence():
     # a stated limit: the splitter needs a space after the full stop
     text = "O director.The actual director is here."
     assert convert(text, "pt_1945", "ao1990-pt") == text
+
+
+@pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])
+def test_one_decomposed_word_converts(word, expected):
+    assert convert(unicodedata.normalize("NFD", word), "pt_1945", "ao1990-pt") == expected
