@@ -55,8 +55,11 @@ _CORE = {*_DETERMINERS, *_DETERMINERS.values()}
 _DEFINITE = {"o", "a", "os", "as"}
 _DEMONSTRATIVE = ("est", "ess", "aquel")
 _PRE_DETERMINERS = {"todo", "toda", "todos", "todas", "ambos", "ambas"}
-_PARTITIVES = {"um", "uma", "nenhum", "nenhuma", "algum", "alguma", "alguns", "algumas",
-               "muitos", "muitas", "vários", "várias", "dois", "duas"}
+_PARTITIVES = {"um", "uma", "num", "numa", "dum", "duma", "nenhum", "nenhuma", "algum", "alguma",
+               "alguns", "algumas", "muitos", "muitas", "vários", "várias", "dois", "duas"}
+# cardinals with one form for both genders; they keep their form and do not end the chain
+_NUMERALS = {"três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze",
+             "vinte", "trinta", "cem", "mil"}
 _POST_DETERMINERS = {
     *_POSSESSIVES, *_POSSESSIVES.values(),
     "outro", "outra", "outros", "outras", "mesmo", "mesma", "mesmos", "mesmas",
@@ -72,12 +75,27 @@ def vocabulary_revision() -> str:
     return VERSION_STR
 
 
+def _plural_l(head: str) -> str | None:
+    """Plural of a head in -l: -ais, -éis or -eis, -óis or -uis. A head in -il has no rule."""
+    if head.endswith("al"):
+        return head[:-1] + "is"
+    if head.endswith("el"):
+        accented = any(c in "áâéêíóôõúã" for c in head)
+        return head[:-2] + ("eis" if accented else "éis")
+    if head.endswith("ol"):
+        return head[:-2] + "óis"
+    if head.endswith("ul"):
+        return head[:-2] + "uis"
+    return None
+
+
 def _plural(phrase: str) -> str | None:
     """Plural of a noun or noun phrase, or None when no regular rule applies.
 
     The head is the first word. A head that ends in a vowel takes -s, a head in -r or -z
-    takes -es, and a head in -m takes -ns. A nasal -ão/-ãe/-õe ending, another consonant
-    ending and a hyphenated compound have other plural rules, so they return None.
+    takes -es, and a head in -m takes -ns. A head in -l takes the plural of `_plural_l`.
+    A nasal -ão/-ãe/-õe ending, a head in -il, another consonant ending and a hyphenated
+    compound have other plural rules, so they return None.
     """
     head, _, rest = phrase.partition(" ")
     if "-" in phrase or head.endswith(("ão", "ãe", "õe")):
@@ -88,6 +106,10 @@ def _plural(phrase: str) -> str | None:
         plural = head + "es"
     elif head.endswith("m"):
         plural = head[:-1] + "ns"
+    elif head.endswith("l"):
+        plural = _plural_l(head)
+        if plural is None:
+            return None
     else:
         return None
     return plural + (" " + rest if rest else "")
@@ -111,7 +133,10 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
 
     A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. Otherwise
     the chain is the post-determiners, one core determiner, and one pre-determiner or partitive.
+    A numeral right before the noun does not belong to the chain and does not end it.
     """
+    while words and (words[-1] in _NUMERALS or words[-1].isdigit()):
+        words = words[:-1]
     n = len(words)
     if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
         return n - 4
@@ -208,7 +233,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    chain = "|".join(sorted({*_CHANGING, "ou", "nem"}, key=len, reverse=True))
+    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, "ou", "nem"}, key=len, reverse=True), r"\d+"])
     pattern = re.compile(
         rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
@@ -223,21 +248,27 @@ def _sentence_bounds(text: str) -> list[int]:
 
 
 def _name_starts(text: str) -> set[int]:
-    """Offsets of the capitalised words that do not open a sentence. A word in capitals is not a name."""
+    """Offsets of the capitalised words that are part of a name. A word in capitals is not a name.
+
+    A word that opens a sentence is a name when a capitalised word follows it on the same line.
+    """
     matches = list(_WORD_RE.finditer(text))
     out = set()
-    for i in range(1, len(matches)):
-        prev, match = matches[i - 1], matches[i]
-        gap = text[prev.end():match.start()]
-        if prev.group(0).lower() in _ABBREVIATIONS:
-            gap = gap.removeprefix(".")
+    for i, match in enumerate(matches):
         word = match.group(0)
-        if _SENTENCE_END.search(gap) or not word[:1].isupper() or word.isupper():
+        if not word[:1].isupper() or word.isupper():
             continue
+        follower = matches[i + 1] if i + 1 < len(matches) else None
+        follower_capital = follower is not None and follower.group(0)[:1].isupper()
+        gap = text[matches[i - 1].end():match.start()] if i else None
+        if gap is not None and matches[i - 1].group(0).lower() in _ABBREVIATIONS:
+            gap = gap.removeprefix(".")
+        if gap is None or _SENTENCE_END.search(gap):
+            if follower_capital and not text[match.end():follower.start()].strip(" \t"):
+                out.add(match.start())
         # after a colon, a single capitalised word is a clause start; a run of capitals is a name
-        if ":" in gap and not (i + 1 < len(matches) and matches[i + 1].group(0)[:1].isupper()):
-            continue
-        out.add(match.start())
+        elif not (":" in gap and not follower_capital):
+            out.add(match.start())
     return out
 
 

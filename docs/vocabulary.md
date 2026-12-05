@@ -33,9 +33,10 @@ see: `api.md`, `quickstart.md`, `index.md`
   1. Any number of post-determiners directly before the noun: "outra", "mesmo", "próprio", "primeiro", "segundo", "último", "novo", "único", "dois" and the possessives.
   2. At most one core determiner: an article, a demonstrative or a contraction, such as "do", "pelo" or "nesse".
   3. Before a definite article or a demonstrative ("todos esses times" gives "todas essas equipas"), at most one pre-determiner: "todo", "toda", "todos", "todas", "ambos" or "ambas". The pre-determiner agrees in number with that word and in gender with the noun.
-  4. Before a plural contraction of "de" ("dos", "das", "desses", "daquelas"), at most one partitive: "um", "uma", "nenhum", "algumas", "dois" and the others like them. "cada um dos" gives "cada uma das".
+  4. Before a plural contraction of "de" ("dos", "das", "desses", "daquelas"), at most one partitive: "um", "uma", "nenhum", "algumas", "dois" and the others like them. "cada um dos" gives "cada uma das". The contractions "num", "numa", "dum" and "duma" are partitives too: "Num dos times." gives "Numa das equipas.".
 - Two determiners joined by "ou" or by "nem ... nem" agree together when they stand directly before the noun: "um ou outro time" gives "uma ou outra equipa", and "nem uma nem outra tela" gives "nem um nem outro ecrã".
 - Without a core determiner, a pre-determiner or a partitive directly before the noun is the chain: "Toda tela quebrou." gives "Todo ecrã quebrou.".
+- A cardinal numeral with one form for both genders, such as "três", "quatro", "cem" or a digit, is skipped when the chain is read. It keeps its form: "Os três times chegaram." gives "As três equipas chegaram.", and "As 3 telas" gives "Os 3 ecrãs".
 - A word before the article keeps its form. "a outra" in "a outra a geladeira" keeps "outra", and "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".
 
 ```python
@@ -68,7 +69,7 @@ The function leaves a word alone when it is part of a URL, an e-mail address, a 
 'Siga @rojão e #banheiro.'
 ```
 
-A capitalised word that does not open a sentence is a name. The function leaves a name alone, and so the determiner before it. A word in capitals is not a name, and a word that opens a sentence converts as usual.
+A capitalised word that does not open a sentence is a name. The function leaves a name alone, and so the determiner before it. A word that opens a sentence is a name when a capitalised word follows it on the same line. A word in capitals is not a name. A word that opens a sentence and is followed by a lower-case word converts as usual.
 
 ```python
 >>> convert_vocabulary("Moro na Rua do Banheiro.", "pt-BR", "pt-PT")
@@ -77,6 +78,8 @@ A capitalised word that does not open a sentence is a name. The function leaves 
 'O Sr. Rojão chegou.'
 >>> convert_vocabulary("Banheiro ocupado.", "pt-BR", "pt-PT")
 'Casa de banho ocupado.'
+>>> convert_vocabulary("Tela Silva abriu a porta.", "pt-BR", "pt-PT")
+'Tela Silva abriu a porta.'
 ```
 
 ## Template slots
@@ -94,20 +97,22 @@ A template slot holds a name that a caller fills later. The function leaves ever
 
 ## Plurals
 
-The regular plural of the first word of a form depends on its last letter. A vowel takes -s: "tela" gives "telas". The letters -r and -z take -es: "utilizador" gives "utilizadores". The letter -m takes -ns: "trem" gives "trens". In a phrase, the first word takes the plural: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
+The regular plural of the first word of a form depends on its last letter. A vowel takes -s: "tela" gives "telas". The letters -r and -z take -es: "utilizador" gives "utilizadores". The letter -m takes -ns: "trem" gives "trens". A head in -l takes -ais after -a ("animal" gives "animais"), -óis after -o ("lençol" gives "lençóis") and -uis after -u ("azul" gives "azuis"). After -e, it takes -éis ("papel" gives "papéis") unless the word has a written accent, which then takes -eis ("telemóvel" gives "telemóveis"). A head in -il has no regular plural here. In a phrase, the first word takes the plural: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
 
-A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares", but "telemóvel" ends in -l and has no regular plural in this function, so "os celulares" stays as written. A form in -ão, a form that ends in another consonant and a form with a hyphen have no regular plural here: "ônibus", "telemóvel", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
+A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares" and "telemóvel" has the plural "telemóveis", so "Comprei dois celulares." gives "Comprei dois telemóveis.". A form in -ão, a form in -il, a form that ends in another consonant and a form with a hyphen have no regular plural here: "ônibus", "fácil", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
 
 ```python
 >>> convert_vocabulary("Os usuários entraram.", "pt-BR", "pt-PT")
 'Os utilizadores entraram.'
 >>> convert_vocabulary("Os trens chegaram.", "pt-BR", "pt-PT")
 'Os comboios chegaram.'
+>>> convert_vocabulary("Comprei dois celulares.", "pt-BR", "pt-PT")
+'Comprei dois telemóveis.'
 ```
 
 ## Known limit
 
-Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". An article before a coordinated pair keeps its form: "Vi a mesma ou outra tela." gives "Vi a mesmo ou outro ecrã.", where "a" should be "o" (issue #210). Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 
