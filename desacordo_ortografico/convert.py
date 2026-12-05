@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Collection, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
 from . import rules
+from .guard import portuguese_spans
 from .eras import NORMS, Era, Norm, Variant, find_path
 from .lexicon import AO_ROW_CLASSES, Lexicon, ao_row_class, get_lexicon
 
@@ -163,9 +164,37 @@ class OrthographyConverter:
         clitic pronoun. A tag decides only the words that this rule leaves undecided:
         NOUN or ADJ gives the accent. The target's variety decides when a bare article
         is the article and when it is the pronoun, see :func:`rules.guess_accents`.
+
+        A sentence that the sister-language guard flags (English, Spanish, Mirandese,
+        Galician, Barranquenho) and a code span stay as written, see
+        :func:`guard.portuguese_spans`.
         """
-        enabled = _enabled(features)
         text = unicodedata.normalize("NFC", text)
+        spans = portuguese_spans(text, self.lex)
+        if len(spans) == 1 and spans[0][1]:
+            return self._convert(text, source, target, variant, features, pos_tags)
+        result = self._convert("", source, target, variant, features, pos_tags)
+        for chunk, portuguese in spans:
+            if not portuguese:
+                result.text += chunk
+                continue
+            part = self._convert(chunk, source, target, variant, features, pos_tags)
+            result.text += part.text
+            result.lossless &= part.lossless
+            result.warnings += part.warnings
+            result.alternatives.update(part.alternatives)
+        return result
+
+    def _convert(
+        self,
+        text: str,
+        source: "str | Norm",
+        target: "str | Norm",
+        variant: Optional[str],
+        features: Optional[Collection[str]],
+        pos_tags: Optional[Sequence[Tuple[str, str]]],
+    ) -> ConversionResult:
+        enabled = _enabled(features)
         src = Norm.parse(source)
         dst = Norm.parse(target)
         if variant is not None:

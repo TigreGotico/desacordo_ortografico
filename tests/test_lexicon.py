@@ -146,5 +146,5 @@ class TestSisterMarkers:
 
     def test_each_language_has_markers(self, lex):
         for spec in lex.sister_markers.values():
-            assert spec.get("markers")
+            assert spec.get("markers") or spec["words"]
             assert spec.get("convertible") is False

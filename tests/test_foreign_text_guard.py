@@ -1,0 +1,145 @@
+"""English, Spanish and code spans stay unchanged; Portuguese text converts as before (#177).
+
+Each English and Spanish sentence holds a word that the converter rewrites when it reads
+the text as Portuguese. The Portuguese controls hold the output of the converter before the
+guard existed.
+"""
+import pytest
+
+from desacordo_ortografico import NotPortuguese, convert, detect
+
+ENGLISH = [
+    "The actual director of the factory",
+    "The director is in the office today",
+    "This is the actual result of the test",
+    "The director and the actor were at the party",
+    "We need to act on the actual data",
+    "The actual cost of the project was high",
+    "Our director has signed the contract",
+    "The actor and the director are here",
+    "The director of the film was there",
+    "Which actor won the award this year",
+    "The actual problem is with the code",
+    "The director of sales is on leave",
+    "His director said that the actual date is wrong",
+    "Our actual goal is to grow",
+    "She was the director of the school",
+    "This is not the actual version of the file",
+    "The project director will be here at noon",
+    "You can see the actual numbers in the report",
+    "The collective of artists has a new director",
+    "The director of the museum is a friend of mine",
+]
+
+SPANISH = [
+    "El director actual de la sección",
+    "El director de la escuela es muy amable",
+    "La fecha actual no es correcta",
+    "El acto de la ceremonia fue largo",
+    "El acto oficial empieza a las ocho",
+    "El director del museo está en la oficina",
+    "La situación actual es muy difícil",
+    "Los directores de las empresas se reunieron",
+    "Fue un resultado óptimo para el equipo",
+    "El director y el actor hablaron con la prensa",
+    "Hay un acto público en la plaza",
+    "Es la copia exacta del documento",
+    "La dirección actual del director es otra",
+    "El actual presidente del club habló ayer",
+    "Las elecciones del director son en mayo",
+    "Una respuesta exacta y un resultado óptimo",
+    "El director general de la compañía dimitió",
+    "La sección del director es la mejor",
+    "El acto final de la obra fue el mejor",
+    "La directora actual de la biblioteca es mi tía",
+]
+
+PORTUGUESE = [
+    ('O director da escola chegou cedo.', 'O diretor da escola chegou cedo.'),
+    ('A acção decorreu como estava previsto.', 'A ação decorreu como estava previsto.'),
+    ('Foi um resultado óptimo para a equipa.', 'Foi um resultado ótimo para a equipa.'),
+    ('O baptismo da criança foi no domingo.', 'O batismo da criança foi no domingo.'),
+    ('O comboio eléctrico parte às oito.', 'O comboio elétrico parte às oito.'),
+    ('O ar estava húmido e quente.', 'O ar estava húmido e quente.'),
+    ('Que acto tão bonito de se ver!', 'Que ato tão bonito de se ver!'),
+    ('Para o director, a situação actual é grave.', 'Para o diretor, a situação atual é grave.'),
+    ('Como se diz isto em inglês?', 'Como se diz isto em inglês?'),
+    ('Ele me disse que o projecto estava atrasado.', 'Ele me disse que o projeto estava atrasado.'),
+    ('O sector da saúde precisa de mais médicos.', 'O sector da saúde precisa de mais médicos.'),
+    ('A direcção do jornal mudou de opinião.', 'A direção do jornal mudou de opinião.'),
+    ('Não há nada de exacto nesse relatório.', 'Não há nada de exato nesse relatório.'),
+    ('O objecto caiu da mesa para o chão.', 'O objeto caiu da mesa para o chão.'),
+    ('A selecção nacional ganhou o jogo.', 'A seleção nacional ganhou o jogo.'),
+    ('O arquitecto desenhou uma casa moderna.', 'O arquiteto desenhou uma casa moderna.'),
+    ('O espectador aplaudiu no fim do espectáculo.', 'O espectador aplaudiu no fim do espetáculo.'),
+    ('A colecção de selos do meu avô é enorme.', 'A coleção de selos do meu avô é enorme.'),
+    ('O actor recebeu um prémio no festival.', 'O ator recebeu um prémio no festival.'),
+    ('Os factos não mentem, disse o advogado.', 'Os factos não mentem, disse o advogado.'),
+    ('A correcção dos exames demora uma semana.', 'A correção dos exames demora uma semana.'),
+    ('No Verão vamos para a praia com a família.', 'No verão vamos para a praia com a família.'),
+    ('A Maria de la Salete é a nova directora.', 'A Maria de la Salete é a nova diretora.'),
+    ('O contacto com o cliente foi adiado.', 'O contacto com o cliente foi adiado.'),
+    ('A protecção das florestas é urgente.', 'A proteção das florestas é urgente.'),
+    ('Ele adoptou um cão abandonado.', 'Ele adotou um cão abandonado.'),
+    ('A recepção do hotel fica no rés-do-chão.', 'A receção do hotel fica no rés do chão.'),
+    ('O carácter dele é muito forte.', 'O carácter dele é muito forte.'),
+    ('Se chover, a excursão é cancelada.', 'Se chover, a excursão é cancelada.'),
+    ('O óptimo é inimigo do bom.', 'O ótimo é inimigo do bom.'),
+    ('O director do software fez o download.', 'O diretor do software fez o download.'),
+    ('A infecção passou ao fim de três dias.', 'A infeção passou ao fim de três dias.'),
+    ('O aspecto da cidade mudou muito.', 'O aspeto da cidade mudou muito.'),
+    ('A tecnologia eléctrica avança depressa.', 'A tecnologia elétrica avança depressa.'),
+    ('Na reunião, o inspector fez a inspecção.', 'Na reunião, o inspetor fez a inspeção.'),
+    ('O efectivo da empresa cresceu este ano.', 'O efetivo da empresa cresceu este ano.'),
+    ('Uma lição de vida para todos nós.', 'Uma lição de vida para todos nós.'),
+    ('O projecto foi aprovado pela câmara municipal.', 'O projeto foi aprovado pela câmara municipal.'),
+    ('A secção de desporto do jornal é a melhor.', 'A secção de desporto do jornal é a melhor.'),
+    ('O director actual não aceitou a proposta.', 'O diretor atual não aceitou a proposta.'),
+]
+
+SHORT = [("director actual", "diretor atual"), ("acção", "ação"), ("Óptimo!", "Ótimo!")]
+
+CODE = [
+    "corre `director.actual()` agora",
+    "abre https://exemplo.pt/director/actual",
+    "o ficheiro acto_director.py",
+]
+
+
+@pytest.mark.parametrize("text", ENGLISH + SPANISH)
+def test_foreign_sentence_unchanged(text):
+    assert convert(text, "pt_1945", "ao1990-pt") == text
+
+
+@pytest.mark.parametrize("text,expected", PORTUGUESE + SHORT)
+def test_portuguese_converts_as_before(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+def test_mixed_text_converts_only_the_portuguese_sentence():
+    text = "O director actual chegou. The actual director stayed at home."
+    assert convert(text, "pt_1945", "ao1990-pt") == (
+        "O diretor atual chegou. The actual director stayed at home.")
+
+
+@pytest.mark.parametrize("text", CODE)
+def test_code_span_unchanged(text):
+    assert convert(text, "pt_1945", "ao1990-pt") == text
+
+
+def test_code_span_keeps_the_rest_of_the_sentence_converting():
+    assert convert("o director corre `acto.py` agora", "pt_1945", "ao1990-pt") == (
+        "o diretor corre `acto.py` agora")
+
+
+@pytest.mark.parametrize("text,lang", [(ENGLISH[0], "en"), (SPANISH[0], "es"),
+                                       (ENGLISH[12], "en"), (SPANISH[2], "es")])
+def test_detect_flags_foreign_text(text, lang):
+    result = detect(text)
+    assert isinstance(result, NotPortuguese)
+    assert result.lang == lang
+
+
+@pytest.mark.parametrize("text,_expected", PORTUGUESE)
+def test_detect_keeps_portuguese(text, _expected):
+    assert not isinstance(detect(text), NotPortuguese)

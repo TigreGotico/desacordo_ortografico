@@ -103,7 +103,7 @@ ACL + ABL, 6 Oct 1945, Decreto 35.228. It was in force in Portugal and all PALOP
 | open vowel before nasal | `António, fenómeno, génio` | `Antônio, fenômeno, gênio` | **deterministic** (é/ó ↔ ê/ô) |
 | pronunciation divergences | `facto, húmido` | `fato, úmido` | lexical |
 
-From the 1911 spelling, `convert()` writes `também` (Base XIII), `tranquilo` (Base XXVII) and `ciência` (the 1931 Bases, § 1.º 4.º, which Portugal adopted). The circumflex of 1911 Base XXVIII goes, except on the forms that Base XXII keeps: `êle→ele` and `côr→cor`, but `pêlo` and `pôde` stay. The accent goes only when the bare letters spell a listed Portuguese word. French `prêtres` and `être` stay, but a French word whose bare letters are listed loses the accent: `Côte` becomes `Cote`. A 1945 word that the list lacks keeps it (`môo`, `vêde`). The 1911 singular `convêm` stays as written, because from 1945 on these letters spell the plural. The 1911 words that no rule reaches are rows of the spelling table: `quási→quase`, `tam→tão`, `teem→têm`, and `scetro→ceptro` (Base VI, 2.°). The initial sc goes in the word families of 1911 Base XI, so English `scientific` loses it too. The rows `scena→cena` and `sciência→ciência` also go backward, so `cena` gives `scena` in 1911. The rule itself goes one way, because its inverse would give `scenoura` from `cenoura`.
+From the 1911 spelling, `convert()` writes `também` (Base XIII), `tranquilo` (Base XXVII) and `ciência` (the 1931 Bases, § 1.º 4.º, which Portugal adopted). The circumflex of 1911 Base XXVIII goes, except on the forms that Base XXII keeps: `êle→ele` and `côr→cor`, but `pêlo` and `pôde` stay. The accent goes only when the bare letters spell a listed Portuguese word. French `prêtres` and `être` stay, but a French word whose bare letters are listed loses the accent: `Côte` becomes `Cote`. A 1945 word that the list lacks keeps it (`môo`, `vêde`). The 1911 singular `convêm` stays as written, because from 1945 on these letters spell the plural. The 1911 words that no rule reaches are rows of the spelling table: `quási→quase`, `tam→tão`, `teem→têm`, and `scetro→ceptro` (Base VI, 2.°). The initial sc goes in the word families of 1911 Base XI, so English `scientific` in a Portuguese sentence loses it too. The rows `scena→cena` and `sciência→ciência` also go backward, so `cena` gives `scena` in 1911. An English sentence (the scientific method) stays as written, see [sister varieties](#sister-varieties-detected-never-converted). The rule itself goes one way, because its inverse would give `scenoura` from `cenoura`.
 
 Source (official text): [Convenção Ortográfica de 1945 (Priberam)](https://www.priberam.pt/docs/AcOrtog45_73.pdf)
 
@@ -155,11 +155,22 @@ Sources: [Base IV, das sequências consonânticas (FLiP)](https://www.flip.pt/Ac
 
 ## Sister varieties (detected, never converted)
 
-These are recognized in the Iberian/Lusophone space but are **not** Portuguese orthographies. The library flags them (`NotPortuguese`) instead of mangling them.
+These languages are **not** Portuguese orthographies. `detect()` flags them (`NotPortuguese`) instead of a norm. `convert()` reads each sentence with the same guard and keeps a flagged sentence as written. A Portuguese sentence of the same text converts.
 
 - **Mirandese** (`mwl`), an Astur-Leonese language, co-official in the Terra de Miranda (Lei 7/99). Markers: word-initial `lh-`, the article `l/ls`, `you`, `bós`. To translate European Portuguese to Mirandese, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese).
 - **Galician** (`gl`), the closest relative of Portuguese. The standard (RAG/ILG) uses `ñ, ll`, and the reintegrationist standard uses near-Portuguese spelling (`-çom, nom, umha`).
 - **Barranquenho**, a Portuguese-Spanish contact variety of Barrancos, recognized and protected as intangible cultural heritage by **Lei 97/2021** (not co-official). Its orthography (Univ. de Évora and CM Barrancos, June 2025) is a **draft in public consultation**, not a legally adopted norm, so it is flag-only. Markers: the aspiration grapheme `h` (`maih, ehtá`), betacism (`bê, labá`), and dropped infinitive `-r`. To translate European Portuguese to Barranquenho, use [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
+- **English** (`en`) and **Spanish** (`es`). The guard counts the function words of the language in the sentence (the, of, with; el, los, del, y) and subtracts the count of Portuguese function words (não, é, com, um, da). A net count of 2 or more flags the sentence. The lists are in `data/sister_markers.json`. A word that is also common in Portuguese (a, no, de, que, se, para, como) is in no list.
+
+`convert()` also keeps each code span as written: text inside backticks, and a token that holds `/`, `_`, `://`, or a dot between two letters (`https://exemplo.pt/director/actual`, `acto_director.py`, `director.actual()`). The rest of the sentence converts.
+
+Limits:
+
+- An input with less than two foreign function words is Portuguese. A short input such as "director actual" or "El director" converts.
+- A Portuguese sentence that quotes an English or Spanish title with two or more function words and few Portuguese function words stays as written.
+- A Portuguese token with a slash (`acção/reacção`) is a code span and stays as written.
+- `detect()` reads the whole text. `convert()` reads each sentence.
+- A Spanish sentence with `ñ` or `ll` can score the same as Galician. Then `detect()` reports Galician.
 
 Sources: [Lei 97/2021 (Diário da República)](https://files.dre.pt/1s/2021/12/25200/0000300004.pdf) · Lei 7/99 · [Língua mirandesa (Wikipedia)](https://pt.wikipedia.org/wiki/L%C3%ADngua_mirandesa) · [Reintegrationism (Wikipedia)](https://en.wikipedia.org/wiki/Reintegrationism)
 
