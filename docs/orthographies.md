@@ -160,18 +160,22 @@ These languages are **not** Portuguese orthographies. `detect()` flags them (`No
 - **Mirandese** (`mwl`), an Astur-Leonese language, co-official in the Terra de Miranda (Lei 7/99). Markers: word-initial `lh-`, the article `l/ls`, `you`, `bós`. To translate European Portuguese to Mirandese, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese).
 - **Galician** (`gl`), the closest relative of Portuguese. The standard (RAG/ILG) uses `ñ, ll`, and the reintegrationist standard uses near-Portuguese spelling (`-çom, nom, umha`).
 - **Barranquenho**, a Portuguese-Spanish contact variety of Barrancos, recognized and protected as intangible cultural heritage by **Lei 97/2021** (not co-official). Its orthography (Univ. de Évora and CM Barrancos, June 2025) is a **draft in public consultation**, not a legally adopted norm, so it is flag-only. Markers: the aspiration grapheme `h` (`maih, ehtá`), betacism (`bê, labá`), and dropped infinitive `-r`. To translate European Portuguese to Barranquenho, use [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
-- **English** (`en`) and **Spanish** (`es`). The guard counts the function words of the language in the sentence (the, of, with; el, los, del, y) and subtracts the count of Portuguese function words (não, é, com, um, da). A net count of 2 or more flags the sentence. The lists are in `data/sister_markers.json`. A word that is also common in Portuguese (a, no, de, que, se, para, como) is in no list.
+- **English** (`en`) and **Spanish** (`es`). The guard counts the function words of the language in the sentence (the, of, with; el, los, del, y) and subtracts the count of Portuguese function words (não, é, com, um, da). Each language also has token markers: spellings that no word of the tugalex word list and no form of `data/spelling.json` holds (`ght`, final `ck`, initial `wh`, final `tion`, `ness` and `ly`, `my` and `by`; initial `ll`, `ñ`, final `ión`, `iones`, `ió` and `ería`). A marker reads only a word in lowercase or the first word of the sentence, so a name (Smith, Niño) gives no evidence. In `convert()`, the markers of a language add at most 1. A net count of 2 or more flags the sentence. The lists are in `data/sister_markers.json`. A word that is also common in Portuguese (a, no, de, que, se, para, como) is in no list.
 
 `convert()` also keeps each code span as written: text inside backticks, and a token that holds `://` or `_`, starts with `www.`, is a path (starts with `/`, `./` or `~/`, or holds two slashes), or holds `name.ext` or `a.b()` (`https://exemplo.pt/director/actual`, `acto_director.py`, `director.actual()`). One slash between two words is not code: `acção/reacção` gives `ação/reação`. The rest of the sentence converts.
 
+Inside a sentence, `convert()` keeps a foreign run as written: 3 or more tokens with 2 or more foreign function words or markers, one other token at most between two of them, and the capitalised tokens next to them. The run starts with a capital letter after the first word of the sentence. When the words outside the runs hold no foreign evidence, the rest of the sentence converts: "O director viu The Lord of the Rings ontem." gives "O diretor viu The Lord of the Rings ontem." Else the sentence is flagged or converts as a whole.
+
+A sentence starts after `.`, `!`, `?` or `…` and a space. A full stop, `!` or `?` with no space, after two letters and before a capital letter, also ends a sentence when one of the two parts is flagged: "O director.The actual director is here." gives "O diretor.The actual director is here." When no part is flagged, the text stays one sentence, so `Sr.Silva` and `ficheiro.Txt` stay one token.
+
 Limits:
 
-- An input with less than two foreign function words is Portuguese. A short input such as "director actual" or "El director" converts.
-- A Portuguese sentence that quotes an English or Spanish title with two or more function words and few Portuguese function words stays as written.
+- An input with one foreign function word and no marker is Portuguese. A short input such as "director actual" or "El director" converts.
+- A foreign run that starts the sentence, or that has no capital letter ("viu the lord of the rings"), is not a run. Then the sentence decides as a whole, and a Portuguese sentence with few Portuguese function words stays as written.
+- A title with less than two foreign function words or markers (Love Actually) converts with the sentence.
 - A Portuguese token with two slashes (`acção/reacção/inacção`) or a dot before one to four letters (`p.ex.`) is a code span and stays as written.
-- `detect()` reads the whole text. `convert()` reads each sentence.
-- A sentence starts after `.`, `!`, `?` or `…` and a space. "O director.The actual director is here." has no space after the full stop, so it is one sentence, and it stays as written.
-- A Spanish sentence with `ñ` or `ll` can score the same as Galician. Then `detect()` reports Galician.
+- `detect()` reads the whole text. `convert()` reads each sentence and each run.
+- A Spanish sentence with `ñ` or `ll` and few Spanish function words can score the same as Galician. Then `detect()` reports Galician.
 
 Sources: [Lei 97/2021 (Diário da República)](https://files.dre.pt/1s/2021/12/25200/0000300004.pdf) · Lei 7/99 · [Língua mirandesa (Wikipedia)](https://pt.wikipedia.org/wiki/L%C3%ADngua_mirandesa) · [Reintegrationism (Wikipedia)](https://en.wikipedia.org/wiki/Reintegrationism)
 
