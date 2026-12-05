@@ -38,6 +38,14 @@ The command line does the same:
 desacordo convert --from pre-ao1990-pt --to ao1990-pt "a acção directa"
 ```
 
+The pt-BR and pt-PT word swap is a separate function, `convert_vocabulary`:
+
+```python
+>>> from desacordo_ortografico import convert_vocabulary
+>>> convert_vocabulary("Pego o ônibus e tomo café da manhã.", "pt-BR", "pt-PT")
+'Pego o autocarro e tomo pequeno-almoço.'
+```
+
 ## Documentation
 
 The documentation starts at [docs/index.md](docs/index.md).
@@ -49,7 +57,10 @@ The documentation starts at [docs/index.md](docs/index.md).
 | [docs/features.md](docs/features.md) | The 28 conversion features and what each one changes |
 | [docs/orthographies.md](docs/orthographies.md) | The eight norms, their graph and the official source of each rule |
 | [docs/data.md](docs/data.md) | The JSON data files and the Hugging Face datasets |
+| [docs/vocabulary.md](docs/vocabulary.md) | `convert_vocabulary`: the pt-BR and pt-PT word and phrase swap and the words it never changes |
 | [docs/grammar.md](docs/grammar.md) | `convert_grammar`: the pt-BR to pt-PT swap of auxiliary *haver* for *ter* before a participle |
+| [docs/sources.md](docs/sources.md) | The saved official texts and the quote behind each conversion rule |
+| [docs/portal_benchmark.md](docs/portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal word lists |
 
 ## License
 

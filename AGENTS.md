@@ -22,7 +22,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `desacordo_ortografico/cli.py` | The `desacordo` command |
 | `tests/`, `examples/` | The test suite and five usage scripts |
 | `benchmark/`, `tools/` | The silver corpus, scoring scripts and data-building scripts ([benchmark](benchmark/README.md), [tools](tools/README.md)) |
-| `docs/` | The documentation: six pages and the `assets/` folder of the feature chart ([index](docs/index.md)) |
+| `docs/` | The documentation pages listed in [index](docs/index.md), and the `assets/` folder of the feature chart |
 | `tools/build_docs_plots.py` | Counts the words each feature changes and draws the chart of [features.md](docs/features.md) |
 
 ## Setup and tests
@@ -45,7 +45,7 @@ Use uv, never pip. The `benchmark` extra adds `matplotlib` for the plot script. 
 5. The package supports Python 3.11 and later.
 6. Mirandese, Galician and Barranquenho are flagged, never converted: `guard.py` returns a `NotPortuguese` flag for them ([quickstart.md](docs/quickstart.md)).
 7. An edge that drops a silent consonant or an accent is lossy, and its `reversible_forward` or `reversible_backward` flag says so (`convert.py`).
-8. Issue #107 lists conversions of -ar verb forms that are wrong. Documentation never presents them as working ([api.md](docs/api.md#known-limits)).
+8. Issue #176 lists enclitic verb forms that keep the etymological consonant. Documentation never presents them as working ([api.md](docs/api.md#known-limits)).
 
 ## Before you push
 
