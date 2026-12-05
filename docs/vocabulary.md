@@ -28,6 +28,7 @@ see: `api.md`, `quickstart.md`, `index.md`
 - A match must start and end on a word boundary. "tremer" keeps its "trem".
 - Matching ignores case. The result keeps the case of the source: "Ônibus" gives "Autocarro", "ÔNIBUS" gives "AUTOCARRO".
 - When a word has more than one target form, the first form is used.
+- A pair that the tugalex table marks `"direction": "br-to-pt"` converts only from pt-BR. Toward pt-BR its European form stays as written, because that form has another common sense.
 - When the two forms differ in gender, the chain of agreeing words right before the word follows. "a tela" gives "o ecrã", "na tela" gives "no ecrã", "o meu time" gives "a minha equipa" and "um dos times" gives "uma das equipas". "dele" and "dela" agree with the owner and stay. The function reads the genders from the `pos` field of the pair, which lists the Brazilian gender first. Only those tokens change.
 - The chain is read from the noun leftwards. It has these parts, and nothing else joins it:
   1. Any number of post-determiners directly before the noun: "outra", "mesmo", "próprio", "primeiro", "segundo", "último", "novo", "único", "dois" and the possessives.

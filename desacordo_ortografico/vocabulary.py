@@ -255,6 +255,8 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     plurals: dict[str, tuple[str, str | None, bool]] = {}
     invariable: dict[str, str] = {}
     for pair in tugalex.variant_pairs():
+        if pair.get("direction") == "br-to-pt" and source != "pt-BR":
+            continue
         if source == "pt-BR":
             word, form, side = pair["br"], pair["pt"], 0
         else:
