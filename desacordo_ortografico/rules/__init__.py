@@ -136,7 +136,7 @@ import re
 import unicodedata
 from typing import Callable, Collection, List, Mapping, Optional, Sequence, Tuple
 
-from .lexicon import _ACCENTS, deaccent
+from ..lexicon import _ACCENTS, deaccent  # noqa: F401
 
 # a word: ASCII letters and digits and U+00C0-U+024F, joined by a hyphen or an apostrophe
 _WORD_RE = re.compile(r"[0-9A-Za-zÀ-ɏ]+(?:[-'’][0-9A-Za-zÀ-ɏ]+)*")
