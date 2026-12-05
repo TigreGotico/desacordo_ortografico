@@ -211,10 +211,30 @@ def test_one_foreign_name_keeps_the_sentence_converting(text, expected):
     assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
-def test_no_space_after_the_full_stop_keeps_one_sentence():
-    # a stated limit: the splitter needs a space after the full stop
+def test_no_space_after_the_full_stop_ends_a_foreign_sentence():
+    # issue 222 row 3
     text = "O director.The actual director is here."
-    assert convert(text, "pt_1945", "ao1990-pt") == text
+    assert convert(text, "pt_1945", "ao1990-pt") == "O diretor.The actual director is here."
+
+
+# a full stop with no space and no foreign sentence after it: the output of the converter
+# before the change
+GLUED = [
+    ("O Sr.Silva é o director.", "O Sr.Silva é o diretor."),
+    ("O director.Depois saiu.", "O diretor.Depois saiu."),
+    ("Abre o ficheiro.Txt do director.", "Abre o ficheiro.Txt do diretor."),
+    ("O ficheiro acto.Txt ficou.", "O ficheiro acto.Txt ficou."),
+    ("A taxa é 3.5 por cento no sector.", "A taxa é 3.5 por cento no sector."),
+    ("Escreva a Joao.Silva@exemplo.pt hoje.", "Escreva a Joao.Silva@exemplo.pt hoje."),
+    ("Veja www.Exemplo.pt/director agora.", "Veja www.Exemplo.pt/director agora."),
+    ("O Dr.Costa, director do S.Jorge, chegou.", "O Dr.Costa, diretor do S.Jorge, chegou."),
+    ("Ver p.ex. o objecto.", "Ver p.ex. o objeto."),
+]
+
+
+@pytest.mark.parametrize("text,expected", GLUED)
+def test_full_stop_with_no_space_keeps_portuguese_output(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
 @pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])

@@ -88,6 +88,8 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+# ".", "!" or "?" with no space, after two letters and before a capital letter
+_GLUED_END = re.compile(r"(?<=[^\W\d_]{2}[.!?])(?=[A-ZÀ-ÖØ-Þ])")
 # a backtick span, or a token that holds "://" or "_", starts with "www.", is a path
 # (starts with "/", "./" or "~/", or holds two slashes), or holds name.ext or a.b()
 _CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
@@ -99,21 +101,32 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
 
     ``convert`` is false for a sentence that the English or the Spanish word list flags
     (the languages with ``portuguese_counter``), and for a code span. The markers of the
-    other languages, which can fire on one name (Núñez), do not count here. Adjacent convertible chunks are joined,
-    so a Portuguese text with no code span gives one pair.
+    other languages, which can fire on one name (Núñez), do not count here. A full stop
+    with no space before a capital letter ends a sentence only when a part it makes is
+    flagged, so Sr.Silva and ficheiro.Txt stay whole. Adjacent convertible chunks are
+    joined, so a Portuguese text with no code span gives one pair.
     """
     lex = lexicon or get_lexicon()
     counted = [spec for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
+
+    def foreign(sentence: str) -> bool:
+        tokens = {w.lower() for w in _words(sentence)}
+        portuguese = len(tokens & lex.portuguese_function_words)
+        return any(len(tokens & spec["words"]) - portuguese >= spec["threshold"] for spec in counted)
+
     spans: List[Tuple[str, bool]] = []
     last = 0
     for end in [*_SENTENCE_END.finditer(text), None]:
         stop = len(text) if end is None else end.start()
         sentence = text[last:stop]
-        tokens = {w.lower() for w in _words(sentence)}
-        portuguese = len(tokens & lex.portuguese_function_words)
-        if any(len(tokens & spec["words"]) - portuguese >= spec["threshold"] for spec in counted):
-            spans.append((sentence, False))
-        else:
+        parts = _GLUED_END.split(sentence)
+        flags = [foreign(part) for part in parts]
+        if len(parts) > 1 and not any(flags):
+            parts, flags = [sentence], [foreign(sentence)]
+        for sentence, flagged in zip(parts, flags):
+            if flagged:
+                spans.append((sentence, False))
+                continue
             pos = 0
             for code in _CODE.finditer(sentence):
                 spans += [(sentence[pos:code.start()], True), (code.group(0), False)]
