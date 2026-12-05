@@ -211,10 +211,85 @@ def test_one_foreign_name_keeps_the_sentence_converting(text, expected):
     assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
-def test_no_space_after_the_full_stop_keeps_one_sentence():
-    # a stated limit: the splitter needs a space after the full stop
+def test_no_space_after_the_full_stop_ends_a_foreign_sentence():
+    # issue 222 row 3
     text = "O director.The actual director is here."
+    assert convert(text, "pt_1945", "ao1990-pt") == "O diretor.The actual director is here."
+
+
+# a full stop with no space and no foreign sentence after it: the output of the converter
+# before the change
+GLUED = [
+    ("O Sr.Silva é o director.", "O Sr.Silva é o diretor."),
+    ("O director.Depois saiu.", "O diretor.Depois saiu."),
+    ("Abre o ficheiro.Txt do director.", "Abre o ficheiro.Txt do diretor."),
+    ("O ficheiro acto.Txt ficou.", "O ficheiro acto.Txt ficou."),
+    ("A taxa é 3.5 por cento no sector.", "A taxa é 3.5 por cento no sector."),
+    ("Escreva a Joao.Silva@exemplo.pt hoje.", "Escreva a Joao.Silva@exemplo.pt hoje."),
+    ("Veja www.Exemplo.pt/director agora.", "Veja www.Exemplo.pt/director agora."),
+    ("O Dr.Costa, director do S.Jorge, chegou.", "O Dr.Costa, diretor do S.Jorge, chegou."),
+    ("Ver p.ex. o objecto.", "Ver p.ex. o objeto."),
+]
+
+
+@pytest.mark.parametrize("text,expected", GLUED)
+def test_full_stop_with_no_space_keeps_portuguese_output(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+# issue 222 row 2: one function word and one spelling that no Portuguese word holds
+@pytest.mark.parametrize("text", [
+    "El director llegó tarde.",
+    "My director.",
+    "La dirección actual.",
+    "The actual night.",
+    "Which director?",
+])
+def test_short_foreign_sentence_unchanged(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text
+
+
+# one foreign name or loanword in a Portuguese sentence: the output before the change
+LOANS = [
+    ("O Smith chegou.", "O Smith chegou."),
+    ("Comprei um whisky.", "Comprei um whisky."),
+    ("A Catherine é directora.", "A Catherine é diretora."),
+    ("O director bebeu whisky.", "O diretor bebeu whisky."),
+    ("O Smith é o director actual.", "O Smith é o diretor atual."),
+    ("O Kennedy foi um actor.", "O Kennedy foi um ator."),
+    ("O Lloyd é o director.", "O Lloyd é o diretor."),
+    ("O director gosta de rock.", "O diretor gosta de rock."),
+    ("O actor fez o check-in.", "O ator fez o check-in."),
+    ("A Muñoz é a directora.", "A Muñoz é a diretora."),
+    ("O director comeu na Llanes.", "O diretor comeu na Llanes."),
+    ("O Wright foi o arquitecto.", "O Wright foi o arquiteto."),
+    ("A acção do sketch é óptima.", "A ação do sketch é ótima."),
+    ("O director pediu um cocktail.", "O diretor pediu um cocktail."),
+    ("A Thatcher foi uma actriz?", "A Thatcher foi uma atriz?"),
+    ("Os Beatles tocaram Yesterday no espectáculo.", "Os Beatles tocaram Yesterday no espetáculo."),
+]
+
+
+@pytest.mark.parametrize("text,expected", LOANS)
+def test_one_loanword_keeps_the_sentence_converting(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+# issue 222 row 1: a foreign title in a Portuguese sentence stays, the rest converts
+TITLES = [
+    ("O director viu The Lord of the Rings ontem.", "O diretor viu The Lord of the Rings ontem."),
+    ("A colecção inclui El Laberinto del Fauno.", "A coleção inclui El Laberinto del Fauno."),
+    ("O director adorou Pirates of the Caribbean.", "O diretor adorou Pirates of the Caribbean."),
+    ("O actor leu Harry Potter and the Chamber of Secrets.",
+     "O ator leu Harry Potter and the Chamber of Secrets."),
+    ("O director viu The Lord of the Rings e o actor também.",
+     "O diretor viu The Lord of the Rings e o ator também."),
+]
+
+
+@pytest.mark.parametrize("text,expected", TITLES)
+def test_foreign_title_inside_portuguese_sentence(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
 @pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])

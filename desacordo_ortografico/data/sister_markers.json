@@ -8,6 +8,7 @@
     "English, Spanish and Portuguese function words: written for this package from common knowledge of each grammar (articles, prepositions, conjunctions, pronouns, auxiliaries), not copied from a stop-word list. A word that is also a common Portuguese word (a, as, do, no, me, for, este, donde) is not in the English or Spanish list."
   ],
   "_portuguese_function_words_about": "A language with portuguese_counter scores the number of its words in the text minus the number of these Portuguese words. A word that is also common in English or Spanish (a, o, no, de, que, se, para, como) is not in the list.",
+  "_token_markers_about": "A marker of type token is a regex that one word must match. The English and Spanish token markers are spellings that no word of the tugalex word list (53148 forms of the lbx, rjx, spx, mpx and lda lists) and no form of data/spelling.json (11018 forms, all eras) holds: each matches 0 of them. A token marker reads only a word in lowercase or the first word of the sentence, so a name such as Smith or Niño gives no evidence. In convert(), the token markers of a language add at most 1 to its score.",
   "portuguese_function_words": ["os", "um", "uma", "uns", "umas", "da", "dos", "das", "ao", "aos", "à", "às", "não", "em", "é", "com", "na", "nas", "nos", "num", "numa", "pelo", "pela", "pelos", "pelas", "são", "mas", "ou", "eu", "ele", "ela", "eles", "elas", "você", "isso", "isto", "está", "estão", "foi", "muito", "há", "já", "até", "onde", "porque", "seu", "sua", "lhe", "também"],
   "languages": {
     "mwl": {
@@ -80,6 +81,15 @@
       "convertible": false,
       "threshold": 2,
       "portuguese_counter": true,
+      "markers": [
+        {"pattern": "ght", "type": "token", "note": "ght (night, right, thought)"},
+        {"pattern": "ck$", "type": "token", "note": "word-final ck (back, check)"},
+        {"pattern": "^wh", "type": "token", "note": "word-initial wh (which, where)"},
+        {"pattern": "tion$", "type": "token", "note": "word-final tion (action, nation)"},
+        {"pattern": "ness$", "type": "token", "note": "word-final ness (business)"},
+        {"pattern": "ly$", "type": "token", "note": "word-final ly (only, family)"},
+        {"pattern": "^[^aeiouy]y$", "type": "token", "note": "a two-letter word that ends in y (my, by)"}
+      ],
       "words": ["the", "of", "and", "is", "was", "were", "be", "been", "to", "in", "on", "at", "by", "with", "from", "this", "that", "these", "those", "it", "its", "he", "she", "they", "we", "you", "his", "her", "their", "our", "my", "your", "have", "has", "had", "will", "would", "can", "could", "should", "not", "an", "or", "which", "who", "what", "there", "here", "than", "then", "but", "if", "when", "into", "about", "also"]
     },
     "es": {
@@ -89,6 +99,14 @@
       "convertible": false,
       "threshold": 2,
       "portuguese_counter": true,
+      "markers": [
+        {"pattern": "^ll", "type": "token", "note": "word-initial ll (llegó, lleno)"},
+        {"pattern": "ñ", "type": "token", "note": "ñ (año, señor)"},
+        {"pattern": "ión$", "type": "token", "note": "word-final ión (dirección, nación)"},
+        {"pattern": "iones$", "type": "token", "note": "word-final iones (direcciones)"},
+        {"pattern": "ió$", "type": "token", "note": "preterite ending ió (salió, dirigió)"},
+        {"pattern": "ería$", "type": "token", "note": "word-final ería (librería, panadería)"}
+      ],
       "words": ["el", "los", "las", "del", "la", "y", "es", "una", "unos", "unas", "con", "pero", "muy", "su", "sus", "hay", "también", "cuando", "ella", "ellos", "ellas", "usted", "ustedes", "nosotros", "fue", "fueron", "son", "están", "hasta", "según", "sin", "aunque", "mientras", "así", "pues", "qué", "cómo"]
     }
   }

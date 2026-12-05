@@ -14,10 +14,11 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
-from .rules import words as _words
+from .rules import _WORD_RE, words as _words
 
 
 @dataclass
@@ -39,11 +40,18 @@ class NotPortuguese:
         return f"NotPortuguese(lang={self.lang!r}, name={self.name!r}, confidence={self.confidence:.2f})"
 
 
-def _match(marker: dict, text_low: str, tokens: set) -> bool:
+def _marked(words: List[str]) -> set:
+    """The words a token marker reads: words in lowercase and the first word."""
+    return {w.lower() for i, w in enumerate(words) if i == 0 or w[0].islower()}
+
+
+def _match(marker: dict, text_low: str, tokens: set, marked: set) -> bool:
     mtype = marker.get("type", "word")
     pat = marker["pattern"]
     if mtype == "word":
         return pat.lower() in tokens
+    if mtype == "token":
+        return any(re.search(pat, w) for w in marked)
     if mtype in ("substr", "char"):
         return pat.lower() in text_low
     if mtype == "regex":
@@ -60,7 +68,9 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
     lex = lexicon or get_lexicon()
     text = unicodedata.normalize("NFC", text)
     text_low = text.lower()
-    tokens = {w.lower() for w in _words(text)}
+    words = _words(text)
+    tokens = {w.lower() for w in words}
+    marked = _marked(words)
     portuguese = len(tokens & lex.portuguese_function_words)
 
     best: Optional[NotPortuguese] = None
@@ -68,7 +78,7 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
         hits = sorted(tokens & spec["words"])
         score = len(hits) - portuguese if spec.get("portuguese_counter") else len(hits)
         for marker in spec.get("markers", ()):
-            if _match(marker, text_low, tokens):
+            if _match(marker, text_low, tokens, marked):
                 score += marker.get("weight", 1)
                 hits.append(marker.get("note") or marker["pattern"])
         threshold = spec.get("threshold", 3)
@@ -88,36 +98,106 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+# ".", "!" or "?" with no space, after two letters and before a capital letter
+_GLUED_END = re.compile(r"(?<=[^\W\d_]{2}[.!?])(?=[A-ZÀ-ÖØ-Þ])")
 # a backtick span, or a token that holds "://" or "_", starts with "www.", is a path
 # (starts with "/", "./" or "~/", or holds two slashes), or holds name.ext or a.b()
 _CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
                    r"|\S*[^\W\d_]\.(?:[A-Za-z]{1,4}(?!\w)|\w+\())\S*")
 
 
+@lru_cache(maxsize=None)
+def _counted(lex: Lexicon):
+    """The (words, threshold, marker regex) of each language with ``portuguese_counter``,
+    the union of their words and one regex of all their token markers."""
+    counted = [(spec["words"], spec["threshold"],
+                re.compile("|".join(m["pattern"] for m in spec["markers"])))
+               for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
+    evidence = frozenset().union(*(words for words, _, _ in counted))
+    return counted, evidence, re.compile("|".join(rx.pattern for _, _, rx in counted))
+
+
 def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:
     """Split ``text`` into ``(chunk, convert)`` pairs that join back to ``text``.
 
-    ``convert`` is false for a sentence that the English or the Spanish word list flags
-    (the languages with ``portuguese_counter``), and for a code span. The markers of the
-    other languages, which can fire on one name (Núñez), do not count here. Adjacent convertible chunks are joined,
-    so a Portuguese text with no code span gives one pair.
+    ``convert`` is false for a code span, for a foreign run inside a sentence, and for a
+    sentence that the English or the Spanish word list and token markers flag (the
+    languages with ``portuguese_counter``). The markers of the other languages, which can
+    fire on one name (Núñez), do not count here.
+
+    A foreign run is 3 or more tokens with 2 or more evidence tokens (a function word or
+    a token marker of these languages), one other token at most between two of them, and
+    the capitalised tokens next to them, that starts with a capital letter after the first
+    token (The Lord of the Rings). When the tokens outside
+    the runs hold no foreign evidence, only the runs stay as written; else the sentence
+    decides as a whole. A full stop with no space before a capital letter ends a sentence
+    only when a part it makes is flagged, so Sr.Silva and ficheiro.Txt stay whole.
+    Adjacent convertible chunks are joined, so a Portuguese text with no code span gives
+    one pair.
     """
     lex = lexicon or get_lexicon()
-    counted = [spec for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
+    counted, evidence, marker = _counted(lex)
+
+    def foreign(sentence: str) -> bool:
+        words = _words(sentence)
+        tokens = {w.lower() for w in words}
+        portuguese = len(tokens & lex.portuguese_function_words)
+        for own, threshold, rx in counted:
+            score = len(tokens & own) - portuguese
+            # the token markers of a language add at most 1
+            if score >= threshold or score == threshold - 1 and any(map(rx.search, _marked(words))):
+                return True
+        return False
+
+    def runs(sentence: str) -> List[Tuple[int, int]]:
+        """Character ranges of the foreign runs; none when the rest holds foreign evidence."""
+        tokens = list(_WORD_RE.finditer(sentence))
+        low = [t.group().lower() for t in tokens]
+        hits = [i for i, w in enumerate(low) if w in evidence
+                or (i == 0 or w[0] == tokens[i].group()[0]) and marker.search(w)]
+        if len(hits) < 2:
+            return []
+        groups: List[List[int]] = []
+        for i in hits:
+            gap = i - groups[-1][1] if groups else 0
+            if gap == 1 or gap == 2 and low[i - 1] not in lex.portuguese_function_words:
+                groups[-1][1:] = [i, groups[-1][2] + 1]
+            else:
+                groups.append([i, i, 1])
+        found = []
+        for first, last, count in groups:
+            while first > 1 and tokens[first - 1].group()[0].isupper():
+                first -= 1
+            while last + 1 < len(tokens) and tokens[last + 1].group()[0].isupper():
+                last += 1
+            if last - first >= 2 and count >= 2 and first > 0 and tokens[first].group()[0].isupper():
+                found.append((first, last))
+        inside = {i for first, last in found for i in range(first, last + 1)}
+        rest = sum(i not in inside for i in hits) - sum(
+            w in lex.portuguese_function_words for i, w in enumerate(low) if i not in inside)
+        if rest > 0:
+            return []
+        return [(tokens[first].start(), tokens[last].end()) for first, last in found]
+
     spans: List[Tuple[str, bool]] = []
     last = 0
     for end in [*_SENTENCE_END.finditer(text), None]:
         stop = len(text) if end is None else end.start()
         sentence = text[last:stop]
-        tokens = {w.lower() for w in _words(sentence)}
-        portuguese = len(tokens & lex.portuguese_function_words)
-        if any(len(tokens & spec["words"]) - portuguese >= spec["threshold"] for spec in counted):
-            spans.append((sentence, False))
-        else:
+        parts = _GLUED_END.split(sentence)
+        flags = [foreign(part) for part in parts]
+        if len(parts) > 1 and not any(flags):
+            parts, flags = [sentence], [foreign(sentence)]
+        for sentence, flagged in zip(parts, flags):
+            keep = runs(sentence)
+            if flagged and not keep:
+                spans.append((sentence, False))
+                continue
             pos = 0
-            for code in _CODE.finditer(sentence):
-                spans += [(sentence[pos:code.start()], True), (code.group(0), False)]
-                pos = code.end()
+            for start, stop in sorted(keep + [c.span() for c in _CODE.finditer(sentence)]):
+                if stop > pos:
+                    spans += [(sentence[pos:max(pos, start)], True), (sentence[max(pos, start):stop], False)]
+                    pos = stop
             spans.append((sentence[pos:], True))
         if end is not None:
             spans.append((end.group(0), True))
