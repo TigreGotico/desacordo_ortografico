@@ -100,7 +100,7 @@ A template slot holds a name that a caller fills later. The function leaves ever
 
 The regular plural of the first word of a form depends on its last letter. A vowel takes -s: "tela" gives "telas". The letters -r and -z take -es: "utilizador" gives "utilizadores". The letter -m takes -ns: "trem" gives "trens". A head in -l takes -ais after -a ("animal" gives "animais"), -óis after -o ("lençol" gives "lençóis") and -uis after -u ("azul" gives "azuis"). After -e, it takes -éis ("papel" gives "papéis") unless the word has a written accent, which then takes -eis ("telemóvel" gives "telemóveis"). A head in -il has no regular plural here. In a phrase, the first word takes the plural: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
 
-A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares" and "telemóvel" has the plural "telemóveis", so "Comprei dois celulares." gives "Comprei dois telemóveis.". A form in -ão, a form in -il, a form that ends in another consonant and a form with a hyphen have no regular plural here: "ônibus", "fácil", "café da manhã" and "caminhão". After a plural determiner, such a word stays as written, so that "os ônibus" is not turned into "os autocarro".
+A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares" and "telemóvel" has the plural "telemóveis", so "Comprei dois celulares." gives "Comprei dois telemóveis.". A form in -ão, a form in -il and a form with a hyphen have no regular plural here: "caminhão", "fácil" and "guarda-redes". After a plural determiner, such a word stays as written: "os caminhões" stays. A word in -s has one form for both numbers. It is plural when the chain before it has a plural word or a number other than one, and then it takes the plural of the other form: "Os ônibus chegaram." gives "Os autocarros chegaram.", and "O ônibus chegou." gives "O autocarro chegou.".
 
 ```python
 >>> convert_vocabulary("Os usuários entraram.", "pt-BR", "pt-PT")
@@ -146,7 +146,18 @@ The third sentence stays as written. Its cue "universidade" selects the pt-PT se
 
 ## Where the pairs come from
 
-The pairs come from `tugalex` (`br_to_pt_map`, `pt_to_br_map` and `false_friends`). Each pair cites the Priberam dictionary entry of each side. The function uses only the pairs with the status `supported` or `partial`: the Priberam entry of at least one side carries its regional label. Pairs with the status `unlabelled` are not used.
+The pairs come from `tugalex` (`br_to_pt_map`, `pt_to_br_map` and `false_friends`). Each pair cites the Priberam dictionary entry of each side. The function uses the pairs with the status `supported`, `partial` or `ruled`. For `supported` and `partial`, the Priberam entry of at least one side carries its regional label. For `ruled`, no entry carries a label and a native speaker ruled that the pair holds: "sorvete" gives "gelado" and "xícara" gives "chávena". Pairs with the status `unlabelled` are not used.
+
+Some words are in the false-friend table, because one of their senses is the same in both varieties. "suco" gives "sumo" for the drink and stays in "suco gástrico". "lixeira" gives "caixote do lixo" for the bin, and stays for the dump ("lixeira municipal") and for the deleted files of a computer.
+
+```python
+>>> convert_vocabulary("Tomei um suco e um sorvete numa xícara.", "pt-BR", "pt-PT")
+'Tomei um sumo e um gelado numa chávena.'
+>>> convert_vocabulary("A lixeira da cozinha. A lixeira municipal.", "pt-BR", "pt-PT")
+'O caixote do lixo da cozinha. A lixeira municipal.'
+>>> convert_vocabulary("O café está gelado.", "pt-PT", "pt-BR")
+'O café está gelado.'
+```
 
 `vocabulary_revision()` returns the version of `tugalex` that supplies the pairs.
 
