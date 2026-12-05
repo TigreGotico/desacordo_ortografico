@@ -39,11 +39,18 @@ class NotPortuguese:
         return f"NotPortuguese(lang={self.lang!r}, name={self.name!r}, confidence={self.confidence:.2f})"
 
 
-def _match(marker: dict, text_low: str, tokens: set) -> bool:
+def _marked(words: List[str]) -> set:
+    """The words a token marker reads: words in lowercase and the first word."""
+    return {w.lower() for i, w in enumerate(words) if i == 0 or w[0].islower()}
+
+
+def _match(marker: dict, text_low: str, tokens: set, marked: set) -> bool:
     mtype = marker.get("type", "word")
     pat = marker["pattern"]
     if mtype == "word":
         return pat.lower() in tokens
+    if mtype == "token":
+        return any(re.search(pat, w) for w in marked)
     if mtype in ("substr", "char"):
         return pat.lower() in text_low
     if mtype == "regex":
@@ -60,7 +67,9 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
     lex = lexicon or get_lexicon()
     text = unicodedata.normalize("NFC", text)
     text_low = text.lower()
-    tokens = {w.lower() for w in _words(text)}
+    words = _words(text)
+    tokens = {w.lower() for w in words}
+    marked = _marked(words)
     portuguese = len(tokens & lex.portuguese_function_words)
 
     best: Optional[NotPortuguese] = None
@@ -68,7 +77,7 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
         hits = sorted(tokens & spec["words"])
         score = len(hits) - portuguese if spec.get("portuguese_counter") else len(hits)
         for marker in spec.get("markers", ()):
-            if _match(marker, text_low, tokens):
+            if _match(marker, text_low, tokens, marked):
                 score += marker.get("weight", 1)
                 hits.append(marker.get("note") or marker["pattern"])
         threshold = spec.get("threshold", 3)
@@ -99,8 +108,8 @@ _CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
 def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:
     """Split ``text`` into ``(chunk, convert)`` pairs that join back to ``text``.
 
-    ``convert`` is false for a sentence that the English or the Spanish word list flags
-    (the languages with ``portuguese_counter``), and for a code span. The markers of the
+    ``convert`` is false for a sentence that the English or the Spanish word list and
+    token markers flag (the languages with ``portuguese_counter``), and for a code span. The markers of the
     other languages, which can fire on one name (Núñez), do not count here. A full stop
     with no space before a capital letter ends a sentence only when a part it makes is
     flagged, so Sr.Silva and ficheiro.Txt stay whole. Adjacent convertible chunks are
@@ -110,9 +119,13 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
     counted = [spec for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
 
     def foreign(sentence: str) -> bool:
-        tokens = {w.lower() for w in _words(sentence)}
+        words = _words(sentence)
+        tokens = {w.lower() for w in words}
+        marked = _marked(words)
         portuguese = len(tokens & lex.portuguese_function_words)
-        return any(len(tokens & spec["words"]) - portuguese >= spec["threshold"] for spec in counted)
+        return any(len(tokens & spec["words"]) - portuguese
+                   + any(_match(m, "", tokens, marked) for m in spec["markers"]) >= spec["threshold"]
+                   for spec in counted)
 
     spans: List[Tuple[str, bool]] = []
     last = 0

@@ -237,6 +237,44 @@ def test_full_stop_with_no_space_keeps_portuguese_output(text, expected):
     assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
+# issue 222 row 2: one function word and one spelling that no Portuguese word holds
+@pytest.mark.parametrize("text", [
+    "El director llegó tarde.",
+    "My director.",
+    "La dirección actual.",
+    "The actual night.",
+    "Which director?",
+])
+def test_short_foreign_sentence_unchanged(text):
+    assert convert(text, "pt_1945", "ao1990-pt") == text
+
+
+# one foreign name or loanword in a Portuguese sentence: the output before the change
+LOANS = [
+    ("O Smith chegou.", "O Smith chegou."),
+    ("Comprei um whisky.", "Comprei um whisky."),
+    ("A Catherine é directora.", "A Catherine é diretora."),
+    ("O director bebeu whisky.", "O diretor bebeu whisky."),
+    ("O Smith é o director actual.", "O Smith é o diretor atual."),
+    ("O Kennedy foi um actor.", "O Kennedy foi um ator."),
+    ("O Lloyd é o director.", "O Lloyd é o diretor."),
+    ("O director gosta de rock.", "O diretor gosta de rock."),
+    ("O actor fez o check-in.", "O ator fez o check-in."),
+    ("A Muñoz é a directora.", "A Muñoz é a diretora."),
+    ("O director comeu na Llanes.", "O diretor comeu na Llanes."),
+    ("O Wright foi o arquitecto.", "O Wright foi o arquiteto."),
+    ("A acção do sketch é óptima.", "A ação do sketch é ótima."),
+    ("O director pediu um cocktail.", "O diretor pediu um cocktail."),
+    ("A Thatcher foi uma actriz?", "A Thatcher foi uma atriz?"),
+    ("Os Beatles tocaram Yesterday no espectáculo.", "Os Beatles tocaram Yesterday no espetáculo."),
+]
+
+
+@pytest.mark.parametrize("text,expected", LOANS)
+def test_one_loanword_keeps_the_sentence_converting(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
 @pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])
 def test_one_decomposed_word_converts(word, expected):
     assert convert(unicodedata.normalize("NFD", word), "pt_1945", "ao1990-pt") == expected
