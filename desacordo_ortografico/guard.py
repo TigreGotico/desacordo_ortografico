@@ -14,7 +14,6 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from itertools import islice
 from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
@@ -49,7 +48,7 @@ def _marked(words: List[str]) -> set:
 SHORT_PART = 3
 # a part of at most this many words lets a token marker on a word outside the list add 1
 MARKER_PART = 5
-# a language without portuguese_counter flags a text only when its markers read this many words
+# a letter marker that is the only evidence of a language must be in this many words
 SISTER_WORDS = 2
 
 
@@ -67,22 +66,12 @@ def _counter_hits(words: List[str], tokens: set, portuguese: int, own: frozenset
     return hits
 
 
-def _marker_reads(marker: dict, text_low: str, readable: List[str]) -> set:
-    """Up to :data:`SISTER_WORDS` indices of the words in ``readable`` that a Mirandese,
-    Galician or Barranquenho marker matches."""
-    pat = marker["pattern"]
-    kind = marker.get("type", "word")
+def _match(marker: dict, text_low: str, tokens: set) -> bool:
+    """Whether a Mirandese, Galician or Barranquenho marker reads the text."""
+    pat, kind = marker["pattern"], marker.get("type", "word")
     if kind == "regex":
-        if not re.search(pat, text_low):
-            return set()
-        # a regex marker reads the space around a word (the article "l ")
-        found = (i for i, w in enumerate(readable) if re.search(pat, f" {w} "))
-    else:
-        pat = pat.lower()
-        if pat not in text_low:
-            return set()
-        found = (i for i, w in enumerate(readable) if w == pat or kind != "word" and pat in w)
-    return set(islice(found, SISTER_WORDS))
+        return re.search(pat, text_low) is not None
+    return pat in tokens if kind == "word" else pat in text_low
 
 
 def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotPortuguese]:
@@ -90,32 +79,32 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
 
     The best-scoring language that clears its threshold wins; ``None`` means the text is
     (or is most consistent with) Portuguese. English and Spanish score as in
-    :func:`portuguese_spans`, with the whole text as one part. A marker of the other
-    languages reads only a word in lowercase or the first word, and these languages need
-    :data:`SISTER_WORDS` words that their markers read.
+    :func:`portuguese_spans`, with the whole text as one part. A letter marker
+    of the other languages (ñ, ll) that is the only evidence must be in
+    :data:`SISTER_WORDS` words in lowercase or first in the text: one word can be a loan or a
+    name (niño, Peña, Llansol).
     """
     lex = lexicon or get_lexicon()
     text = unicodedata.normalize("NFC", text)
     text_low = text.lower()
     words = _words(text)
     tokens = {w.lower() for w in words}
-    readable = [w.lower() for i, w in enumerate(words) if i == 0 or w[0].islower()]
     portuguese = len(tokens & lex.portuguese_function_words)
 
     scores = [(key, len(hits) - portuguese, hits)
               for key, own, threshold, rx in lex.portuguese_counters[0]
               for hits in [_counter_hits(words, tokens, portuguese, own, threshold, rx)]]
+    # a capital inside the text marks a name, unless the whole text is in capitals
+    carriers = tokens if text.isupper() else _marked(words)
     for key, spec in lex.sister_markers.items():
         if spec.get("portuguese_counter"):
             continue
-        score, hits, where = 0, [], set()
-        for marker in spec.get("markers", ()):
-            found = _marker_reads(marker, text_low, readable)
-            if found:
-                score += marker.get("weight", 1)
-                hits.append(marker.get("note") or marker["pattern"])
-                where |= found
-        scores.append((key, score if len(where) >= SISTER_WORDS else 0, hits))
+        found = [m for m in spec.get("markers", ()) if _match(m, text_low, tokens)]
+        if len(found) == 1 and found[0].get("type") in ("char", "substr") \
+                and sum(found[0]["pattern"] in w for w in carriers) < SISTER_WORDS:
+            found = []
+        scores.append((key, sum(m.get("weight", 1) for m in found),
+                       [m.get("note") or m["pattern"] for m in found]))
 
     best: Optional[NotPortuguese] = None
     for key, score, hits in scores:

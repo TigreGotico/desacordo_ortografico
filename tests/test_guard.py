@@ -114,3 +114,26 @@ FOREIGN = [(s, "gl") for s in (
 @pytest.mark.parametrize("text,lang", FOREIGN)
 def test_foreign_sentence_flagged(text, lang):
     assert detect(text).lang == lang
+
+
+@pytest.mark.parametrize("text, lang", [
+    ("Lhéngua mirandesa.", "mwl"),
+    ("You nun sei.", "mwl"),
+    ("Lhibro de l'eiscola.", "mwl"),
+    ("BÓS TENEDES REZON, L DIRETOR DIXO QUE SI.", "mwl"),
+    ("A naçom galega.", "gl"),
+    ("Umha casa nova.", "gl"),
+    ("MAÑÁ CHOVE MOITO NA CIDADE.", "gl"),
+    ("A MULLER VELLA COLLE A GALIÑA.", "gl"),
+])
+def test_short_or_capital_sister_text_is_flagged(text, lang):
+    assert detect_sister(text).lang == lang
+
+
+@pytest.mark.parametrize("text", [
+    "O senhor Peña e a senhora Muñoz chegaram.",
+    "A Llansol e o Llosa escreveram.",
+    "O SENHOR PEÑA CHEGOU.",
+])
+def test_names_with_a_letter_marker_are_not_evidence(text):
+    assert detect_sister(text) is None
