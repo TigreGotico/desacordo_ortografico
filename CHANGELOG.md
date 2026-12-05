@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.9.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.9.2a1...0.9.3a1)
+
+**Merged pull requests:**
+
+- fix: foreign-text guard counts a word of a list once [\#225](https://github.com/TigreGotico/desacordo_ortografico/pull/225) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.2a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.9.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.9.1a1...0.9.2a1)
@@ -734,10 +742,6 @@
 ## [0.3.12a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.12a1) (2026-11-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.11a2...0.3.12a1)
-
-**Merged pull requests:**
-
-- fix: give treno for threno, and the VOLP forms of conceptualmente and proativo [\#55](https://github.com/TigreGotico/desacordo_ortografico/pull/55) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.11a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.11a2) (2026-11-17)
 
