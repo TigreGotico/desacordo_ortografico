@@ -183,3 +183,33 @@ def test_tags_around_a_code_span():
     tags = _tags(text, pratica="NOUN")
     assert convert(text, "etymological", "pt_1973", pos_tags=tags) == (
         "Estudou a `acto.py` e depois prática ontem.")
+
+
+# one name or title with ñ or "you" in a Portuguese sentence does not stop the conversion;
+# the expected values are the output of the converter before the guard existed
+NAMES = [
+    ('O avançado Darwin Núñez marcou na direcção da baliza.', 'O avançado Darwin Núñez marcou na direção da baliza.'),
+    ('O fenómeno El Niño vai afectar o clima actual.', 'O fenómeno El Niño vai afetar o clima atual.'),
+    ('O inspector Peña investigou o caso.', 'O inspetor Peña investigou o caso.'),
+    ('A selecção de España perdeu o jogo.', 'A seleção de España perdeu o jogo.'),
+    ('O director Alejandro González Iñárritu ganhou o óscar.', 'O diretor Alejandro González Iñárritu ganhou o óscar.'),
+    ('O director cantou Love You no concerto.', 'O diretor cantou Love You no concerto.'),
+    ('O actor disse I love you ao público.', 'O ator disse I love you ao público.'),
+    ('Correcto, disse o seleccionador Peñarol.', 'Correto, disse o selecionador Peñarol.'),
+    ('O director leu Cien años de soledad.', 'O diretor leu Cien años de soledad.'),
+    ('A colecção inclui Cien años de soledad.', 'A coleção inclui Cien años de soledad.'),
+    ('O actor recitou Cien años de soledad no baptismo.', 'O ator recitou Cien años de soledad no batismo.'),
+    ('Cien años de soledad é um romance óptimo e exacto.', 'Cien años de soledad é um romance ótimo e exato.'),
+    ('O senhor Peña e a senhora Muñoz chegaram à direcção.', 'O senhor Peña e a senhora Muñoz chegaram à direção.'),
+]
+
+
+@pytest.mark.parametrize("text,expected", NAMES)
+def test_one_foreign_name_keeps_the_sentence_converting(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+def test_no_space_after_the_full_stop_keeps_one_sentence():
+    # a stated limit: the splitter needs a space after the full stop
+    text = "O director.The actual director is here."
+    assert convert(text, "pt_1945", "ao1990-pt") == text

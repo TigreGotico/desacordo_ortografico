@@ -155,7 +155,7 @@ Sources: [Base IV, das sequências consonânticas (FLiP)](https://www.flip.pt/Ac
 
 ## Sister varieties (detected, never converted)
 
-These languages are **not** Portuguese orthographies. `detect()` flags them (`NotPortuguese`) instead of a norm. `convert()` reads each sentence with the same guard and keeps a flagged sentence as written. A Portuguese sentence of the same text converts.
+These languages are **not** Portuguese orthographies. `detect()` flags them (`NotPortuguese`) instead of a norm. `convert()` does not read the Mirandese, Galician and Barranquenho markers, because one marker can come from a name in a Portuguese sentence (Núñez, El Niño). It keeps an English or Spanish sentence as written, and a Portuguese sentence of the same text converts.
 
 - **Mirandese** (`mwl`), an Astur-Leonese language, co-official in the Terra de Miranda (Lei 7/99). Markers: word-initial `lh-`, the article `l/ls`, `you`, `bós`. To translate European Portuguese to Mirandese, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese).
 - **Galician** (`gl`), the closest relative of Portuguese. The standard (RAG/ILG) uses `ñ, ll`, and the reintegrationist standard uses near-Portuguese spelling (`-çom, nom, umha`).
@@ -170,6 +170,7 @@ Limits:
 - A Portuguese sentence that quotes an English or Spanish title with two or more function words and few Portuguese function words stays as written.
 - A Portuguese token with two slashes (`acção/reacção/inacção`) or a dot before one to four letters (`p.ex.`) is a code span and stays as written.
 - `detect()` reads the whole text. `convert()` reads each sentence.
+- A sentence starts after `.`, `!`, `?` or `…` and a space. "O director.The actual director is here." has no space after the full stop, so it is one sentence, and it stays as written.
 - A Spanish sentence with `ñ` or `ll` can score the same as Galician. Then `detect()` reports Galician.
 
 Sources: [Lei 97/2021 (Diário da República)](https://files.dre.pt/1s/2021/12/25200/0000300004.pdf) · Lei 7/99 · [Língua mirandesa (Wikipedia)](https://pt.wikipedia.org/wiki/L%C3%ADngua_mirandesa) · [Reintegrationism (Wikipedia)](https://en.wikipedia.org/wiki/Reintegrationism)

@@ -166,10 +166,12 @@ class OrthographyConverter:
         NOUN or ADJ gives the accent. The target's variety decides when a bare article
         is the article and when it is the pronoun, see :func:`rules.guess_accents`.
 
-        A sentence that the sister-language guard flags (English, Spanish, Mirandese,
-        Galician, Barranquenho) and a code span stay as written, see
+        An English or Spanish sentence and a code span stay as written, see
         :func:`guard.portuguese_spans`.
         """
+        # one token with no code character cannot be foreign or code
+        if "`" not in text and len(text.split()) < 2 and not any(c in text for c in "/_."):
+            return self._convert(text, source, target, variant, features, pos_tags)
         text = unicodedata.normalize("NFC", text)
         spans = portuguese_spans(text, self.lex)
         if len(spans) == 1 and spans[0][1]:
