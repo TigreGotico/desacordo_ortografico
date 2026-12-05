@@ -243,6 +243,18 @@ class Lexicon:
     def portuguese_function_words(self) -> FrozenSet[str]:
         return self._sister_data["portuguese_function_words"]
 
+    @cached_property
+    def portuguese_counters(self) -> Tuple[List[Tuple[FrozenSet[str], float, "re.Pattern"]],
+                                           FrozenSet[str], "re.Pattern"]:
+        """Per language with ``portuguese_counter``: its words, threshold and token-marker
+        regex; the union of the words; the union of the token-marker regexes. A language
+        with no token markers gets a regex that never matches."""
+        counted = [(spec["words"], spec["threshold"],
+                    re.compile("|".join(m["pattern"] for m in spec.get("markers", ())) or "(?!)"))
+                   for spec in self.sister_markers.values() if spec.get("portuguese_counter")]
+        evidence = frozenset().union(*(words for words, _, _ in counted))
+        return counted, evidence, re.compile("|".join(rx.pattern for _, _, rx in counted) or "(?!)")
+
     # ------------------------------------------------------------ tugalex
     @cached_property
     def tuga(self):

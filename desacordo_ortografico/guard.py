@@ -14,7 +14,6 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from functools import lru_cache
 from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
@@ -97,6 +96,11 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
     return best
 
 
+# a part of at most this many words counts a function word that is also a token marker twice
+SHORT_PART = 3
+# a part of at most this many words lets a token marker on a word outside the list add 1
+MARKER_PART = 5
+
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
 # ".", "!" or "?" with no space, after two letters and before a capital letter
 _GLUED_END = re.compile(r"(?<=[^\W\d_]{2}[.!?])(?=[A-ZÀ-ÖØ-Þ])")
@@ -106,15 +110,14 @@ _CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
                    r"|\S*[^\W\d_]\.(?:[A-Za-z]{1,4}(?!\w)|\w+\())\S*")
 
 
-@lru_cache(maxsize=None)
-def _counted(lex: Lexicon):
-    """The (words, threshold, marker regex) of each language with ``portuguese_counter``,
-    the union of their words and one regex of all their token markers."""
-    counted = [(spec["words"], spec["threshold"],
-                re.compile("|".join(m["pattern"] for m in spec["markers"])))
-               for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
-    evidence = frozenset().union(*(words for words, _, _ in counted))
-    return counted, evidence, re.compile("|".join(rx.pattern for _, _, rx in counted))
+def _marks(words: List[str], own: frozenset, rx) -> bool:
+    """Whether a token marker reads a word in a part short enough to count markers."""
+    if len(words) > MARKER_PART:
+        return False
+    marked = _marked(words)
+    if len(words) > SHORT_PART:
+        marked -= own
+    return any(map(rx.search, marked))
 
 
 def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:
@@ -136,7 +139,7 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
     one pair.
     """
     lex = lexicon or get_lexicon()
-    counted, evidence, marker = _counted(lex)
+    counted, evidence, marker = lex.portuguese_counters
 
     def foreign(sentence: str) -> bool:
         words = _words(sentence)
@@ -145,7 +148,7 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
         for own, threshold, rx in counted:
             score = len(tokens & own) - portuguese
             # the token markers of a language add at most 1
-            if score >= threshold or score == threshold - 1 and any(map(rx.search, _marked(words))):
+            if score >= threshold or score == threshold - 1 and _marks(words, own, rx):
                 return True
         return False
 
