@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.7.8a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.8a1) (2026-12-05)
+## [0.8.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.8.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.7a1...0.7.8a1)
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.7a1...0.8.0a1)
 
 **Merged pull requests:**
 
