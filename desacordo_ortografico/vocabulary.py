@@ -6,7 +6,7 @@ from functools import lru_cache
 import tugalex
 from tugalex.version import VERSION_STR
 
-from .rules import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
+from .rules.tokens import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
 
 LECTS = ("pt-BR", "pt-PT")
 # a hashtag, handle, e-mail address or file name

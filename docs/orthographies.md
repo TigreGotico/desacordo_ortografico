@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: the norms the library models, the rules that separate them and the official source of each rule
-source: `desacordo_ortografico/eras.py`, `desacordo_ortografico/rules.py`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/spelling.json`
+source: `desacordo_ortografico/eras.py`, `desacordo_ortografico/rules/`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/spelling.json`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/orthographies.md > $d/o.txt && python -I -m doctest $d/o.txt
 see: `api.md`, `quickstart.md`, `index.md`

@@ -38,8 +38,7 @@ import unicodedata
 from typing import Collection, List, Mapping, Optional, Sequence, Tuple
 
 from ..lexicon import _ACCENTS, deaccent
-from .tokens import _WORD_RE, _is_symbol, _match_case, words
-
+from .tokens import _WORD_RE, _is_symbol, _match_case
 
 #: The determiners other than the bare articles: the contractions of a preposition and
 #: an article, and the demonstratives, possessives and indefinites. See the module

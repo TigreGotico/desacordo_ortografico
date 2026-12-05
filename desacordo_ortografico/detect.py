@@ -98,15 +98,9 @@ from .eras import Era, Variant
 from .guard import NotPortuguese, detect_sister
 from .lexicon import Lexicon, get_lexicon
 from .ml import features, get_detector_model
-from .rules import (
-    _MONTHS,
-    _RE_CLOSED_NASAL,
-    _RE_OPEN_NASAL,
-    _SEGMENT_SEP,
-    _SENTENCE_END,
-    _VOWELS,
-    _WORD_RE,
-)
+from .rules.months import _MONTHS
+from .rules.nasal import _RE_CLOSED_NASAL, _RE_OPEN_NASAL
+from .rules.tokens import _SEGMENT_SEP, _SENTENCE_END, _VOWELS, _WORD_RE
 
 # 1911 forms, as the module docstring quotes them
 _RE_1911_OXYTONE = re.compile(".*[%s].*(?:[^%s]|[gq]u)ê(?:m|ns)" % (_VOWELS, _VOWELS))

@@ -73,7 +73,6 @@ from typing import Callable
 
 from .tokens import _VOWELS, per_segment
 
-
 # See the module docstring for the clause of each rule.
 # the ê of a final -êm or -êns after a consonant, or after the u of gu or qu
 _RE_OXYTONE_EM = re.compile("(?:[^%s]|[gq]u)(ê)(?:m|ns)$" % _VOWELS)

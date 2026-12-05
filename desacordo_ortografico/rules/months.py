@@ -6,7 +6,6 @@ from typing import List
 
 from .tokens import _WORD_RE, words
 
-
 _MONTHS = {
     "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
     "agosto", "setembro", "outubro", "novembro", "dezembro",

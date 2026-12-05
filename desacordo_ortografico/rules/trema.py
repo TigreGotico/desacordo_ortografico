@@ -5,7 +5,6 @@ import re
 
 from .tokens import per_segment
 
-
 # Portuguese writes the trema only after g or q (frequência, linguiça) and on a hiatus
 # (saüdade, vaïdade). The 1943 Formulário, 43, Obs. 2.ª, allows the hiatus trema: "É
 # lícito o emprego do trema quando se quer indicar que um encontro de vogais não forma

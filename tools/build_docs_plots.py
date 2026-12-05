@@ -39,7 +39,7 @@ FONT = "font-family=\"DejaVu Sans, Verdana, sans-serif\""
 def count() -> dict:
     import importlib
 
-    from desacordo_ortografico.rules import words
+    from desacordo_ortografico.rules.tokens import words
 
     mod = importlib.import_module("desacordo_ortografico.convert")
     sentences = [json.loads(line)["cells"] for line in CORPUS.read_text(encoding="utf-8").splitlines()]

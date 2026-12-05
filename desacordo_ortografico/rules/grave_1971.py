@@ -1,7 +1,6 @@
 """The 1971/73 removal of the subtonic grave."""
 from __future__ import annotations
 
-
 _SUBTONIC_GRAVE = str.maketrans("èìòù", "eiou")
 
 

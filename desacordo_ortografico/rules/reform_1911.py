@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import re
 
-
 #: ⟨ch⟩ of [k] in words of Greek origin. Formulário Ortográfico of 1911, VI, drops the h
 #: of these groups and writes ⟨c⟩ or ⟨qu⟩: "escrever-se há teatro, retórica, aderir,
 #: aborrecer, sirgo, sorgo, caridade, cristão, Cristo, monarca, técnica, cloro, etc. O

@@ -5,7 +5,6 @@ from typing import Collection, Mapping
 
 from .tokens import lookup_with_ar_forms, lookup_with_plural
 
-
 #: The sequences of Base IV 1º: "cc (segundo c com valor de sibilante), cç e ct" and
 #: "pc (c com valor de sibilante), pç e pt", each with the c or the p dropped.
 _CP_DROP = [("cc", "c"), ("cç", "ç"), ("ct", "t"), ("pc", "c"), ("pç", "ç"), ("pt", "t")]

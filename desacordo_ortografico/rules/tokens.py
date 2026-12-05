@@ -6,7 +6,6 @@ from __future__ import annotations
 import re
 from typing import Callable, Collection, List, Mapping, Optional, Tuple
 
-
 # a word: ASCII letters and digits and U+00C0-U+024F, joined by a hyphen or an apostrophe
 _WORD_RE = re.compile(r"[0-9A-Za-zÀ-ɏ]+(?:[-'’][0-9A-Za-zÀ-ɏ]+)*")
 _VOWELS = "aeiouáàâãéêíóôõúü"

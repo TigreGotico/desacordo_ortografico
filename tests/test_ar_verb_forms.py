@@ -14,8 +14,9 @@ dececionar" for Brazil, so a pt-BR target keeps the c of every form.
 """
 import pytest
 
-from desacordo_ortografico import convert, rules
+from desacordo_ortografico import convert
 from desacordo_ortografico.lexicon import get_lexicon
+from desacordo_ortografico.rules import tokens
 
 PT = "ao1990-pt"
 BR = "ao1990-br"
@@ -201,7 +202,7 @@ class TestLookupWithArForms:
         ("electrifiquei", "eletrifiquei"),
     ])
     def test_forms(self, word, form):
-        assert rules.lookup_with_ar_forms(word, self.TABLE) == form
+        assert tokens.lookup_with_ar_forms(word, self.TABLE) == form
 
     @pytest.mark.parametrize("word", [
         "adoptor",         # no -ar ending of the model verb
@@ -212,14 +213,14 @@ class TestLookupWithArForms:
         "xyz",
     ])
     def test_no_form(self, word):
-        assert rules.lookup_with_ar_forms(word, self.TABLE) is None
+        assert tokens.lookup_with_ar_forms(word, self.TABLE) is None
 
     @pytest.mark.parametrize("word", ["colete", "coleto", "coletes"])
     def test_a_verb_of_a_noun_gives_no_form(self, word):
         table = {"coletar": "colectar"}
-        assert rules.lookup_with_ar_forms(word, table) is None
-        assert rules.lookup_with_ar_forms("coletar", table) == "colectar"
+        assert tokens.lookup_with_ar_forms(word, table) is None
+        assert tokens.lookup_with_ar_forms("coletar", table) == "colectar"
 
     def test_a_word_of_the_modern_list_gives_no_form(self):
-        assert rules.lookup_with_ar_forms("adoptou", self.TABLE, {"adoptou"}) is None
-        assert rules.lookup_with_ar_forms("adoptar", self.TABLE, {"adoptar"}) == "adotar"
+        assert tokens.lookup_with_ar_forms("adoptou", self.TABLE, {"adoptou"}) is None
+        assert tokens.lookup_with_ar_forms("adoptar", self.TABLE, {"adoptar"}) == "adotar"

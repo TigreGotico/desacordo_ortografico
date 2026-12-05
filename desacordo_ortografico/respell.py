@@ -23,13 +23,13 @@ import sys
 import unicodedata
 from typing import Dict, Iterator, List, Mapping, Tuple
 
-from . import rules
 from .convert import convert
 from .lexicon import Lexicon, get_lexicon
+from .rules import tokens
 
 SOURCE, TARGET = "pt_1973", "ao1990-pt"
 
-_V = rules._VOWELS
+_V = tokens._VOWELS
 _C = f"[^{_V}\\-'’]"  # a non-vowel inside one part of a hyphenated or elided word
 _END = "(?:[-'’]|$)"  # the end of the part
 _DIPHTHONG = (f"(?={_C}*[{_V}]+{_C}*{_END})"  # exactly one syllable follows
@@ -112,10 +112,10 @@ def _ar_forms(table: Mapping[str, str]) -> Iterator[str]:
     for old, new in table.items():
         if old.endswith("ar") and new.endswith("ar"):
             stem = old[:-2]
-            for ending in rules._AR_ENDINGS:
+            for ending in tokens._AR_ENDINGS:
                 yield stem + ending
                 if ending[0] == "e":
-                    for before_e, base in rules._STEM_BEFORE_E:
+                    for before_e, base in tokens._STEM_BEFORE_E:
                         if stem.endswith(base):
                             yield stem[:len(stem) - len(base)] + before_e + ending
 

@@ -1,6 +1,15 @@
 import pytest
 
-from desacordo_ortografico import rules
+from desacordo_ortografico.rules import (
+    ao1990_accents,
+    grave_1971,
+    months,
+    nasal,
+    prefixes,
+    reform_1911,
+    tokens,
+    trema,
+)
 
 
 class TestReform1911Digraphs:
@@ -16,7 +25,7 @@ class TestReform1911Digraphs:
         ],
     )
     def test_digraphs(self, old, new):
-        assert rules.reform_1911_digraphs(old) == new
+        assert reform_1911.reform_1911_digraphs(old) == new
 
     # 1911 replaced ⟨ch⟩ "com valor de [k]" by ⟨c⟩; this rule takes ⟨ch⟩ before r, l, n or th
     @pytest.mark.parametrize(
@@ -30,12 +39,12 @@ class TestReform1911Digraphs:
         ],
     )
     def test_ch_before_a_consonant_is_c(self, old, new):
-        assert rules.reform_1911_digraphs(old) == new
+        assert reform_1911.reform_1911_digraphs(old) == new
 
     @pytest.mark.parametrize("word", ["chave", "chuva", "bach", "chimica", "sandwichs", "utrecht",
                                       "richmond", "schmerz", "schreiber"])
     def test_ch_of_other_sounds_stays(self, word):
-        assert rules.reform_1911_digraphs(word) == word
+        assert reform_1911.reform_1911_digraphs(word) == word
 
 
 class TestNasalVowel:
@@ -50,7 +59,7 @@ class TestNasalVowel:
         ],
     )
     def test_pt_to_br(self, pt, br):
-        assert rules.nasal_vowel_to_br(pt) == br
+        assert nasal.nasal_vowel_to_br(pt) == br
 
     @pytest.mark.parametrize(
         "pt,br",
@@ -61,12 +70,12 @@ class TestNasalVowel:
         ],
     )
     def test_br_to_pt(self, pt, br):
-        assert rules.nasal_vowel_to_pt(br) == pt
+        assert nasal.nasal_vowel_to_pt(br) == pt
 
     @pytest.mark.parametrize("word", ["também", "parabéns", "armazém", "ninguém", "porém"])
     def test_oxytone_em_untouched(self, word):
         # oxytones in -ém/-éns are identical in both norms; the rule must not touch them
-        assert rules.nasal_vowel_to_br(word) == word
+        assert nasal.nasal_vowel_to_br(word) == word
 
 
 class TestAO1990Accents:
@@ -85,12 +94,12 @@ class TestAO1990Accents:
         ],
     )
     def test_drop(self, old, new):
-        assert rules.ao1990_drop_accents(old) == new
+        assert ao1990_accents.ao1990_drop_accents(old) == new
 
     @pytest.mark.parametrize("word", ["herói", "anéis", "papéis", "faróis", "céu", "constrói"])
     def test_oxytone_diphthong_kept(self, word):
         # word-final stressed diphthongs keep their accent under AO1990
-        assert rules.ao1990_drop_accents(word) == word
+        assert ao1990_accents.ao1990_drop_accents(word) == word
 
     @pytest.mark.parametrize(
         "old,new",
@@ -108,7 +117,7 @@ class TestAO1990Accents:
         ],
     )
     def test_paroxytone_diphthong_dropped(self, old, new):
-        assert rules.ao1990_drop_diphthong_accent(old) == new
+        assert ao1990_accents.ao1990_drop_diphthong_accent(old) == new
 
     @pytest.mark.parametrize(
         "word",
@@ -132,7 +141,7 @@ class TestAO1990Accents:
         ],
     )
     def test_non_paroxytone_diphthong_kept(self, word):
-        assert rules.ao1990_drop_diphthong_accent(word) == word
+        assert ao1990_accents.ao1990_drop_diphthong_accent(word) == word
 
 
 class TestTrema:
@@ -141,7 +150,7 @@ class TestTrema:
         [("freqüência", "frequência"), ("lingüiça", "linguiça"), ("qüinqüênio", "quinquênio")],
     )
     def test_trema(self, old, new):
-        assert rules.ao1990_drop_trema(old) == new
+        assert trema.ao1990_drop_trema(old) == new
 
 
 class TestSubtonicGrave:
@@ -150,11 +159,11 @@ class TestSubtonicGrave:
         [("sòmente", "somente"), ("cafèzinho", "cafezinho"), ("sòzinho", "sozinho")],
     )
     def test_strip(self, old, new):
-        assert rules.strip_subtonic_grave(old) == new
+        assert grave_1971.strip_subtonic_grave(old) == new
 
     def test_crasis_a_preserved(self):
-        assert rules.strip_subtonic_grave("à") == "à"
-        assert rules.strip_subtonic_grave("àquela") == "àquela"
+        assert grave_1971.strip_subtonic_grave("à") == "à"
+        assert grave_1971.strip_subtonic_grave("àquela") == "àquela"
 
 
 class TestHyphenRS:
@@ -169,42 +178,42 @@ class TestHyphenRS:
         ],
     )
     def test_double(self, old, new):
-        assert rules.ao1990_hyphen_rs(old) == new
+        assert prefixes.ao1990_hyphen_rs(old) == new
 
     def test_noun_compound_untouched(self):
         # 'guarda-sol' is a noun+noun compound, not prefix+base; must keep its hyphen
-        assert rules.ao1990_hyphen_rs("guarda-sol") == "guarda-sol"
+        assert prefixes.ao1990_hyphen_rs("guarda-sol") == "guarda-sol"
 
 
 class TestMonths:
     def test_lowercase_midsentence(self):
-        assert rules.recase_months("Em Janeiro e em Agosto", "ao1990") == "Em janeiro e em agosto"
+        assert months.recase_months("Em Janeiro e em Agosto", "ao1990") == "Em janeiro e em agosto"
 
     def test_capitalise_midsentence(self):
-        assert rules.recase_months("em janeiro choveu", "pt") == "em Janeiro choveu"
+        assert months.recase_months("em janeiro choveu", "pt") == "em Janeiro choveu"
 
     def test_sentence_initial_kept_capital(self):
         # a month opening the sentence stays capitalised in every norm
-        assert rules.recase_months("Janeiro foi frio.", "ao1990") == "Janeiro foi frio."
-        assert rules.recase_months("Janeiro foi frio.", "pt") == "Janeiro foi frio."
+        assert months.recase_months("Janeiro foi frio.", "ao1990") == "Janeiro foi frio."
+        assert months.recase_months("Janeiro foi frio.", "pt") == "Janeiro foi frio."
 
     def test_non_month_untouched(self):
-        assert rules.recase_months("Lisboa em Maio", "ao1990") == "Lisboa em maio"
-        assert rules.recase_months("Lisboa é bonita", "ao1990") == "Lisboa é bonita"
+        assert months.recase_months("Lisboa em Maio", "ao1990") == "Lisboa em maio"
+        assert months.recase_months("Lisboa é bonita", "ao1990") == "Lisboa é bonita"
 
 
 class TestApplyToWords:
     def test_preserves_case_title(self):
-        out = rules.apply_to_words("Pharmacia", rules.reform_1911_digraphs)
+        out = tokens.apply_to_words("Pharmacia", reform_1911.reform_1911_digraphs)
         assert out == "Farmacia"
 
     def test_preserves_case_upper(self):
-        out = rules.apply_to_words("THEATRO", rules.reform_1911_digraphs)
+        out = tokens.apply_to_words("THEATRO", reform_1911.reform_1911_digraphs)
         assert out == "TEATRO"
 
     def test_preserves_punctuation(self):
-        out = rules.apply_to_words("theatro, pharmacia!", rules.reform_1911_digraphs)
+        out = tokens.apply_to_words("theatro, pharmacia!", reform_1911.reform_1911_digraphs)
         assert out == "teatro, farmacia!"
 
     def test_hyphenated_word_is_single_token(self):
-        assert rules.words("anti-religioso e gato") == ["anti-religioso", "e", "gato"]
+        assert tokens.words("anti-religioso e gato") == ["anti-religioso", "e", "gato"]

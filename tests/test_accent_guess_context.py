@@ -17,7 +17,7 @@ import pytest
 
 from desacordo_ortografico import OrthographyConverter, convert
 from desacordo_ortografico.lexicon import Lexicon, _inflection_kinds, get_lexicon
-from desacordo_ortografico.rules import align_tags
+from desacordo_ortografico.rules.accent_guess import align_tags
 
 
 def _tags(sentence, **tagged):

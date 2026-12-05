@@ -5,7 +5,6 @@ import re
 
 from .tokens import _VOWELS
 
-
 # Stressed open e/o before an intervocalic nasal: PT writes acute, BR circumflex.
 # Restricted to m/n FOLLOWED BY A VOWEL so oxytones in -em/-om (tambem, parabens)
 # are left untouched.
