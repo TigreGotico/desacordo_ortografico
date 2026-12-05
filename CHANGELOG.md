@@ -1,8 +1,21 @@
 # Changelog
 
+## [0.7.5a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.5a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.4a1...0.7.5a1)
+
+**Merged pull requests:**
+
+- fix: convert\_vocabulary keeps a pronoun before the next noun phrase out of the agreement chain [\#213](https://github.com/TigreGotico/desacordo_ortografico/pull/213) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: the registr-/regist- stem rule converts Portuguese words only [\#211](https://github.com/TigreGotico/desacordo_ortografico/pull/211) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.4a1) (2026-12-04)
 
-[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.2a2...0.7.4a1)
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.3a1...0.7.4a1)
+
+## [0.7.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.3a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.2a2...0.7.3a1)
 
 **Merged pull requests:**
 
@@ -730,10 +743,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.4a1...0.3.5a1)
 
-**Merged pull requests:**
-
-- fix: give the co-factor row the VOLP form cofator [\#47](https://github.com/TigreGotico/desacordo_ortografico/pull/47) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.3.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.4a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.3a2...0.3.4a1)
@@ -741,10 +750,6 @@
 ## [0.3.3a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.3a2) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.3a1...0.3.3a2)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#46](https://github.com/TigreGotico/desacordo_ortografico/pull/46) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.3a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.3a1) (2026-11-16)
 
