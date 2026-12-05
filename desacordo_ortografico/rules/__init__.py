@@ -216,17 +216,10 @@ from .edges_1911 import (  # noqa: F401
     grave_u_to_trema,
     oxytone_em_acute,
 )
-
-
-# ----------------------------------------------- 1971/73 grave subtonic removal
-_SUBTONIC_GRAVE = str.maketrans("èìòù", "eiou")
-
-
-def strip_subtonic_grave(word: str) -> str:
-    """Remove the grave of a pre-1971 subtonic vowel: 'sòmente'->'somente',
-    'cafèzinho'->'cafezinho'. The crasis 'à'/'às' stays. One-way: no rule can put the
-    grave back."""
-    return word.translate(_SUBTONIC_GRAVE)
+from .grave_1971 import (  # noqa: F401
+    _SUBTONIC_GRAVE,
+    strip_subtonic_grave,
+)
 
 
 # --------------------------------------------------------- AO1990 accent drops
