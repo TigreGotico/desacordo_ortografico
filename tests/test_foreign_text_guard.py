@@ -4,11 +4,15 @@ Each English and Spanish sentence holds a word that the converter rewrites when 
 the text as Portuguese. The Portuguese controls hold the output of the converter before the
 guard existed.
 """
+import gc
 import unicodedata
+import weakref
 
 import pytest
 
 from desacordo_ortografico import NotPortuguese, convert, detect
+from desacordo_ortografico.guard import portuguese_spans
+from desacordo_ortografico.lexicon import Lexicon
 
 ENGLISH = [
     "The actual director of the factory",
@@ -295,3 +299,64 @@ def test_foreign_title_inside_portuguese_sentence(text, expected):
 @pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])
 def test_one_decomposed_word_converts(word, expected):
     assert convert(unicodedata.normalize("NFD", word), "pt_1945", "ao1990-pt") == expected
+
+
+# issue 224: a word of a language's word list is not also a token marker of that language
+FUNCTION_WORD_MARKERS = [
+    ("O director usa o software by default.", "O diretor usa o software by default."),
+    ("O director usa a opção stand by.", "O diretor usa a opção stand by."),
+    ("Lisboa by night: o director adoptou o projecto.", "Lisboa by night: o diretor adotou o projeto."),
+    ("O director disse what.", "O diretor disse what."),
+    ("O director disse who.", "O diretor disse who."),
+    ("O director disse when.", "O diretor disse when."),
+    ("O director disse which.", "O diretor disse which."),
+    ("Óptimo, my friend, disse o director.", "Ótimo, my friend, disse o diretor."),
+    ("O director by the way é óptimo.", "O diretor by the way é ótimo."),
+]
+
+
+@pytest.mark.parametrize("text,expected", FUNCTION_WORD_MARKERS)
+def test_function_word_is_not_also_a_token_marker(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+def _lexicon(sister_markers):
+    lex = Lexicon()
+    lex.sister_markers = sister_markers
+    lex.portuguese_function_words = frozenset({"de"})
+    return lex
+
+
+@pytest.mark.parametrize("spec", [
+    {"portuguese_counter": True, "threshold": 3, "words": frozenset({"foo", "bar"})},
+    {"portuguese_counter": True, "threshold": 3, "words": frozenset({"foo", "bar"}), "markers": []},
+], ids=["no-markers-key", "empty-markers"])
+def test_counter_language_without_token_markers_adds_no_marker_evidence(spec):
+    lex = _lexicon({"xx": spec})
+    assert portuguese_spans("O director usa foo bar.", lex) == [("O director usa foo bar.", True)]
+
+
+def test_lexicon_is_released_after_use():
+    lex = _lexicon({"xx": {"portuguese_counter": True, "threshold": 3,
+                           "words": frozenset({"foo"}), "markers": [{"type": "token", "pattern": "^f"}]}})
+    ref = weakref.ref(lex)
+    portuguese_spans("O director usa foo.", lex)
+    del lex
+    gc.collect()
+    assert ref() is None
+
+
+# issue 224: a long foreign sentence with two or more function words stays unchanged
+LONG_FOREIGN = [
+    "The director of the film was with the actor in London.",
+    "Our director said that the actor would be here at noon.",
+    "She was the director of the school and the friend of his family.",
+    "El director del museo llegó con la actriz a la oficina.",
+    "Los directores de la escuela hablaron con los alumnos y las familias.",
+    "Ella fue la directora del museo pero el director no estuvo.",
+]
+
+
+@pytest.mark.parametrize("text", LONG_FOREIGN)
+def test_long_foreign_sentence_with_function_words_unchanged(text):
+    assert convert(text, "pt_1945", "ao1990-pt") == text
