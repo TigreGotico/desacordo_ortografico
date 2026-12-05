@@ -183,9 +183,18 @@ def _kept_chain_start(words: list[str], source_fem: bool) -> int:
 
 
 def _plural_context(pre: str) -> bool:
-    """Whether the chain before a noun makes it plural: a plural word, or a numeral other than one."""
-    return any(word.endswith("s") or (_is_numeral(word) and word not in _SINGULAR_COUNTS)
-               for word in _TOKEN.findall(pre.lower()))
+    """Whether the noun's own chain makes it plural.
+
+    Read from the noun leftwards: a plural word or a numeral other than one makes it plural,
+    a singular determiner ends the chain. "ou" and "nem" join two counts.
+    """
+    for word in reversed(_TOKEN.findall(pre.lower())):
+        if word in ("ou", "nem"):
+            continue
+        if _is_numeral(word):
+            return word not in _SINGULAR_COUNTS
+        return word.endswith("s")
+    return False
 
 
 def _agree(pre: str, change: str | None) -> str:

@@ -41,3 +41,30 @@ ROWS = CHAIN_ROWS + NAME_ROWS + CONTROL_ROWS
 @pytest.mark.parametrize("text, source, target, expected", ROWS)
 def test_issue_215_rows(text, source, target, expected):
     assert convert_vocabulary(text, source, target) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Em 2024 o ônibus quebrou na estrada.", "Em 2024 o autocarro quebrou na estrada."),
+    ("Às 10 o ônibus chegou.", "Às 10 o autocarro chegou."),
+    ("Às três o ônibus chega.", "Às três o autocarro chega."),
+    ("Às 22 o último ônibus sai.", "Às 22 o último autocarro sai."),
+    ("Em 2023 um ônibus pegou fogo.", "Em 2023 um autocarro pegou fogo."),
+    ("Entre os dois o ônibus é melhor.", "Entre os dois o autocarro é melhor."),
+    ("Em 2022 o caminhão tombou.", "Em 2022 o camião tombou."),
+    ("Em 2014 o goleiro da seleção chorou.", "Em 2014 o guarda-redes da seleção chorou."),
+    ("Em 2024 o café da manhã mudou.", "Em 2024 o pequeno-almoço mudou."),
+    ("Às 7 o caminhão sai da fábrica.", "Às 7 o camião sai da fábrica."),
+    ("Um dos ônibus quebrou.", "Um dos autocarros quebrou."),
+    ("Um ou dois ônibus chegaram.", "Um ou dois autocarros chegaram."),
+])
+def test_number_before_a_singular_determiner_keeps_the_noun_singular(text, expected):
+    assert convert_vocabulary(text, "pt-BR", "pt-PT") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Em 2024 o autocarro avariou.", "Em 2024 o ônibus avariou."),
+    ("Em 2022 o camião tombou.", "Em 2022 o caminhão tombou."),
+    ("Em 2014 o guarda-redes chorou.", "Em 2014 o goleiro chorou."),
+])
+def test_number_before_a_singular_determiner_pt_to_br(text, expected):
+    assert convert_vocabulary(text, "pt-PT", "pt-BR") == expected
