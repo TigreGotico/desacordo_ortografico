@@ -4,7 +4,7 @@ import json
 import os
 import re
 
-from .vocabulary import LECTS, _MASK, _in_slot, _keep_case, _mask_slots, _slot_spans
+from .vocabulary import LECTS, _MASK, _SLOT, _in_slot, _keep_case, _slot_spans
 
 with open(os.path.join(os.path.dirname(__file__), "data", "grammar_haver_ter.json"), encoding="utf-8") as _f:
     _DATA = json.load(_f)
@@ -82,7 +82,7 @@ def convert_grammar(text: str, source: str, target: str) -> str:
     if (source, target) != ("pt-BR", "pt-PT"):
         return text
     slots = _slot_spans(text)
-    masked = _mask_slots(text)
+    masked = _SLOT.sub(_MASK, text)
     breaks = [m.start() for m in _CLAUSE_BREAK.finditer(masked)]
     slot_ends = [end for _, end in slots]
     # offset in `masked` of each text position, as a running sum of the slot length changes
