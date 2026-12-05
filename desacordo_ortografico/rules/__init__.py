@@ -199,96 +199,23 @@ from .nasal import (  # noqa: F401
     regist_to_br,
     regist_to_pt,
 )
-
-
-# ---------------------------------------- the edges out of 1911 (BR 1943, PT 1945)
-# See the module docstring for the clause of each rule.
-# the ê of a final -êm or -êns after a consonant, or after the u of gu or qu
-_RE_OXYTONE_EM = re.compile("(?:[^%s]|[gq]u)(ê)(?:m|ns)$" % _VOWELS)
-_RE_VOWEL = re.compile("[%s]" % _VOWELS)
-_RE_GRAVE_U = re.compile("([gq])ù(?=[eiéíê])")
-# the words of 1911 Base XI and their derivatives: scena, sciência, scetro, scéptico,
-# scisma, scisão, sciático, scintilar, scelerado
-_RE_INITIAL_SC = re.compile(
-    "^sc(?=en[aáéo]|iênc|ient|etr|ept|épt|ism|isã|isõ|iát|iat|intil|eler)")
-# a pre-1911 enclitic (fêl-o, vêl-a): 1911 Base XXXIV writes devê-lo
-_RE_PRE_1911_ENCLITIC = re.compile(r"l-(?:o|a|os|as)(?=$|-)")
-# a closed e or o in the last-but-one syllable before a final -a, -e, -o (with -s), -am,
-# -em or -ens, or in the last syllable before a final r, z or l
-_RE_CIRCUMFLEX = re.compile("(.*)([êô])((?:[^%s]*(?:[aeo]s?|[ae]m|ens))|[rzl])" % _VOWELS)
-_KEPT_CIRCUMFLEX_1945 = frozenset({
-    "côa", "côas", "pêlo", "pêlos", "pêra", "pêro", "pôlo", "pôlos", "pôr", "pôde", "dêmos"})
-# the endings after the accented vowel of a regular verb form: -er and -or verbs
-# (vivêra, opôrem, fôssem) and -oar verbs (perdôa, abençôe)
-_ER_OR_ENDINGS = frozenset({
-    "r", "ra", "ras", "ram", "ramos", "rem", "res", "mos", "sse", "sses", "ssem", "ste", "stes"})
-_OAR_ENDINGS = frozenset({"a", "as", "am", "e", "es", "em", "o"})
-
-
-def oxytone_em_acute(word: str) -> str:
-    """-êm/-êns -> -ém/-éns in an oxytone of more than one syllable (tambêm -> também,
-    armazêns -> armazéns). A compound of ter or vir in -têm or -vêm stays. One-way."""
-    def acute(part: str) -> str:
-        m = _RE_OXYTONE_EM.search(part)
-        if m is None or not _RE_VOWEL.search(part, 0, m.start()):
-            return part
-        if len(part) > 3 and part.endswith(("têm", "vêm")) and part != "vintêm":  # contêm
-            return part
-        return part[:m.start(1)] + "é" + part[m.end(1):]
-
-    return per_segment(word, acute)
-
-
-def grave_u_to_trema(word: str) -> str:
-    """qù/gù before e or i -> qü/gü, the 1943 trema (tranqùilo -> tranqüilo). One-way."""
-    return _RE_GRAVE_U.sub(r"\1ü", word)
-
-
-def drop_grave_u(word: str) -> str:
-    """qù/gù before e or i -> qu/gu, as 1945 writes them (tranqùilo -> tranquilo). One-way."""
-    return _RE_GRAVE_U.sub(r"\1u", word)
-
-
-def drop_initial_sc(word: str) -> str:
-    """Initial sc -> c in the words of 1911 Base XI (sciência -> ciência, scena -> cena,
-    scintilava -> cintilava). One-way."""
-    return _RE_INITIAL_SC.sub("c", word)
-
-
-def _is_portuguese(bare: str, accent: int, is_word: Callable[[str], bool]) -> bool:
-    """True when ``bare``, a word with its circumflex dropped at ``accent``, is a
-    Portuguese word: a listed word, a contraction of de or em with one (deste), or a
-    regular form of a listed verb (vivera, opor, perdoa)."""
-    if is_word(bare):
-        return True
-    if bare[0] in "dn" and bare[1:2] in ("a", "e", "o") and is_word(bare[1:]):
-        return True
-    stem, vowel, ending = bare[:accent], bare[accent], bare[accent + 1:]
-    if not stem:
-        return False
-    if ending in _ER_OR_ENDINGS and is_word(stem + vowel + "r"):
-        return True
-    return vowel == "o" and ending in _OAR_ENDINGS and is_word(stem + "oar")
-
-
-def drop_differential_1945(word: str, is_word: Callable[[str], bool]) -> str:
-    """Drop the 1911 circumflex that 1945 Base XXII no longer writes (êle -> ele,
-    dêste -> deste, côr -> cor, vôo -> voo). The forms of Base XXII that keep it and the
-    hiatus ee of Base XXI (lêem) stay. The circumflex goes only when the bare letters
-    spell a Portuguese word (``is_word``): 1911 Base XXVIII puts it on one word of a pair
-    of homographs, so a word whose bare form is no word (être, prêtres) is no 1911
-    differential and stays. A pre-1911 enclitic (fêl-o) stays. One-way."""
-    if _RE_PRE_1911_ENCLITIC.search(word):
-        return word
-
-    def drop(part: str) -> str:
-        m = _RE_CIRCUMFLEX.fullmatch(part)
-        if m is None or part in _KEPT_CIRCUMFLEX_1945 or part.endswith("êem"):
-            return part
-        bare = m.group(1) + {"ê": "e", "ô": "o"}[m.group(2)] + m.group(3)
-        return bare if _is_portuguese(bare, m.start(2), is_word) else part
-
-    return per_segment(word, drop)
+from .edges_1911 import (  # noqa: F401
+    _ER_OR_ENDINGS,
+    _KEPT_CIRCUMFLEX_1945,
+    _OAR_ENDINGS,
+    _RE_CIRCUMFLEX,
+    _RE_GRAVE_U,
+    _RE_INITIAL_SC,
+    _RE_OXYTONE_EM,
+    _RE_PRE_1911_ENCLITIC,
+    _RE_VOWEL,
+    _is_portuguese,
+    drop_differential_1945,
+    drop_grave_u,
+    drop_initial_sc,
+    grave_u_to_trema,
+    oxytone_em_acute,
+)
 
 
 # ----------------------------------------------- 1971/73 grave subtonic removal
