@@ -6,7 +6,7 @@ from functools import lru_cache
 import tugalex
 from tugalex.version import VERSION_STR
 
-from .rules import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
+from .rules.tokens import _ABBREVIATIONS, _SENTENCE_END, _WORD_RE
 
 LECTS = ("pt-BR", "pt-PT")
 # a hashtag, handle, e-mail address or file name
@@ -288,11 +288,6 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     return pattern, forms, friend_base, invariable
 
 
-def _sentence_bounds(text: str) -> list[int]:
-    """Start offsets of the sentences in `text`, closed by the end offset."""
-    return [0, *(m.end() for m in _SENTENCE_END.finditer(text)), len(text)]
-
-
 def _name_starts(text: str) -> set[int]:
     """Offsets of the capitalised words that are part of a name. A word in capitals is not a name.
 
@@ -369,11 +364,6 @@ def _in_slot(spans: list[tuple[int, int]], start: int, end: int) -> bool:
 _MASK = " _ "
 
 
-def _mask_slots(text: str) -> str:
-    """`text` with each template slot replaced by a word that is no cue."""
-    return _SLOT.sub(_MASK, text)
-
-
 def _keep_case(found: str, form: str) -> str:
     if len(found) > 1 and found.isupper():
         return form.upper()
@@ -396,7 +386,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     if source == target:
         return text
     pattern, forms, friend_base, invariable = _table(source)
-    bounds = _sentence_bounds(text)
+    bounds = [0, *(m.end() for m in _SENTENCE_END.finditer(text)), len(text)]
     name_starts = _name_starts(text)
     slots = _slot_spans(text)
     tokens = [m.span() for m in re.finditer(r"\S+", text)]

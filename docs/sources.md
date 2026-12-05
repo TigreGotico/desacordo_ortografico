@@ -2,7 +2,7 @@
 
 <!-- agent-hint
 covers: the primary orthography texts that the rules cite, the paragraph that supports each conversion feature, the rules that no saved text supports, and the known errors of the Portal word lists
-source: `desacordo_ortografico/rules.py`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/*.json`
+source: `desacordo_ortografico/rules/`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/*.json`
 generated: no
 verify: python3 -I -c 'import glob,html,os,re,sys; n=lambda s: re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",re.sub(r"<td>"," ",s)).replace("_",""))).strip(); t=[n(open(f,encoding="utf-8",errors="replace").read()) for f in glob.glob(os.path.join(sys.argv[2],"*")) if f.endswith((".html",".md",".txt",".wikitext"))]; q=re.findall("«([^»]+)»",open(sys.argv[1],encoding="utf-8").read()); m=[x for x in q if not any(n(x) in y for y in t)]; print(len(q),"quotes,",len(m),"not found"); sys.exit(1 if m else 0)' docs/sources.md "${PAPERS:-$HOME/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries}"
 see: `orthographies.md`, `data.md`, `features.md`

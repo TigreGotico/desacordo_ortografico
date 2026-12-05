@@ -27,8 +27,8 @@ import os
 import re
 from collections import Counter
 
-from desacordo_ortografico import rules
 from desacordo_ortografico.lexicon import deaccent, get_lexicon
+from desacordo_ortografico.rules import reform_1911
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _TOK = re.compile(r"[0-9A-Za-zÀ-ɏ]+(?:[-'][0-9A-Za-zÀ-ɏ]+)*")
@@ -60,7 +60,7 @@ def validate_etym(rec, lex) -> int:
             new.append(_capitalise(bl, a))   # accent-only slip -> use pt_1973
             n += 1
         elif (lex.reform1911_old2new.get(al) == bl
-              or rules.reform_1911_geminates(rules.reform_1911_digraphs(al), lex.wordset) == bl):
+              or reform_1911.reform_1911_geminates(reform_1911.reform_1911_digraphs(al), lex.wordset) == bl):
             new.append(a)                    # sanctioned etymological form
         else:
             new.append(_capitalise(bl, a))   # hallucination -> use pt_1973
