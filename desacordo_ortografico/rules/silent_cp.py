@@ -1,5 +1,4 @@
-"""AO1990 Base IV 1º: the silent c and p of the European norm.
-"""
+"""AO1990 Base IV 1º: the silent c and p of the European norm."""
 from __future__ import annotations
 
 from typing import Collection, Mapping

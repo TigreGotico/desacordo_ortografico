@@ -1,5 +1,4 @@
-"""Reforma de 1911: the Greek digraphs, the foreign spellings and the geminates.
-"""
+"""Reforma de 1911: the Greek digraphs, the foreign spellings and the geminates."""
 from __future__ import annotations
 
 import re
