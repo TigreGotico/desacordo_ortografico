@@ -17,10 +17,10 @@ The package exports these names from its top level:
 ```python
 >>> import desacordo_ortografico as d
 >>> d.__all__
-['detect', 'convert', 'FEATURES', 'Orthography', 'NotPortuguese', 'detect_sister', 'OrthographyConverter', 'ConversionResult', 'Era', 'Variant', 'Norm', 'NORMS', 'EDGES', 'find_path', 'Lexicon', 'get_lexicon', '__version__']
+['detect', 'convert', 'convert_vocabulary', 'convert_grammar', 'vocabulary_revision', 'FEATURES', 'Orthography', 'NotPortuguese', 'detect_sister', 'OrthographyConverter', 'ConversionResult', 'Era', 'Variant', 'Norm', 'NORMS', 'EDGES', 'find_path', 'Lexicon', 'get_lexicon', '__version__']
 ```
 
-`__version__` holds the package version. The other names have their own sections on this page, or on [the features page](features.md) for `FEATURES`.
+`__version__` holds the package version. `convert_vocabulary` and `vocabulary_revision` are documented in [vocabulary.md](vocabulary.md), and `convert_grammar` in [grammar.md](grammar.md). The other names have their own sections on this page, or on [the features page](features.md) for `FEATURES`.
 
 ## `detect(text, method="rules") -> Orthography | NotPortuguese`
 
@@ -58,7 +58,7 @@ Toward an AO1990 target, the c/p form of a dual that the vocabulary of the targe
 
 `pos_tags` is a list of `(word, UPOS)` pairs for `text`, in the shape that `tugatagger.TugaTagger(...).tag(text)` returns. desacordo does not tag text itself. The pairs feed the 1911 accent guess only. They are matched to the words of `text` in order, ignoring case, and a word with no matching pair is untagged.
 
-Each edge of the norm graph is an ordered list of feature steps. [Conversion features](features.md) lists the 28 features with the edges that run them, a chart of the words each one changes, and the rules of the word maps, the foreign-word test and the 1911 accent guess.
+Each edge of the norm graph is an ordered list of feature steps. [Conversion features](features.md) lists the 29 features with the edges that run them, a chart of the words each one changes, and the rules of the word maps, the foreign-word test and the 1911 accent guess.
 
 ## `class OrthographyConverter`
 
@@ -112,21 +112,13 @@ desacordo norms
 
 ## Known limits
 
-Four conversions of -ar verb forms give a wrong result, and the issue [#107](https://github.com/TigreGotico/desacordo_ortografico/issues/107) tracks them. The European first-person plural preterite in -ámos does not convert (`adoptámos` stays, where `adotámos` is right). The infinitives `retratar` and `coletar` convert where they must not: `retratar` gives `retractar` toward pt_1973, and `coletar` gives `colectar` toward ao1990-br. `decepcionada` gives `dececionada` toward ao1990-br, where the pt-BR norm keeps the consonant.
+Enclitic verb forms keep the etymological consonant, so the output keeps the p. Issue [#176](https://github.com/TigreGotico/desacordo_ortografico/issues/176) tracks it.
 
 ```python
 >>> from desacordo_ortografico import convert
->>> convert("adoptámos", "pt_1973", "ao1990-pt")
-'adoptámos'
->>> convert("retratar", "ao1990-pt", "pt_1973")
-'retractar'
->>> convert("coletar", "ao1990-pt", "ao1990-br")
-'colectar'
->>> convert("decepcionada", "pt_1973", "ao1990-br")
-'dececionada'
+>>> convert("adoptá-lo", "pt_1973", "ao1990-pt")
+'adoptá-lo'
 ```
-
-The outputs above are wrong. They show what the code returns, so that a reader does not rely on them.
 
 ---
 [← Quickstart](quickstart.md) · [Home](index.md) · [Conversion features →](features.md)

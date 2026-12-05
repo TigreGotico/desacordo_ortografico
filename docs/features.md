@@ -1,14 +1,14 @@
 # Conversion features
 
 <!-- agent-hint
-covers: the 28 named conversion features, the edge of each, the words each changes, and the rules of the word maps
+covers: the 29 named conversion features, the edge of each, the words each changes, and the rules of the word maps
 source: `desacordo_ortografico/convert.py:FEATURES`, `desacordo_ortografico/convert.py:OrthographyConverter`, `desacordo_ortografico/rules.py`, `tools/build_docs_plots.py`
 generated: `assets/feature_words_light.svg` and `assets/feature_words_dark.svg` by `python tools/build_docs_plots.py --write`
 verify: python tools/build_docs_plots.py --check && d=$(mktemp -d) && sed '/^```/d' docs/features.md > $d/f.txt && python -I -m doctest $d/f.txt
 see: `api.md`, `orthographies.md`, `index.md`
 -->
 
-A conversion runs a list of named features. Each feature is one small step: a rule, a word table or a casing fix. This page lists the 28 features, shows which ones do the work on real text, and gives the full rule of the long ones.
+A conversion runs a list of named features. Each feature is one small step: a rule, a word table or a casing fix. This page lists the 29 features, shows which ones do the work on real text, and gives the full rule of the long ones.
 
 ## How a conversion runs
 

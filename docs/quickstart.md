@@ -106,12 +106,8 @@ AO1990 Base XXI lets a person, a firm or a brand keep the spelling of its name. 
 
 ```python
 >>> from desacordo_ortografico import convert
->>> convert("o setor e a Setor Norte", "ao1990-pt", "ao1990-br")
-'o sector e a Setor Norte'
->>> convert("o coletivo e o Coletivo Farra", "ao1990-pt", "ao1990-br")
-'o colectivo e o Coletivo Farra'
->>> convert("o SETOR e o setor", "ao1990-pt", "ao1990-br")
-'o SECTOR e o sector'
+>>> convert("A acção da Acção Norte", "pre-ao1990-pt", "ao1990-br")
+'A ação da Ação Norte'
 ```
 
 The first word of a sentence, a word in capitals and a text with no lowercase word give no case signal, so they convert like any other word.

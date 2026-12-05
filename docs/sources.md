@@ -4,7 +4,7 @@
 covers: the primary orthography texts that the rules cite, the paragraph that supports each conversion feature, the rules that no saved text supports, and the known errors of the Portal word lists
 source: `desacordo_ortografico/rules.py`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/*.json`
 generated: no
-verify: each «quote» on this page is a verbatim substring of the named file after the HTML tags are removed and the white space is collapsed
+verify: python3 -I -c 'import glob,html,os,re,sys; n=lambda s: re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",re.sub(r"<td>"," ",s)).replace("_",""))).strip(); t=[n(open(f,encoding="utf-8",errors="replace").read()) for f in glob.glob(os.path.join(sys.argv[2],"*")) if f.endswith((".html",".md",".txt",".wikitext"))]; q=re.findall("«([^»]+)»",open(sys.argv[1],encoding="utf-8").read()); m=[x for x in q if not any(n(x) in y for y in t)]; print(len(q),"quotes,",len(m),"not found"); sys.exit(1 if m else 0)' docs/sources.md "${PAPERS:-$HOME/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries}"
 see: `orthographies.md`, `data.md`, `features.md`
 -->
 
@@ -17,7 +17,7 @@ This page lists the official texts that the conversion rules rest on. For each c
 | Formulário Ortográfico of 1911 (Portugal) | `portal-formulario-ortografico-1911.html` | the 46 clauses, I to XLVI |
 | Acordo Ortográfico of 1945 (Portugal): the Conclusões complementares of the Acordo of 1931 and the 51 Bases Analíticas | `portal-acordo-ortografico-1945.html` | Bases Analíticas 1 to 51, written as Base I to Base LI in the code |
 | Decreto-Lei n.º 32/73 (Portugal) | `portal-acordo-ortografico-1945.html`, after the Bases Analíticas | Artigo único |
-| Formulário Ortográfico of 1943 (Brazil) | `abl-formulario-ortografico-1943.html` | the sections 1 to 53; the accent rules are the rules 1.ª to 16.ª of section 43 |
+| Formulário Ortográfico of 1943 (Brazil) | `abl-formulario-ortografico-1943.html` | the sections 1 to 53. The accent rules are the rules 1.ª to 16.ª of section 43 |
 | Lei n.º 5.765 of 1971 (Brazil) | `portal-acordo-ortografico-1943.html`, `lei-5765-1971-ortografia.wikitext` | Art. 1.º |
 | Acordo Ortográfico of 1990 | `portal-acordo-ortografico-1990.html` (also `acordo-ortografico-1990-portal.md`, which the line numbers in `respell.py` point to) | Base I to Base XXI, with the numbered paragraphs 1.º, 2.º and the letters a), b) |
 | Anexo II of the AO1990, the Nota Explicativa | `portal-acordo-ortografico-1990b.html` | the sections of the note |
@@ -32,7 +32,7 @@ The word lists (the VOP of the Portal da Língua Portuguesa, the VOLP of the Aca
 
 | Feature | Text and paragraph | Quote |
 |---|---|---|
-| `1911-word-map` | the rows cite their own clause; for example 1911 XV (comsigo -> consigo) | «No interior dos vocábulos é a nasalidade da vogal expressa por m antes de b, p, m, e por n em qualquer outra situação» |
+| `1911-word-map` | the rows cite their own clause. For example, 1911 XV (comsigo -> consigo) | «No interior dos vocábulos é a nasalidade da vogal expressa por m antes de b, p, m, e por n em qualquer outra situação» |
 | `1911-digraphs` | 1911 VI (ph, th, rh, ch) | «é eliminado o h dos grupos rh, th, ou outros quaisquer» and «O grupo ph será expresso por f» |
 | `1911-digraphs` | 1911 I (y -> i) | «São proscritas de todas as palavras portuguesas, ou aportuguesadas, as letras k, w, y» |
 | `1911-geminates` | 1911 VII | «Nenhuma consoante se duplicará no interior ou fim de vocábulo, senão quando a pronunciação assim o exija, o que só acontece com rr, ss, mm, nn» |
@@ -44,7 +44,7 @@ The `1911-geminates` rule reduces `mm` and `nn` too. Clause VII keeps them where
 
 | Feature | Text and paragraph | Quote |
 |---|---|---|
-| `trema` | 1945 Base XXVII; AO1990 Base XIV 1.º | «O trema, sinal de diérese, é inteiramente suprimido em palavras portuguesas ou aportuguesadas» |
+| `trema` | 1945 Base XXVII and AO1990 Base XIV 1.º | «O trema, sinal de diérese, é inteiramente suprimido em palavras portuguesas ou aportuguesadas» |
 | `trema`, the derivative of a foreign name | AO1990 Base XIV 1.º Obs. | «Conserva-se, no entanto, o trema, de acordo com a Base I, 3º, em palavras derivadas de nomes próprios estrangeiros» |
 | `oxytone-em` | 1911 XIV | «Os vocábulos terminados no ditongo em (equivalente a ẽi) receberão o acento circunflexo quando forem polissilabos com a última sílaba predominante» |
 | `oxytone-em` | 1945 Base XIII | «amém (variação de ámen), armazém, convém, mantém» |
@@ -73,8 +73,8 @@ The `1911-geminates` rule reduces `mm` and `nn` too. Clause VII keeps them where
 |---|---|---|
 | `base-iv` | AO1990 Base IV 1.º b) and c) | «b) Eliminam-se nos casos em que são invariavelmente mudos nas pronúncias cultas da língua» and «c) Conservam-se ou eliminam-se facultativamente» |
 | `base-iv`, mpc and mpt | AO1990 Base IV 1.º d) | «o m passa a n, escrevendo-se, respetivamente, nc, nç e nt» |
-| `nasal-vowel` | AO1990 Base XI 3.º; Base IX 2.º Obs.; Base VIII 1.º a) Obs. | «conforme o seu timbre é, respetivamente, aberto ou fechado nas pronúncias cultas da língua: académico/acadêmico, anatómico/anatômico» |
-| `ptbr-divergence` | AO1990 Base IV 2.º for amnistia and indemnização; no saved text for the other rows | «o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar» |
+| `nasal-vowel` | AO1990 Base XI 3.º, Base IX 2.º Obs., Base VIII 1.º a) Obs. | «conforme o seu timbre é, respetivamente, aberto ou fechado nas pronúncias cultas da língua: académico/acadêmico, anatómico/anatômico» |
+| `ptbr-divergence` | AO1990 Base IV 2.º for amnistia and indemnização. No saved text for the other rows | «o m da sequência mn, em amnistia, amnistiar, indemne, indemnidade, indemnizar» |
 
 ### The AO1990 rules
 
@@ -96,7 +96,7 @@ The `1911-geminates` rule reduces `mm` and `nn` too. Clause VII keeps them where
 | `hiatus-accent`, ôo | AO1990 Base IX 8.º | «Prescinde-se igualmente do acento circunflexo para assinalar a vogal tónica/tonica fechada com a grafia o em palavras paroxítonas» |
 | `months` | AO1990 Base XIX 1.º b) | «Nos nomes dos dias, meses, estações do ano: segunda-feira; outubro; primavera» |
 | `volp` | the VOLP entry of each row | |
-| the -ámos forms of -ar verbs | 1945 Base XVII; AO1990 Base IX 4.º | «É facultativo assinalar com acento agudo as formas verbais de pretérito perfeito do indicativo, do tipo amámos, louvámos» |
+| the -ámos forms of -ar verbs | 1945 Base XVII and AO1990 Base IX 4.º | «É facultativo assinalar com acento agudo as formas verbais de pretérito perfeito do indicativo, do tipo amámos, louvámos» |
 | names keep their spelling | AO1990 Base XXI | «Para ressalva de direitos, cada qual poderá manter a escrita» |
 
 ## Rules that no saved text supports
