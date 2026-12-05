@@ -60,6 +60,10 @@ _PARTITIVES = {"um", "uma", "num", "numa", "dum", "duma", "nenhum", "nenhuma", "
 # cardinals with one form for both genders; they keep their form and do not end the chain
 _NUMERALS = {"três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze",
              "vinte", "trinta", "cem", "mil"}
+# a digit group such as 3, 1.000 or 10.000.000
+_DIGITS = re.compile(r"\d+(?:\.\d{3})*")
+# a count that takes the singular: "um ônibus", "1 ônibus"
+_SINGULAR_COUNTS = {"um", "uma", "1"}
 _POST_DETERMINERS = {
     *_POSSESSIVES, *_POSSESSIVES.values(),
     "outro", "outra", "outros", "outras", "mesmo", "mesma", "mesmos", "mesmas",
@@ -73,6 +77,11 @@ _POST_DETERMINERS = {
 def vocabulary_revision() -> str:
     """Version of the tugalex pair list that `convert_vocabulary` reads."""
     return VERSION_STR
+
+
+def _invariable_word(word: str) -> bool:
+    """Whether a single word ending in -s has a plural equal to its singular, as "ônibus"."""
+    return word.endswith("s") and "-" not in word and " " not in word
 
 
 def _plural_l(head: str) -> str | None:
@@ -128,20 +137,34 @@ def _friend_plurals(phrase: str) -> list[str]:
     return [plural] if plural else []
 
 
+def _is_numeral(word: str) -> bool:
+    return word in _NUMERALS or _DIGITS.fullmatch(word) is not None
+
+
 def _chain_start(words: list[str], source_fem: bool) -> int:
     """Index of the first word of the agreement chain among the words before a noun.
 
-    A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. Otherwise
+    A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. A pair
+    ending in a numeral ("duas ou três") takes the core determiner before it. Otherwise
     the chain is the post-determiners, one core determiner, and one pre-determiner or partitive.
-    A numeral right before the noun does not belong to the chain and does not end it.
+    Numerals are skipped, so they neither belong to the chain nor end it.
     """
-    while words and (words[-1] in _NUMERALS or words[-1].isdigit()):
-        words = words[:-1]
     n = len(words)
     if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
         return n - 4
-    if n >= 3 and words[-2] == "ou" and words[-3] in _CHANGING and words[-1] in _CHANGING:
-        return n - 3
+    if n >= 3 and words[-2] == "ou" and words[-3] in _CHANGING:
+        if words[-1] in _CHANGING:
+            return n - 3
+        if _is_numeral(words[-1]):
+            return n - 4 if n >= 4 and words[-4] in _CORE else n - 3
+    positions = [k for k, word in enumerate(words) if not _is_numeral(word)]
+    start = _kept_chain_start([words[k] for k in positions], source_fem)
+    return positions[start] if start < len(positions) else n
+
+
+def _kept_chain_start(words: list[str], source_fem: bool) -> int:
+    """`_chain_start` for words without numerals."""
+    n = len(words)
     i = n
     while i and words[i - 1] in _POST_DETERMINERS:
         i -= 1
@@ -157,6 +180,21 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
     elif i and words[i - 1] in _PRE_DETERMINERS | _PARTITIVES and words[i - 1].endswith(("a", "as")) == source_fem:
         i -= 1
     return i
+
+
+def _plural_context(pre: str) -> bool:
+    """Whether the noun's own chain makes it plural.
+
+    Read from the noun leftwards: a plural word or a numeral other than one makes it plural,
+    a singular determiner ends the chain. "ou" and "nem" join two counts.
+    """
+    for word in reversed(_TOKEN.findall(pre.lower())):
+        if word in ("ou", "nem"):
+            continue
+        if _is_numeral(word):
+            return word not in _SINGULAR_COUNTS
+        return word.endswith("s")
+    return False
 
 
 def _agree(pre: str, change: str | None) -> str:
@@ -200,11 +238,12 @@ def _genders(pos: str) -> tuple[str, str] | None:
 
 
 @lru_cache(maxsize=2)
-def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]], dict[str, str]]:
+def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]], dict[str, str], dict[str, str]]:
     """Pattern of the source words, per word its target and the gender change, and the false friends.
 
     The gender change is "to_masculine", "to_feminine" or None. The flag tells whether
-    the pair has a regular plural; a pair without one is left alone after a plural determiner.
+    the pair has a regular plural; a pair without one is left alone after a plural determiner,
+    unless its source word is invariable: the invariable map then gives the target plural.
     The false friends map each singular and regular plural to its singular.
     """
     friends = {word.lower() for word in tugalex.false_friends()}
@@ -214,6 +253,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
             friend_base[plural] = word
     forms: dict[str, tuple[str, str | None, bool]] = {}
     plurals: dict[str, tuple[str, str | None, bool]] = {}
+    invariable: dict[str, str] = {}
     for pair in tugalex.variant_pairs():
         if source == "pt-BR":
             word, form, side = pair["br"], pair["pt"], 0
@@ -230,16 +270,20 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
         forms[word] = (form, change, bool(plural and plural_form))
         if plural and plural_form:
             plurals[plural] = (plural_form, change, True)
+        elif plural and _invariable_word(form):
+            plurals[plural] = (form, change, True)
+        if plural is None and plural_form and _invariable_word(word):
+            invariable[word] = plural_form
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, "ou", "nem"}, key=len, reverse=True), r"\d+"])
+    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, "ou", "nem"}, key=len, reverse=True), r"\d+(?:\.\d{3})*"])
     pattern = re.compile(
         rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
         re.IGNORECASE,
     )
-    return pattern, forms, friend_base
+    return pattern, forms, friend_base, invariable
 
 
 def _sentence_bounds(text: str) -> list[int]:
@@ -264,7 +308,8 @@ def _name_starts(text: str) -> set[int]:
         if gap is not None and matches[i - 1].group(0).lower() in _ABBREVIATIONS:
             gap = gap.removeprefix(".")
         if gap is None or _SENTENCE_END.search(gap):
-            if follower_capital and not text[match.end():follower.start()].strip(" \t"):
+            caps_follower = follower is not None and len(follower.group(0)) > 1 and follower.group(0).isupper()
+            if follower_capital and not caps_follower and not text[match.end():follower.start()].strip(" \t"):
                 out.add(match.start())
         # after a colon, a single capitalised word is a clause start; a run of capitals is a name
         elif not (":" in gap and not follower_capital):
@@ -348,7 +393,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
             raise ValueError(f"unknown lect {lect!r}: use one of {LECTS}")
     if source == target:
         return text
-    pattern, forms, friend_base = _table(source)
+    pattern, forms, friend_base, invariable = _table(source)
     bounds = _sentence_bounds(text)
     name_starts = _name_starts(text)
     slots = _slot_spans(text)
@@ -382,11 +427,14 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
             return match.group(0)
         if match["word"].lower() in friend_base:
             return swap_friend(match)
-        form, change, has_plural = forms[match["word"].lower()]
-        out = _keep_case(match["word"], form)
+        key = match["word"].lower()
+        form, change, has_plural = forms[key]
         pre = match["pre"]
-        if not has_plural and re.search(r"s\s", pre.lower() + " "):
+        plural = _plural_context(pre)
+        if plural and key in invariable:
+            return _agree(pre, change) + _keep_case(match["word"], invariable[key])
+        if not has_plural and plural:
             return match.group(0)
-        return _agree(pre, change) + out
+        return _agree(pre, change) + _keep_case(match["word"], form)
 
     return pattern.sub(swap, text)

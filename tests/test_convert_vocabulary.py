@@ -53,7 +53,7 @@ from desacordo_ortografico import convert_vocabulary, vocabulary_revision
         ("Vi os ecrãs.", "pt-PT", "pt-BR", "Vi as telas."),
         ("As minhas equipas ganharam.", "pt-PT", "pt-BR", "Os meus times ganharam."),
         ("Mostre as carteiras de motorista.", "pt-BR", "pt-PT", "Mostre as cartas de condução."),
-        ("Os ônibus passaram.", "pt-BR", "pt-PT", "Os ônibus passaram."),
+        ("Os ônibus passaram.", "pt-BR", "pt-PT", "Os autocarros passaram."),
         ("Os caminhões passaram.", "pt-BR", "pt-PT", "Os caminhões passaram."),
         ("Olho o ecrã.", "pt-PT", "pt-BR", "Olho a tela."),
         ("Está no ecrã.", "pt-PT", "pt-BR", "Está na tela."),
