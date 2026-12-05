@@ -16,7 +16,8 @@ from pathlib import Path
 import pytest
 
 import desacordo_ortografico
-from desacordo_ortografico import convert, rules
+from desacordo_ortografico import convert
+from desacordo_ortografico.rules import prefixes
 
 _TABLE = Path(desacordo_ortografico.__file__).parent / "data" / "spelling.json"
 
@@ -46,12 +47,12 @@ def test_consonant_after_the_r_or_s_joins_without_doubling(target):
     ("micro-sistema", "microssistema"),
 ])
 def test_base_xvi_examples_still_double(old, new):
-    assert rules.ao1990_hyphen_rs(old) == new
+    assert prefixes.ao1990_hyphen_rs(old) == new
 
 
 def test_one_letter_base_does_not_double():
     # no vowel follows the s, so it stays single (Base XVI 2º a examples all have one)
-    assert rules.ao1990_hyphen_rs("anti-s") == "antis"
+    assert prefixes.ao1990_hyphen_rs("anti-s") == "antis"
 
 
 @pytest.mark.parametrize("era", ["pt_1973", "br_1971"])

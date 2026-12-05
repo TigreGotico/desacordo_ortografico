@@ -66,7 +66,7 @@ from typing import Dict, Iterator, List, Tuple
 
 from desacordo_ortografico.detect import Orthography, detect
 from desacordo_ortografico.lexicon import get_lexicon
-from desacordo_ortografico.rules import _WORD_RE
+from desacordo_ortografico.rules.tokens import _WORD_RE
 
 Cell = Tuple[str, int]
 

@@ -29,10 +29,12 @@ from itertools import islice
 from dataclasses import dataclass, field
 from typing import Callable, Collection, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
-from . import rules
 from .guard import portuguese_spans
 from .eras import NORMS, Era, Norm, Variant, find_path
 from .lexicon import AO_ROW_CLASSES, Lexicon, ao_row_class, get_lexicon
+from .rules import (
+    accent_guess, ao1990_accents, edges_1911, grave_1971, months, nasal, prefixes, silent_cp, tokens, trema)
+from .rules.reform_1911 import is_foreign_spelling, reform_1911_digraphs, reform_1911_geminates
 
 WordFn = Callable[[str], str]
 
@@ -96,7 +98,7 @@ class _Pass:
             form = self.noun_forms[word.lower()]
             return form.capitalize() if word[0].isupper() else form
         if self.table is not None:
-            form = (rules.lookup_with_plural(word, self.table) if self.plurals
+            form = (tokens.lookup_with_plural(word, self.table) if self.plurals
                     else self.table.get(word))
             if form is not None:
                 return form if self.table_feature(word) in enabled else word
@@ -164,7 +166,8 @@ class OrthographyConverter:
         determiner or a preposition (a historia -> a história), and keeps it bare after a
         clitic pronoun. A tag decides only the words that this rule leaves undecided:
         NOUN or ADJ gives the accent. The target's variety decides when a bare article
-        is the article and when it is the pronoun, see :func:`rules.guess_accents`.
+        is the article and when it is the pronoun, see
+        :func:`rules.accent_guess.guess_accents`.
 
         An English or Spanish sentence and a code span stay as written, see
         :func:`guard.portuguese_spans`.
@@ -178,9 +181,9 @@ class OrthographyConverter:
             return self._convert(text, source, target, variant, features, pos_tags)
         result = self._convert("", source, target, variant, features, pos_tags)
         # align the tags to the words of the whole text once, then give each chunk its own
-        tags = iter(rules.align_tags(rules.words(text), pos_tags or []))
+        tags = iter(accent_guess.align_tags(tokens.words(text), pos_tags or []))
         for chunk, portuguese in spans:
-            words = rules.words(chunk)
+            words = tokens.words(chunk)
             own = [(w, t) for w, t in zip(words, islice(tags, len(words))) if t is not None]
             if not portuguese:
                 result.text += chunk
@@ -225,7 +228,7 @@ class OrthographyConverter:
         # A token in capitals marks an acronym only in mixed-case text. Text in capitals
         # throughout converts each token like the same word in lowercase. The test reads
         # the words alone: Python counts º and ª as lowercase letters (ART. 2.º).
-        is_word = None if "".join(rules.words(text)).isupper() else self.lex.is_known
+        is_word = None if "".join(tokens.words(text)).isupper() else self.lex.is_known
         # The c/p form that the official vocabulary of the target variety gives stays as
         # written on every word edge, whatever features run: toward pt-BR the form with the
         # consonant of a VOLP dual (facto, contacto) and a bare form whose consonant form
@@ -240,21 +243,21 @@ class OrthographyConverter:
         wordset = self.lex.wordset
         valid = (self.lex.ao_br_volp_held if dst.id == "ao1990-br"
                  else self.lex.ao_pt_dual_forms if dst.id == "ao1990-pt" else frozenset())
-        written = rules.words(text)
-        named = rules.names(text) if dst.id == "ao1990-br" and "volp" in enabled else [False] * len(written)
+        written = tokens.words(text)
+        named = tokens.names(text) if dst.id == "ao1990-br" and "volp" in enabled else [False] * len(written)
         kept = [n and w.lower() in self.lex.ao_br_volp_listed for w, n in zip(written, named)]
         # A word of the modern list (when the target is AO1990), and a word that a row of an
         # AO1990 map converts (colecta, colectas), is decided as it is: only a word that
         # neither decides gets the verb forms of a row (decepcionada, from decepcionar).
         rows = (self.lex.ao_pt_old2new, self.lex.ao_br_old2new)
         decided = [(dst.era == Era.AO1990 and w.lower() in wordset)
-                   or any(rules.lookup_with_plural(w.lower(), t) is not None for t in rows)
+                   or any(tokens.lookup_with_plural(w.lower(), t) is not None for t in rows)
                    for w in written]
         if dst.id not in self._valid_verbs:
             self._valid_verbs[dst.id] = {w: w for w in valid if w.endswith("ar")}
         valid_verbs = self._valid_verbs[dst.id]
         held = [k or w.lower() in valid
-                or (not d and rules.lookup_with_ar_forms(w.lower(), valid_verbs) is not None)
+                or (not d and tokens.lookup_with_ar_forms(w.lower(), valid_verbs) is not None)
                 for w, k, d in zip(written, kept, decided)]
         # a locution that loses its hyphens (Base XV) keeps the capital of its proper noun
         locution_names = self.lex.locution_names if dst.era == Era.AO1990 else {}
@@ -266,10 +269,10 @@ class OrthographyConverter:
             guess = edge_name == "reform_1911" and forward and "1911-accent-restore" in enabled
             # the word pass rewrites letters inside each word only, so the tags aligned to
             # the words before it still line up one to one with the words after it
-            tags = rules.align_tags(rules.words(out), pos_tags or []) if guess else []
+            tags = accent_guess.align_tags(tokens.words(out), pos_tags or []) if guess else []
             own = pt_words if edge_name == "ptbr_divergence" else {}
             # the word before each word of ``out``, for the noun rule of equipe
-            previous = ["", *rules.words(out)] if edge_name == "ptbr_divergence" else []
+            previous = ["", *tokens.words(out)] if edge_name == "ptbr_divergence" else []
 
             def step(i: int, w: str, p: _Pass = step_pass, k: Mapping[str, str] = own) -> Optional[str]:
                 if held[i]:
@@ -278,14 +281,14 @@ class OrthographyConverter:
                 form = k.get(w) or p.apply(w, enabled, decided[i], before)
                 return locution_names.get(form, form)
 
-            out, sources = rules.map_words(out, step, is_word)
+            out, sources = tokens.map_words(out, step, is_word)
             written, held, named, kept, decided = (
                 [x[i] for i in sources] for x in (written, held, named, kept, decided))
             if guess:
                 variety = "br" if dst.variant == Variant.BR else "pt"
-                out = rules.guess_accents(out, self.lex.accent_restore, self.lex.accent_restore_nominal,
-                                          self.lex.accent_restore_singular, tags, variety,
-                                          {i for i, k in enumerate(kept) if k})
+                out = accent_guess.guess_accents(out, self.lex.accent_restore, self.lex.accent_restore_nominal,
+                                                 self.lex.accent_restore_singular, tags, variety,
+                                                 {i for i, k in enumerate(kept) if k})
             if not reversible:
                 result.lossless = False
                 direction = "forward" if forward else "backward"
@@ -320,15 +323,15 @@ class OrthographyConverter:
             loanwords = self.lex.hyphen_loanwords["br" if br else "pt"]
 
             def join(w: str) -> str:
-                if "prefix-rs" not in enabled or rules.lookup_with_plural(w, loanwords) or any(
+                if "prefix-rs" not in enabled or tokens.lookup_with_plural(w, loanwords) or any(
                         w in table and f"ao-map-{classes[w]}" not in enabled for table, classes in maps):
                     return w
-                return rules.ao1990_hyphen_rs(w, co_drops_h=br)
+                return prefixes.ao1990_hyphen_rs(w, co_drops_h=br)
 
             def choose(w: str, verbs: Optional[bool] = None) -> Optional[str]:
                 if verbs is None:
                     verbs = not self.lex.is_listed(w)
-                lookup = rules.lookup_with_ar_forms if verbs else lambda word, table: table.get(word)
+                lookup = tokens.lookup_with_ar_forms if verbs else lambda word, table: table.get(word)
                 return pt_words.get(w) or lookup(w, volp) or lookup(w, duals)
 
             # each element of a compound drops its mute c or p as a word does, by the pt-PT
@@ -336,8 +339,8 @@ class OrthographyConverter:
             # peixe-elétricos)
             def drop(w: str) -> str:
                 if br:
-                    return rules.drop_silent_cp(w, volp, wordset) if volp else w
-                return (rules.drop_silent_cp(w, self.lex.ao_pt_old2new, wordset)
+                    return silent_cp.drop_silent_cp(w, volp, wordset) if volp else w
+                return (silent_cp.drop_silent_cp(w, self.lex.ao_pt_old2new, wordset)
                         if "silent-cp" in enabled else w)
 
             def element(w: str) -> str:
@@ -378,7 +381,7 @@ class OrthographyConverter:
                 return form
 
             if volp or duals or "prefix-rs" in enabled:
-                out = rules.map_words(out, choose_word, is_word)[0]
+                out = tokens.map_words(out, choose_word, is_word)[0]
 
         # the 1943 Formulário joins a prefix that it does not list (46 5.º, 22), so br_1971
         # writes microssistema, as the Pequeno Vocabulário of 1943 writes microssismo. Its
@@ -386,16 +389,16 @@ class OrthographyConverter:
         # Micro-Sistemas). A loanword that the VOLP lists with its hyphen keeps it
         # (mini-system)
         if dst.id == "br_1971" and "prefix-rs" in enabled:
-            capital = rules.names(out)
+            capital = tokens.names(out)
             loanwords = self.lex.hyphen_loanwords["br"]
-            out = rules.map_words(
-                out, lambda i, w: None if capital[i] or rules.lookup_with_plural(w, loanwords)
-                else rules.br_1943_prefix_join(w), is_word)[0]
+            out = tokens.map_words(
+                out, lambda i, w: None if capital[i] or tokens.lookup_with_plural(w, loanwords)
+                else prefixes.br_1943_prefix_join(w), is_word)[0]
 
         # month and season casing depends on the position in the sentence, so it runs on the text
         if "months" in enabled:
             family = "ao1990" if dst.era == Era.AO1990 else dst.variant.value
-            out = rules.recase_months(out, family)
+            out = months.recase_months(out, family)
         result.text = out
         result.alternatives = self._collect_alternatives(text, dst)
         return result
@@ -426,7 +429,7 @@ class OrthographyConverter:
         if dst.era != Era.AO1990:
             return {}
         alts: Dict[str, List[str]] = {}
-        for w in rules.words(text):
+        for w in tokens.words(text):
             forms = self.permitted_spellings(w, dst)
             if len(forms) > 1:
                 alts[w.lower()] = forms
@@ -440,10 +443,10 @@ class OrthographyConverter:
             return lambda w: table.get(w, w)
 
         def ar_forms(table: Mapping[str, str]) -> Callable[[str], Optional[str]]:
-            return lambda w: rules.lookup_with_ar_forms(w, table)
+            return lambda w: tokens.lookup_with_ar_forms(w, table)
 
         def ar_step(table: Mapping[str, str]) -> WordFn:
-            return lambda w: rules.lookup_with_ar_forms(w, table) or w
+            return lambda w: tokens.lookup_with_ar_forms(w, table) or w
 
         def ao_row(to_old: Mapping[str, str]):
             return lambda w: f"ao-map-{ao_row_class(to_old[w], w)}"
@@ -464,7 +467,7 @@ class OrthographyConverter:
             return w if pt in lex.ao_pt_new2old else pt
 
         # -- 1911: the word maps first; the rules are a fallback for other words. They
-        #    leave a loanword or a foreign name alone (rules.is_foreign_spelling), and the foreign
+        #    leave a loanword or a foreign name alone (is_foreign_spelling), and the foreign
         #    words that the VOP or the VOLP lists (data/foreign_words.json), with their -s
         #    plurals and the compounds they form. 1911
         #    also introduced graphic accents the rules can't derive; convert() restores
@@ -477,27 +480,27 @@ class OrthographyConverter:
         words_1911 = {form: form for form in (*lex.reform1911_to_1945, *lex.reform1911_to_1943)}
 
         def geminates_1911(w: str) -> str:
-            if rules.lookup_with_ar_forms(w, words_1911) is not None:
+            if tokens.lookup_with_ar_forms(w, words_1911) is not None:
                 return w
-            return rules.reform_1911_geminates(w, lex.wordset, kept_1945)
+            return reform_1911_geminates(w, lex.wordset, kept_1945)
 
         reform_1911 = _Edge(
             _Pass(
                 steps=[
-                    ("1911-digraphs", rules.reform_1911_digraphs),
+                    ("1911-digraphs", reform_1911_digraphs),
                     ("1911-geminates", geminates_1911),
                 ],
                 table=lex.reform1911_forward, table_feature=word_map_1911, plurals=True,
-                skip=lambda w: rules.is_foreign_spelling(w) or lex.is_listed_foreign(w),
+                skip=lambda w: is_foreign_spelling(w) or lex.is_listed_foreign(w),
             ),
-            _Pass(steps=[("1911-word-map", lambda w: rules.per_segment(w, get(lex.etymological_bare_backward)))],
+            _Pass(steps=[("1911-word-map", lambda w: tokens.per_segment(w, get(lex.etymological_bare_backward)))],
                   table=lex.reform1911_new2old, table_feature=word_map_1911),
             reversible_backward=False,
             note="1911 digraph simplification (ph/th/y) cannot be reversed by rule",
         )
 
         # -- 1911 -> 1945 (PT) and 1911 -> 1943 (BR): the word rows of the spelling
-        #    table, then the rules; rules.py quotes the clause of each. The backward pass
+        #    table, then the rules; rules/edges_1911.py quotes the clause of each. The backward pass
         #    reads the curated rows inverted, as the backward 1911 pass does, and like it
         #    reads no plural. The rules stay one-way: an inverted initial-sc would give
         #    scenoura from cenoura.
@@ -511,23 +514,23 @@ class OrthographyConverter:
             nouns = {form: value for form, value in rows.items() if form[-1:] in "aeo"}
 
             def read(word: str) -> str:
-                parts = rules._SEGMENT_SEP.split(word)
+                parts = tokens._SEGMENT_SEP.split(word)
                 if len(parts) > 1 and len({p.removesuffix("s") for p in parts}) == 1:  # tam-tams
                     return word
-                return rules.per_segment(
-                    word, lambda p: (rows.get(p) or rules.lookup_with_plural(p, nouns)
-                                     or rules.lookup_with_ar_forms(p, rows) or p))
+                return tokens.per_segment(
+                    word, lambda p: (rows.get(p) or tokens.lookup_with_plural(p, nouns)
+                                     or tokens.lookup_with_ar_forms(p, rows) or p))
 
             return read
 
         pt_1911_to_1945 = _Edge(
             _Pass(steps=[
                 ("post-1911-word-map", from_1911(lex.reform1911_to_1945)),
-                ("initial-sc", rules.drop_initial_sc),
-                ("oxytone-em", rules.oxytone_em_acute),
-                ("grave-u", rules.drop_grave_u),
-                ("differential-1945", lambda w: rules.drop_differential_1945(w, lex.is_listed)),
-                ("trema", rules.ao1990_drop_trema),
+                ("initial-sc", edges_1911.drop_initial_sc),
+                ("oxytone-em", edges_1911.oxytone_em_acute),
+                ("grave-u", edges_1911.drop_grave_u),
+                ("differential-1945", lambda w: edges_1911.drop_differential_1945(w, lex.is_listed)),
+                ("trema", trema.ao1990_drop_trema),
             ]),
             _Pass(table=lex.reform1911_from_1945, table_feature=post_1911_word_map),
             reversible_backward=False,
@@ -537,18 +540,18 @@ class OrthographyConverter:
         br_1911_to_1943 = _Edge(
             _Pass(steps=[
                 ("post-1911-word-map", from_1911(lex.reform1911_to_1943)),
-                ("initial-sc", rules.drop_initial_sc),
-                ("oxytone-em", rules.oxytone_em_acute),
-                ("grave-u", rules.grave_u_to_trema),
+                ("initial-sc", edges_1911.drop_initial_sc),
+                ("oxytone-em", edges_1911.oxytone_em_acute),
+                ("grave-u", edges_1911.grave_u_to_trema),
                 ("base-iv", ar_step(lex.base_iv_drop)),
                 ("ptbr-divergence", get(lex.divergence_pt2br)),  # connosco->conosco
-                ("nasal-vowel", rules.nasal_vowel_to_br),
+                ("nasal-vowel", nasal.nasal_vowel_to_br),
             ]),
             _Pass(steps=[
-                ("post-1911-word-map", lambda w: rules.per_segment(w, get(lex.reform1911_bare_backward))),
+                ("post-1911-word-map", lambda w: tokens.per_segment(w, get(lex.reform1911_bare_backward))),
                 ("ptbr-divergence", ptbr_before_ao1990),
                 ("base-iv", ar_step(lex.base_iv_drop_reverse)),
-                ("nasal-vowel", rules.nasal_vowel_to_pt),
+                ("nasal-vowel", nasal.nasal_vowel_to_pt),
             ], table=lex.reform1911_from_1943, table_feature=post_1911_word_map),
             reversible_backward=False,
             note="silent-consonant restoration is lexical",
@@ -559,7 +562,7 @@ class OrthographyConverter:
         #    Convenção (Base XXII), so it must NOT be applied on this edge. Subtonic
         #    graves cannot be reintroduced by rule.
         accent_1973 = _Edge(
-            _Pass(steps=[("subtonic-grave", rules.strip_subtonic_grave)]),
+            _Pass(steps=[("subtonic-grave", grave_1971.strip_subtonic_grave)]),
             _Pass(),
             reversible_backward=False,
             note="subtonic grave accents cannot be reintroduced by rule",
@@ -579,9 +582,9 @@ class OrthographyConverter:
         accent_1971 = _Edge(
             _Pass(steps=[
                 ("differential-1971",
-                 lambda w: rules.per_segment(w, get(lex.accent_71_73_old2new))),
-                ("subtonic-grave", rules.strip_subtonic_grave),
-                ("trema", rules.drop_hiatus_trema),
+                 lambda w: tokens.per_segment(w, get(lex.accent_71_73_old2new))),
+                ("subtonic-grave", grave_1971.strip_subtonic_grave),
+                ("trema", trema.drop_hiatus_trema),
             ]),
             _Pass(steps=[("differential-1971", get(lex.accent_71_73_new2old))]),
             reversible_backward=False,
@@ -592,14 +595,14 @@ class OrthographyConverter:
         ao1990_pt = _Edge(
             _Pass(
                 steps=[
-                    ("differential", lambda w: rules.drop_differential(w, lex.differential_dropped)),
+                    ("differential", lambda w: ao1990_accents.drop_differential(w, lex.differential_dropped)),
                     ("hyphen-lexical", get(lex.hyphen_dropped_plural)),
                     ("base-iv", ar_step(lex.base_iv_drop)),
-                    ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset)),
-                    ("trema", rules.ao1990_drop_trema),
-                    ("diphthong-accent", rules.ao1990_drop_diphthong_accent),
-                    ("hiatus-accent", rules.ao1990_drop_hiatus_accent),
-                    ("gu-qu-accent", rules.ao1990_drop_gu_qu_acute),
+                    ("silent-cp", lambda w: silent_cp.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset)),
+                    ("trema", trema.ao1990_drop_trema),
+                    ("diphthong-accent", ao1990_accents.ao1990_drop_diphthong_accent),
+                    ("hiatus-accent", ao1990_accents.ao1990_drop_hiatus_accent),
+                    ("gu-qu-accent", ao1990_accents.ao1990_drop_gu_qu_acute),
                 ],
                 table=lex.ao_pt_old2new_plural,
                 table_feature=ao_plural_row(lex.ao_pt_old2new_plural),
@@ -610,7 +613,7 @@ class OrthographyConverter:
                 steps=[
                     ("hyphen-lexical", get(lex.hyphen_dropped_reverse)),
                     ("base-iv", ar_step(lex.base_iv_drop_reverse)),
-                    ("silent-cp", lambda w: rules.restore_silent_cp(w, lex.ao_pt_new2old)),
+                    ("silent-cp", lambda w: silent_cp.restore_silent_cp(w, lex.ao_pt_new2old)),
                 ],
                 table=lex.ao_pt_new2old,
                 table_feature=ao_row(lex.ao_pt_new2old),
@@ -625,12 +628,12 @@ class OrthographyConverter:
         ao1990_br = _Edge(
             _Pass(
                 steps=[
-                    ("differential", lambda w: rules.drop_differential(w, lex.differential_dropped)),
+                    ("differential", lambda w: ao1990_accents.drop_differential(w, lex.differential_dropped)),
                     ("hyphen-lexical", get(lex.hyphen_dropped_plural)),
-                    ("trema", rules.ao1990_drop_trema),
-                    ("diphthong-accent", rules.ao1990_drop_diphthong_accent),
-                    ("hiatus-accent", rules.ao1990_drop_hiatus_accent),
-                    ("gu-qu-accent", rules.ao1990_drop_gu_qu_acute),
+                    ("trema", trema.ao1990_drop_trema),
+                    ("diphthong-accent", ao1990_accents.ao1990_drop_diphthong_accent),
+                    ("hiatus-accent", ao1990_accents.ao1990_drop_hiatus_accent),
+                    ("gu-qu-accent", ao1990_accents.ao1990_drop_gu_qu_acute),
                 ],
                 table=lex.ao_br_old2new_plural,
                 table_feature=ao_plural_row(lex.ao_br_old2new_plural),
@@ -650,16 +653,16 @@ class OrthographyConverter:
 
         # -- AO1990 PT <-> AO1990 BR (lateral divergence) --------------------
         ptbr = _Edge(
-            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_br),
-                         ("ptbr-divergence", rules.regist_to_br)],
+            _Pass(steps=[("nasal-vowel", nasal.nasal_vowel_to_br),
+                         ("ptbr-divergence", nasal.regist_to_br)],
                   table=lex.divergence_pt2br, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_pt2br), verb_feature=lambda _w, _form: "ptbr-divergence",
                   noun_forms=lex.equipe_pt2br, noun_before=lex.equipe_before),
             # a VOLP dual form with the c or p (óptimo, colectivo) drops it where the
             # European norm does not say it (Base IV 1.º b), as from pt_1973
-            _Pass(steps=[("nasal-vowel", rules.nasal_vowel_to_pt),
-                         ("silent-cp", lambda w: rules.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset)),
-                         ("ptbr-divergence", rules.regist_to_pt)],
+            _Pass(steps=[("nasal-vowel", nasal.nasal_vowel_to_pt),
+                         ("silent-cp", lambda w: silent_cp.drop_silent_cp(w, lex.ao_pt_old2new, lex.wordset)),
+                         ("ptbr-divergence", nasal.regist_to_pt)],
                   table=lex.divergence_br2pt, table_feature=ptbr_divergence, plurals=True,
                   verbs=ar_forms(lex.divergence_br2pt), verb_feature=lambda _w, _form: "ptbr-divergence",
                   noun_forms=lex.equipe_br2pt, noun_before=lex.equipe_before),

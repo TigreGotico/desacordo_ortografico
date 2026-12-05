@@ -17,7 +17,8 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
-from .rules import _WORD_RE, words as _words
+from .rules.tokens import _WORD_RE
+from .rules.tokens import words as _words
 
 
 @dataclass

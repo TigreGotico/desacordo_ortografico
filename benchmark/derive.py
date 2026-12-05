@@ -18,8 +18,8 @@ import json
 import os
 import re
 
-from desacordo_ortografico import rules
 from desacordo_ortografico.lexicon import get_lexicon
+from desacordo_ortografico.rules import months, nasal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _TOK = re.compile(r"[0-9A-Za-zÀ-ɏ]+(?:[-'][0-9A-Za-zÀ-ɏ]+)*")
@@ -116,7 +116,7 @@ def _covered(word, M):
         return False                                 # no mapped PT-line form
     if w in lex.ao_br_new2old or w in M.voiced_u:     # varies in the Brazilian line
         br_form = lex.dual_pt2br.get(w) or lex.divergence_pt2br.get(w) \
-            or rules.nasal_vowel_to_br(w)
+            or nasal.nasal_vowel_to_br(w)
         if br_form not in M.br and w not in M.br:
             return False                             # trema/diphthong form not mapped
     return True
@@ -148,7 +148,7 @@ def derive(sentence, M):
         repl = M.lex.dual_pt2br.get(low) or M.lex.divergence_pt2br.get(low)
         if repl:
             return _case(repl, w)
-        return _case(rules.nasal_vowel_to_br(low), w)
+        return _case(nasal.nasal_vowel_to_br(low), w)
 
     ao_br = _TOK.sub(to_br, sentence)
 
@@ -163,11 +163,11 @@ def derive(sentence, M):
     br_1971 = _TOK.sub(to_br71, ao_br)
 
     # month/season casing (text level): pre-AO1990 capitalises months
-    pt_1973 = rules.recase_months(pt_1973, "pt")
-    etymological = rules.recase_months(etymological, "")
-    ao1990_pt = rules.recase_months(sentence, "ao1990")
-    ao_br = rules.recase_months(ao_br, "ao1990")
-    br_1971 = rules.recase_months(br_1971, "br")   # Brazil lowercased months in 1943
+    pt_1973 = months.recase_months(pt_1973, "pt")
+    etymological = months.recase_months(etymological, "")
+    ao1990_pt = months.recase_months(sentence, "ao1990")
+    ao_br = months.recase_months(ao_br, "ao1990")
+    br_1971 = months.recase_months(br_1971, "br")   # Brazil lowercased months in 1943
 
     cells = {"etymological": etymological, "pt_1973": pt_1973, "ao1990-pt": ao1990_pt,
              "br_1971": br_1971, "ao1990-br": ao_br}

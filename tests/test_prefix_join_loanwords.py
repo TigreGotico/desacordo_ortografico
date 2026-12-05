@@ -10,7 +10,8 @@ co-op, multi-user or auto-update, so those still join.
 """
 import pytest
 
-from desacordo_ortografico import convert, rules
+from desacordo_ortografico import convert
+from desacordo_ortografico.rules import tokens
 
 
 @pytest.mark.parametrize("word", ["co-worker", "co-working", "mini-show", "mini-system"])
@@ -34,8 +35,8 @@ def test_the_english_plural_of_a_volp_loanword_keeps_the_hyphen(text, source, ta
 
 
 def test_the_plural_rule_of_the_other_tables_stays_portuguese():
-    # only the loanword rows give an English plural; rules.lookup_with_plural keeps the
+    # only the loanword rows give an English plural; tokens.lookup_with_plural keeps the
     # Portuguese plurals (aspetos from aspeto) and finds no -s plural of a final consonant
     table = {"mini-system": "mini-system", "aspeto": "aspeto"}
-    assert rules.lookup_with_plural("aspetos", table) == "aspetos"
-    assert rules.lookup_with_plural("mini-systems", table) is None
+    assert tokens.lookup_with_plural("aspetos", table) == "aspetos"
+    assert tokens.lookup_with_plural("mini-systems", table) is None

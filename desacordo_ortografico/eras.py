@@ -120,10 +120,6 @@ for _a, _b, _name in EDGES:
     _ADJ[_b].append((_a, _name, False))
 
 
-def neighbours(norm_id: str) -> List[Tuple[str, str, bool]]:
-    return _ADJ[norm_id]
-
-
 def find_path(src: "str | Norm", dst: "str | Norm") -> List[Tuple[str, str, bool]]:
     """Breadth-first path from ``src`` to ``dst``.
 

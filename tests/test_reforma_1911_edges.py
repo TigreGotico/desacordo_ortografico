@@ -3,7 +3,7 @@
 Each sentence comes from Eça de Queirós, Contos (Porto, Chardron, 1913), printed in the
 spelling of the Formulário Ortográfico of 1911 (Project Gutenberg #31347). Each expected
 form comes from the clause on its row: the Acordo Ortográfico of 1945 for pt_1945 and the
-Formulário Ortográfico of 1943 for br_1943. rules.py quotes the clauses in full.
+Formulário Ortográfico of 1943 for br_1943. rules/edges_1911.py quotes the clauses in full.
 """
 import json
 import time
@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 
 import desacordo_ortografico
-from desacordo_ortografico import convert, rules
+from desacordo_ortografico import convert
+from desacordo_ortografico.rules import edges_1911
 
 _TABLE = Path(desacordo_ortografico.__file__).parent / "data" / "spelling.json"
 
@@ -124,7 +125,7 @@ def test_1945_drops_the_differential_circumflex(old, new):
 def test_1945_keeps_the_circumflex_whatever_the_word_set(word):
     # Base XXI keeps the hiatus ee and Base XXII keeps pôde and pêlo, even when the bare
     # letters spell a word
-    assert rules.drop_differential_1945(word, lambda w: True) == word
+    assert edges_1911.drop_differential_1945(word, lambda w: True) == word
 
 
 @pytest.mark.parametrize("old,new", [
