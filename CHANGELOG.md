@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.9.4a1...1.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: simplify the code [\#228](https://github.com/TigreGotico/desacordo_ortografico/pull/228) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.4a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.9.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.9.3a1...0.9.4a1)
@@ -738,10 +746,6 @@
 ## [0.3.14a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.14a1) (2026-11-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.13a1...0.3.14a1)
-
-**Merged pull requests:**
-
-- fix: keep the éi/ói accent outside paroxytones [\#57](https://github.com/TigreGotico/desacordo_ortografico/pull/57) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.13a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.13a1) (2026-11-17)
 
