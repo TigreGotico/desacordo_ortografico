@@ -241,6 +241,17 @@ def test_full_stop_with_no_space_keeps_portuguese_output(text, expected):
     assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
+# issue 226 row 3: the function words of two parts do not add up
+@pytest.mark.parametrize("text,expected", [
+    ("O director in.Breaking news tonight about stuff happening.",
+     "O diretor in.Breaking news tonight about stuff happening."),
+    ("fim.Depois o director.", "fim.Depois o diretor."),
+    ("etc.O director", "etc.O diretor"),
+])
+def test_glued_parts_decide_alone(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
 # issue 222 row 2: one function word and one spelling that no Portuguese word holds
 @pytest.mark.parametrize("text", [
     "El director llegó tarde.",

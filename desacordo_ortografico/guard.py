@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from itertools import islice
 from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
@@ -44,42 +45,81 @@ def _marked(words: List[str]) -> set:
     return {w.lower() for i, w in enumerate(words) if i == 0 or w[0].islower()}
 
 
-def _match(marker: dict, text_low: str, tokens: set, marked: set) -> bool:
-    mtype = marker.get("type", "word")
+# a part of at most this many words counts a function word that is also a token marker twice
+SHORT_PART = 3
+# a part of at most this many words lets a token marker on a word outside the list add 1
+MARKER_PART = 5
+# a language without portuguese_counter flags a text only when its markers read this many words
+SISTER_WORDS = 2
+
+
+def _counter_hits(words: List[str], tokens: set, portuguese: int, own: frozenset, threshold: int,
+                  rx) -> List[str]:
+    """The evidence of a language with ``portuguese_counter`` in a sentence part (``tokens``
+    holds its words in lowercase): its words, and one word that its token markers read. The
+    score is the count of hits minus ``portuguese``, the count of Portuguese function words.
+    A marker counts only in a short part and when the words alone are 1 short of the
+    threshold."""
+    hits = sorted(tokens & own)
+    if len(hits) - portuguese == threshold - 1 and len(words) <= MARKER_PART:
+        short = len(words) <= SHORT_PART
+        hits += sorted(w for w in _marked(words) if rx.search(w) and (short or w not in own))[:1]
+    return hits
+
+
+def _marker_reads(marker: dict, text_low: str, readable: List[str]) -> set:
+    """Up to :data:`SISTER_WORDS` indices of the words in ``readable`` that a Mirandese,
+    Galician or Barranquenho marker matches."""
     pat = marker["pattern"]
-    if mtype == "word":
-        return pat.lower() in tokens
-    if mtype == "token":
-        return any(re.search(pat, w) for w in marked)
-    if mtype in ("substr", "char"):
-        return pat.lower() in text_low
-    if mtype == "regex":
-        return re.search(pat, text_low) is not None
-    return False  # pragma: no cover - unknown type
+    kind = marker.get("type", "word")
+    if kind == "regex":
+        if not re.search(pat, text_low):
+            return set()
+        # a regex marker reads the space around a word (the article "l ")
+        found = (i for i, w in enumerate(readable) if re.search(pat, f" {w} "))
+    else:
+        pat = pat.lower()
+        if pat not in text_low:
+            return set()
+        found = (i for i, w in enumerate(readable) if w == pat or kind != "word" and pat in w)
+    return set(islice(found, SISTER_WORDS))
 
 
 def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotPortuguese]:
     """Return a :class:`NotPortuguese` flag if ``text`` is a recognised sister variety.
 
     The best-scoring language that clears its threshold wins; ``None`` means the text is
-    (or is most consistent with) Portuguese.
+    (or is most consistent with) Portuguese. English and Spanish score as in
+    :func:`portuguese_spans`, with the whole text as one part. A marker of the other
+    languages reads only a word in lowercase or the first word, and these languages need
+    :data:`SISTER_WORDS` words that their markers read.
     """
     lex = lexicon or get_lexicon()
     text = unicodedata.normalize("NFC", text)
     text_low = text.lower()
     words = _words(text)
     tokens = {w.lower() for w in words}
-    marked = _marked(words)
+    readable = [w.lower() for i, w in enumerate(words) if i == 0 or w[0].islower()]
     portuguese = len(tokens & lex.portuguese_function_words)
 
-    best: Optional[NotPortuguese] = None
+    scores = [(key, len(hits) - portuguese, hits)
+              for key, own, threshold, rx in lex.portuguese_counters[0]
+              for hits in [_counter_hits(words, tokens, portuguese, own, threshold, rx)]]
     for key, spec in lex.sister_markers.items():
-        hits = sorted(tokens & spec["words"])
-        score = len(hits) - portuguese if spec.get("portuguese_counter") else len(hits)
+        if spec.get("portuguese_counter"):
+            continue
+        score, hits, where = 0, [], set()
         for marker in spec.get("markers", ()):
-            if _match(marker, text_low, tokens, marked):
+            found = _marker_reads(marker, text_low, readable)
+            if found:
                 score += marker.get("weight", 1)
                 hits.append(marker.get("note") or marker["pattern"])
+                where |= found
+        scores.append((key, score if len(where) >= SISTER_WORDS else 0, hits))
+
+    best: Optional[NotPortuguese] = None
+    for key, score, hits in scores:
+        spec = lex.sister_markers[key]
         threshold = spec.get("threshold", 3)
         if score >= threshold:
             # confidence grows past the threshold, capped at 0.99
@@ -96,11 +136,6 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
     return best
 
 
-# a part of at most this many words counts a function word that is also a token marker twice
-SHORT_PART = 3
-# a part of at most this many words lets a token marker on a word outside the list add 1
-MARKER_PART = 5
-
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
 # ".", "!" or "?" with no space, after two letters and before a capital letter
 _GLUED_END = re.compile(r"(?<=[^\W\d_]{2}[.!?])(?=[A-ZÀ-ÖØ-Þ])")
@@ -108,16 +143,6 @@ _GLUED_END = re.compile(r"(?<=[^\W\d_]{2}[.!?])(?=[A-ZÀ-ÖØ-Þ])")
 # (starts with "/", "./" or "~/", or holds two slashes), or holds name.ext or a.b()
 _CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
                    r"|\S*[^\W\d_]\.(?:[A-Za-z]{1,4}(?!\w)|\w+\())\S*")
-
-
-def _marks(words: List[str], own: frozenset, rx) -> bool:
-    """Whether a token marker reads a word in a part short enough to count markers."""
-    if len(words) > MARKER_PART:
-        return False
-    marked = _marked(words)
-    if len(words) > SHORT_PART:
-        marked -= own
-    return any(map(rx.search, marked))
 
 
 def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:
@@ -134,7 +159,8 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
     token (The Lord of the Rings). When the tokens outside
     the runs hold no foreign evidence, only the runs stay as written; else the sentence
     decides as a whole. A full stop with no space before a capital letter ends a sentence
-    only when a part it makes is flagged, so Sr.Silva and ficheiro.Txt stay whole.
+    only when a part it makes is flagged, so Sr.Silva and ficheiro.Txt stay whole. When no
+    part is flagged, the whole sentence converts.
     Adjacent convertible chunks are joined, so a Portuguese text with no code span gives
     one pair.
     """
@@ -145,12 +171,8 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
         words = _words(sentence)
         tokens = {w.lower() for w in words}
         portuguese = len(tokens & lex.portuguese_function_words)
-        for own, threshold, rx in counted:
-            score = len(tokens & own) - portuguese
-            # the token markers of a language add at most 1
-            if score >= threshold or score == threshold - 1 and _marks(words, own, rx):
-                return True
-        return False
+        return any(len(_counter_hits(words, tokens, portuguese, own, threshold, rx)) - portuguese
+                   >= threshold for _, own, threshold, rx in counted)
 
     def runs(sentence: str) -> List[Tuple[int, int]]:
         """Character ranges of the foreign runs; none when the rest holds foreign evidence."""
@@ -189,8 +211,8 @@ def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple
         sentence = text[last:stop]
         parts = _GLUED_END.split(sentence)
         flags = [foreign(part) for part in parts]
-        if len(parts) > 1 and not any(flags):
-            parts, flags = [sentence], [foreign(sentence)]
+        if not any(flags):
+            parts, flags = [sentence], [False]
         for sentence, flagged in zip(parts, flags):
             keep = runs(sentence)
             if flagged and not keep:
