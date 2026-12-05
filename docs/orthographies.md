@@ -162,13 +162,13 @@ These languages are **not** Portuguese orthographies. `detect()` flags them (`No
 - **Barranquenho**, a Portuguese-Spanish contact variety of Barrancos, recognized and protected as intangible cultural heritage by **Lei 97/2021** (not co-official). Its orthography (Univ. de Évora and CM Barrancos, June 2025) is a **draft in public consultation**, not a legally adopted norm, so it is flag-only. Markers: the aspiration grapheme `h` (`maih, ehtá`), betacism (`bê, labá`), and dropped infinitive `-r`. To translate European Portuguese to Barranquenho, use [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
 - **English** (`en`) and **Spanish** (`es`). The guard counts the function words of the language in the sentence (the, of, with; el, los, del, y) and subtracts the count of Portuguese function words (não, é, com, um, da). A net count of 2 or more flags the sentence. The lists are in `data/sister_markers.json`. A word that is also common in Portuguese (a, no, de, que, se, para, como) is in no list.
 
-`convert()` also keeps each code span as written: text inside backticks, and a token that holds `/`, `_`, `://`, or a dot between two letters (`https://exemplo.pt/director/actual`, `acto_director.py`, `director.actual()`). The rest of the sentence converts.
+`convert()` also keeps each code span as written: text inside backticks, and a token that holds `://` or `_`, starts with `www.`, is a path (starts with `/`, `./` or `~/`, or holds two slashes), or holds `name.ext` or `a.b()` (`https://exemplo.pt/director/actual`, `acto_director.py`, `director.actual()`). One slash between two words is not code: `acção/reacção` gives `ação/reação`. The rest of the sentence converts.
 
 Limits:
 
 - An input with less than two foreign function words is Portuguese. A short input such as "director actual" or "El director" converts.
 - A Portuguese sentence that quotes an English or Spanish title with two or more function words and few Portuguese function words stays as written.
-- A Portuguese token with a slash (`acção/reacção`) is a code span and stays as written.
+- A Portuguese token with two slashes (`acção/reacção/inacção`) or a dot before one to four letters (`p.ex.`) is a code span and stays as written.
 - `detect()` reads the whole text. `convert()` reads each sentence.
 - A Spanish sentence with `ñ` or `ll` can score the same as Galician. Then `detect()` reports Galician.
 

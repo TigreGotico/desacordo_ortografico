@@ -143,3 +143,43 @@ def test_detect_flags_foreign_text(text, lang):
 @pytest.mark.parametrize("text,_expected", PORTUGUESE)
 def test_detect_keeps_portuguese(text, _expected):
     assert not isinstance(detect(text), NotPortuguese)
+
+
+# one slash between words, an e-mail address, a date and a fraction convert as before
+SLASHES = [
+    ("acção/reacção", "ação/reação"),
+    ("director/directora", "diretor/diretora"),
+    ("e/ou", "e/ou"),
+    ("sim/não", "sim/não"),
+    ("o/a director/a", "o/a diretor/a"),
+    ("escreva a joao@exemplo.pt hoje", "escreva a joao@exemplo.pt hoje"),
+    ("em 12/05/1998", "em 12/05/1998"),
+    ("1/2 do director", "1/2 do diretor"),
+]
+
+
+@pytest.mark.parametrize("text,expected", SLASHES)
+def test_slash_is_not_code(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
+def _tags(text, **tagged):
+    return [(w, tagged.get(w.lower(), "X")) for w in text.replace(".", " .").split()]
+
+
+def test_each_sentence_gets_its_own_tags():
+    first, english, last = ("Estudou historia ontem.", "The actual director stayed at home.",
+                            "Estudou pratica ontem.")
+    text = f"{first} {english} {last}"
+    alone = [convert(s, "etymological", "pt_1973", pos_tags=_tags(s, historia="NOUN", pratica="NOUN"))
+             for s in (first, last)]
+    assert alone == ["Estudou história ontem.", "Estudou prática ontem."]
+    tags = _tags(text, historia="NOUN", pratica="NOUN")
+    assert convert(text, "etymological", "pt_1973", pos_tags=tags) == f"{alone[0]} {english} {alone[1]}"
+
+
+def test_tags_around_a_code_span():
+    text = "Estudou a `acto.py` e depois pratica ontem."
+    tags = _tags(text, pratica="NOUN")
+    assert convert(text, "etymological", "pt_1973", pos_tags=tags) == (
+        "Estudou a `acto.py` e depois prática ontem.")

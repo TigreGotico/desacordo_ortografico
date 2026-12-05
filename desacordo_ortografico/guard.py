@@ -88,8 +88,10 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
 
 
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
-# a backtick span, or a token with "/", "_", "://" or a dot between two letters
-_CODE = re.compile(r"`[^`]*`|\S*(?:[/_]|[^\W\d_]\.[^\W\d_])\S*")
+# a backtick span, or a token that holds "://" or "_", starts with "www.", is a path
+# (starts with "/", "./" or "~/", or holds two slashes), or holds name.ext or a.b()
+_CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
+                   r"|\S*[^\W\d_]\.(?:[A-Za-z]{1,4}(?!\w)|\w+\())\S*")
 
 
 def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:

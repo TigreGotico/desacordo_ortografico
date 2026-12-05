@@ -25,6 +25,7 @@ via ``lossless`` and ``warnings`` instead of silently guessing.
 from __future__ import annotations
 
 import unicodedata
+from itertools import islice
 from dataclasses import dataclass, field
 from typing import Callable, Collection, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
@@ -174,11 +175,15 @@ class OrthographyConverter:
         if len(spans) == 1 and spans[0][1]:
             return self._convert(text, source, target, variant, features, pos_tags)
         result = self._convert("", source, target, variant, features, pos_tags)
+        # align the tags to the words of the whole text once, then give each chunk its own
+        tags = iter(rules.align_tags(rules.words(text), pos_tags or []))
         for chunk, portuguese in spans:
+            words = rules.words(chunk)
+            own = [(w, t) for w, t in zip(words, islice(tags, len(words))) if t is not None]
             if not portuguese:
                 result.text += chunk
                 continue
-            part = self._convert(chunk, source, target, variant, features, pos_tags)
+            part = self._convert(chunk, source, target, variant, features, own)
             result.text += part.text
             result.lossless &= part.lossless
             result.warnings += part.warnings
