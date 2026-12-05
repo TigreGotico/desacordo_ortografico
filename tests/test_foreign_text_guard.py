@@ -275,6 +275,23 @@ def test_one_loanword_keeps_the_sentence_converting(text, expected):
     assert convert(text, "pt_1945", "ao1990-pt") == expected
 
 
+# issue 222 row 1: a foreign title in a Portuguese sentence stays, the rest converts
+TITLES = [
+    ("O director viu The Lord of the Rings ontem.", "O diretor viu The Lord of the Rings ontem."),
+    ("A colecção inclui El Laberinto del Fauno.", "A coleção inclui El Laberinto del Fauno."),
+    ("O director adorou Pirates of the Caribbean.", "O diretor adorou Pirates of the Caribbean."),
+    ("O actor leu Harry Potter and the Chamber of Secrets.",
+     "O ator leu Harry Potter and the Chamber of Secrets."),
+    ("O director viu The Lord of the Rings e o actor também.",
+     "O diretor viu The Lord of the Rings e o ator também."),
+]
+
+
+@pytest.mark.parametrize("text,expected", TITLES)
+def test_foreign_title_inside_portuguese_sentence(text, expected):
+    assert convert(text, "pt_1945", "ao1990-pt") == expected
+
+
 @pytest.mark.parametrize("word, expected", [("acção", "ação"), ("óptimo", "ótimo")])
 def test_one_decomposed_word_converts(word, expected):
     assert convert(unicodedata.normalize("NFD", word), "pt_1945", "ao1990-pt") == expected
