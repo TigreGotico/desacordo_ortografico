@@ -228,8 +228,20 @@ class Lexicon:
         return _load("volp_ao1990_br.json")
 
     @cached_property
+    def _sister_data(self) -> dict:
+        data = _load("sister_markers.json")
+        for spec in data["languages"].values():
+            spec["words"] = frozenset(spec.get("words", ()))
+        data["portuguese_function_words"] = frozenset(data["portuguese_function_words"])
+        return data
+
+    @cached_property
     def sister_markers(self) -> dict:
-        return _load("sister_markers.json")["languages"]
+        return self._sister_data["languages"]
+
+    @cached_property
+    def portuguese_function_words(self) -> FrozenSet[str]:
+        return self._sister_data["portuguese_function_words"]
 
     # ------------------------------------------------------------ tugalex
     @cached_property

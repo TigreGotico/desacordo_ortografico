@@ -4,8 +4,11 @@
     "Mirandese: Convencao Ortografica da Lingua Mirandesa (1999); Lei n. 7/99 de 29-1-1999",
     "Galician: Normas ortograficas e morfoloxicas do idioma galego (RAG/ILG, 1982/2003); AGAL reintegrationist norm",
     "https://pt.wikipedia.org/wiki/L%C3%ADngua_mirandesa",
-    "https://en.wikipedia.org/wiki/Reintegrationism"
+    "https://en.wikipedia.org/wiki/Reintegrationism",
+    "English, Spanish and Portuguese function words: written for this package from common knowledge of each grammar (articles, prepositions, conjunctions, pronouns, auxiliaries), not copied from a stop-word list. A word that is also a common Portuguese word (a, as, do, no, me, for, este, donde) is not in the English or Spanish list."
   ],
+  "_portuguese_function_words_about": "A language with portuguese_counter scores the number of its words in the text minus the number of these Portuguese words. A word that is also common in English or Spanish (a, o, no, de, que, se, para, como) is not in the list.",
+  "portuguese_function_words": ["os", "um", "uma", "uns", "umas", "da", "dos", "das", "ao", "aos", "à", "às", "não", "em", "é", "com", "na", "nas", "nos", "num", "numa", "pelo", "pela", "pelos", "pelas", "são", "mas", "ou", "eu", "ele", "ela", "eles", "elas", "você", "isso", "isto", "está", "estão", "foi", "muito", "há", "já", "até", "onde", "porque", "seu", "sua", "lhe", "também"],
   "languages": {
     "mwl": {
       "name": "Mirandese",
@@ -69,6 +72,24 @@
         {"pattern": "moito", "type": "word", "weight": 1, "note": "Galician 'moito' (= PT 'muito'); weak on its own"},
         {"pattern": "xente", "type": "word", "weight": 2, "note": "RAG x for /ʃ/ (= 'gente')"}
       ]
+    },
+    "en": {
+      "name": "English",
+      "name_pt": "inglês",
+      "iso639_3": "eng",
+      "convertible": false,
+      "threshold": 2,
+      "portuguese_counter": true,
+      "words": ["the", "of", "and", "is", "was", "were", "be", "been", "to", "in", "on", "at", "by", "with", "from", "this", "that", "these", "those", "it", "its", "he", "she", "they", "we", "you", "his", "her", "their", "our", "my", "your", "have", "has", "had", "will", "would", "can", "could", "should", "not", "an", "or", "which", "who", "what", "there", "here", "than", "then", "but", "if", "when", "into", "about", "also"]
+    },
+    "es": {
+      "name": "Spanish",
+      "name_pt": "espanhol",
+      "iso639_3": "spa",
+      "convertible": false,
+      "threshold": 2,
+      "portuguese_counter": true,
+      "words": ["el", "los", "las", "del", "la", "y", "es", "una", "unos", "unas", "con", "pero", "muy", "su", "sus", "hay", "también", "cuando", "ella", "ellos", "ellas", "usted", "ustedes", "nosotros", "fue", "fueron", "son", "están", "hasta", "según", "sin", "aunque", "mientras", "así", "pues", "qué", "cómo"]
     }
   }
 }

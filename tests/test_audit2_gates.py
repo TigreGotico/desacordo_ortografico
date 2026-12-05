@@ -53,7 +53,6 @@ def test_enclitic_forms(word, expected):
     assert convert(word, "pt_1945", "ao1990-pt") == expected
 
 
-@gate(177, "foreign text rewritten")
 @pytest.mark.parametrize("text", ["The actual director of the factory", "El director actual de la sección"])
 def test_foreign_text_unchanged(text):
     assert convert(text, "pt_1945", "ao1990-pt") == text

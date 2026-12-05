@@ -114,7 +114,7 @@ The first word of a sentence, a word in capitals and a text with no lowercase wo
 
 ## Sister languages
 
-Mirandese, Galician and Barranquenho look like Portuguese but are not. `detect()` flags them and does not convert them. To translate European Portuguese into Mirandese or Barranquenho, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese) or [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
+Mirandese, Galician and Barranquenho look like Portuguese but are not. `detect()` flags them, and so English and Spanish text. `convert()` keeps an English or Spanish sentence and each code span as written, see [sister varieties](orthographies.md#sister-varieties-detected-never-converted). To translate European Portuguese into Mirandese or Barranquenho, use [pt2mirandese](https://github.com/TigreGotico/pt2mirandese) or [pt2barranquenho](https://github.com/TigreGotico/pt2barranquenho).
 
 ```python
 >>> from desacordo_ortografico import detect

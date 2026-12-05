@@ -213,9 +213,8 @@ def test_cote_d_azur_stays():
     assert convert("Passou férias na Côte d'Azur.", "br_1943", "pt_1945") == "Passou férias na Côte d'Azur."
 
 
-@pytest.mark.xfail(raises=AssertionError, strict=True, reason=(
-    "the initial sc rule reads the word families of 1911 Base XI, and some English words "
-    "share their letters"))
+# the initial sc rule reads the word families of 1911 Base XI; the sister-language guard
+# keeps an English sentence with the same letters as written
 def test_english_sc_words_stay():
     text = "the scientific method and a sceptical scenario"
     assert convert(text, "reforma_1911", "pt_1945") == text

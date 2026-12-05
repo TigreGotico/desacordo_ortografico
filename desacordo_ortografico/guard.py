@@ -1,18 +1,20 @@
 """Sister-language guard.
 
-Some languages and recognised varieties of the Iberian world look like Portuguese at
-the orthographic level but are *not* Portuguese — Mirandese (a separate Astur-Leonese
-language), Galician (especially in its reintegrationist spelling), and Barranquenho (a
-Portuguese-Spanish contact variety). Converting them as if they were Portuguese would
-mangle them, so the detector calls this guard first and, on a hit, reports a
-:class:`NotPortuguese` flag instead of an orthography.
+Some languages and recognised varieties look like Portuguese at the orthographic level
+but are *not* Portuguese — Mirandese (a separate Astur-Leonese language), Galician
+(especially in its reintegrationist spelling), Barranquenho (a Portuguese-Spanish contact
+variety), and English and Spanish text that holds words with the old c and p (actual,
+director). Converting them as if they were Portuguese would mangle them, so the detector
+calls this guard first and, on a hit, reports a :class:`NotPortuguese` flag instead of an
+orthography. The converter reads each sentence with the English and Spanish word lists
+only, and leaves a flagged sentence and each code span as written.
 """
 from __future__ import annotations
 
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from .lexicon import Lexicon, get_lexicon
 from .rules import words as _words
@@ -59,12 +61,13 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
     text = unicodedata.normalize("NFC", text)
     text_low = text.lower()
     tokens = {w.lower() for w in _words(text)}
+    portuguese = len(tokens & lex.portuguese_function_words)
 
     best: Optional[NotPortuguese] = None
     for key, spec in lex.sister_markers.items():
-        score = 0
-        hits: List[str] = []
-        for marker in spec["markers"]:
+        hits = sorted(tokens & spec["words"])
+        score = len(hits) - portuguese if spec.get("portuguese_counter") else len(hits)
+        for marker in spec.get("markers", ()):
             if _match(marker, text_low, tokens):
                 score += marker.get("weight", 1)
                 hits.append(marker.get("note") or marker["pattern"])
@@ -82,3 +85,47 @@ def detect_sister(text: str, lexicon: Optional[Lexicon] = None) -> Optional[NotP
                     status=spec.get("status", ""),
                 )
     return best
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+# a backtick span, or a token that holds "://" or "_", starts with "www.", is a path
+# (starts with "/", "./" or "~/", or holds two slashes), or holds name.ext or a.b()
+_CODE = re.compile(r"`[^`]*`|(?<!\S)(?:\S*://|www\.|[~.]?/|\S*_|\S*/\S*/"
+                   r"|\S*[^\W\d_]\.(?:[A-Za-z]{1,4}(?!\w)|\w+\())\S*")
+
+
+def portuguese_spans(text: str, lexicon: Optional[Lexicon] = None) -> List[Tuple[str, bool]]:
+    """Split ``text`` into ``(chunk, convert)`` pairs that join back to ``text``.
+
+    ``convert`` is false for a sentence that the English or the Spanish word list flags
+    (the languages with ``portuguese_counter``), and for a code span. The markers of the
+    other languages, which can fire on one name (Núñez), do not count here. Adjacent convertible chunks are joined,
+    so a Portuguese text with no code span gives one pair.
+    """
+    lex = lexicon or get_lexicon()
+    counted = [spec for spec in lex.sister_markers.values() if spec.get("portuguese_counter")]
+    spans: List[Tuple[str, bool]] = []
+    last = 0
+    for end in [*_SENTENCE_END.finditer(text), None]:
+        stop = len(text) if end is None else end.start()
+        sentence = text[last:stop]
+        tokens = {w.lower() for w in _words(sentence)}
+        portuguese = len(tokens & lex.portuguese_function_words)
+        if any(len(tokens & spec["words"]) - portuguese >= spec["threshold"] for spec in counted):
+            spans.append((sentence, False))
+        else:
+            pos = 0
+            for code in _CODE.finditer(sentence):
+                spans += [(sentence[pos:code.start()], True), (code.group(0), False)]
+                pos = code.end()
+            spans.append((sentence[pos:], True))
+        if end is not None:
+            spans.append((end.group(0), True))
+            last = end.end()
+    merged: List[Tuple[str, bool]] = []
+    for chunk, convert in spans:
+        if merged and convert and merged[-1][1]:
+            merged[-1] = (merged[-1][0] + chunk, True)
+        elif chunk:
+            merged.append((chunk, convert))
+    return merged or [(text, True)]
