@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.8a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.8a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.7a1...0.7.8a1)
+
+**Merged pull requests:**
+
+- feat: one-way vocabulary pairs [\#217](https://github.com/TigreGotico/desacordo_ortografico/pull/217) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: numeral chains, grouped digits and invariable plurals in convert\_vocabulary [\#216](https://github.com/TigreGotico/desacordo_ortografico/pull/216) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.7.7a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.7.7a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.7.6a1...0.7.7a1)
@@ -731,17 +740,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.7a1...0.3.8a1)
 
-**Merged pull requests:**
-
-- fix: join an unlisted prefix before r or s at br\_1971, as the 1943 Formulário does [\#50](https://github.com/TigreGotico/desacordo_ortografico/pull/50) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.3.7a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.7a1) (2026-11-16)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.6a1...0.3.7a1)
-
-**Merged pull requests:**
-
-- fix: keep the prefix hyphen of a listed loanword at AO1990 [\#49](https://github.com/TigreGotico/desacordo_ortografico/pull/49) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.6a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.6a1) (2026-11-16)
 
