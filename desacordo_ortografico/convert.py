@@ -630,6 +630,8 @@ class OrthographyConverter:
                 steps=[
                     ("differential", lambda w: ao1990_accents.drop_differential(w, lex.differential_dropped)),
                     ("hyphen-lexical", get(lex.hyphen_dropped_plural)),
+                    ("base-iv", lambda w: (tokens.lookup_with_ar_forms(w, lex.base_iv_drop_br, lex.wordset)
+                                           or tokens.lookup_with_plural(w, lex.base_iv_drop_br) or w)),
                     ("trema", trema.ao1990_drop_trema),
                     ("diphthong-accent", ao1990_accents.ao1990_drop_diphthong_accent),
                     ("hiatus-accent", ao1990_accents.ao1990_drop_hiatus_accent),
