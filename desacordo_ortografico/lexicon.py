@@ -348,7 +348,7 @@ class Lexicon:
         decided: Dict[str, str] = {}
         plurals: Dict[str, str] = {}
         for row in self._volp_br:
-            if row["rows"] != "*" or row["pair"] == "one reading":
+            if row["rows"] != "*" or row["pair"] == "one reading" or row["form"] in self._mute_cp:
                 continue
             token, form = row["token"], row["form"]
             if row["pair"] == "two words":
@@ -460,7 +460,7 @@ class Lexicon:
             if _one_more_consonant(row["token"], form) or (
                     rejected and _one_more_consonant(form, rejected.group(1).strip('.,;"').lower())):
                 held |= {form, _plural(form)}
-        return frozenset(held & self.ao_br_volp_listed)
+        return frozenset(held & self.ao_br_volp_listed) - self._mute_cp
 
     def _ao_new2old(self, old2new: Dict[str, str]) -> Dict[str, str]:
         """Invert an AO1990 word map. The bare form of a dropped differential accent
@@ -621,6 +621,28 @@ class Lexicon:
     @cached_property
     def base_iv_drop(self) -> Dict[str, str]:
         return {k.lower(): v.lower() for k, v in self._base_iv["drop"].items()}
+
+    @cached_property
+    def _mute_cp(self) -> FrozenSet[str]:
+        """The forms with the c/p of :attr:`base_iv_drop`, and their plurals."""
+        return frozenset(w for k in self.base_iv_drop for w in (k, _plural(k)) if w)
+
+    @cached_property
+    def base_iv_drop_br(self) -> Dict[str, str]:
+        """The mute c/p words of pt-BR: :attr:`base_iv_drop` and every VOLP word whose
+        only valid form lacks the consonant (efetivo, "no efectivo"; abstrato, "no
+        abstracto"), each with its regular plural, and the feminine of an adjective in -o (only where the
+        VOLP row of the masculine marks "adj."). The 1943
+        Formulário, IV, 16 writes no consonant that the speaker does not say. AO1990 Base IV
+        1º b names ação, acionar, afetivo, aflição, aflito, ato, coleção, coletivo, direção,
+        diretor, exato, objeção, adoção, adotar, batizar, Egito and ótimo. The other words
+        of the drop list of ``base_iv.json`` (afecto, excepto) are the curator's extension."""
+        volp = {old: new for old, new in self.ao_br_volp.items()
+                if _one_more_consonant(new, old) and old not in self.ao_br_volp_listed}
+        adjectives = {row[k] for row in self._volp_br if re.search(r"\badj\.", row["source"]) for k in ("token", "european")}
+        feminine = {old[:-1] + "a": new[:-1] + "a" for old, new in volp.items()
+                    if old.endswith("o") and new.endswith("o") and old in adjectives}
+        return {**feminine, **volp, **self.base_iv_drop}
 
     @cached_property
     def base_iv_drop_reverse(self) -> Dict[str, str]:

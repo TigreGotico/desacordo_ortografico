@@ -56,10 +56,10 @@ def test_every_edge_holds_a_name_the_volp_lists(text, source, expected):
 
 
 def test_a_name_may_keep_a_consonant_the_source_wrote():
-    """Guard. VOLP: afetivo adj. | afectivo adj. The 1911 form affectivo is no VOLP form,
-    so the name converts. An edge drops the c, and the dual gives it back: the source
+    """Guard. VOLP: afetuoso (ô) adj. | afectuoso (ô) adj. The 1911 form affectuoso is no VOLP
+    form, so the name converts. An edge drops the c, and the dual gives it back: the source
     wrote it, so the name gains no consonant."""
-    assert convert("o Affectivo Lda", "etymological", "ao1990-br") == "o Afectivo Lda"
+    assert convert("o Affectuoso Lda", "etymological", "ao1990-br") == "o Afectuoso Lda"
 
 
 def test_the_1911_accent_guess_holds_a_name_the_volp_lists():

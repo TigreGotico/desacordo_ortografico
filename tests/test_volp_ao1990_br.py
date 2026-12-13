@@ -26,7 +26,6 @@ SOURCES = ("br_1971", "ao1990-pt", "etymological")
 @pytest.mark.parametrize("bare, full", [
     ("fato", "facto"),  # VOLP: fato s.m. | facto s.m.
     ("setor", "sector"),  # VOLP: setor (ô) s.m. | sector (ô) s.m.
-    ("ótimo", "óptimo"),  # VOLP: ótimo adj. s.m. interj. | óptimo adj. s.m. interj.
     ("liquefação", "liquefacção"),  # VOLP: liquefação (u ou ü) s.f. | liquefacção (u ou ü) s.f.
 ])
 def test_a_volp_dual_keeps_the_written_form(source, bare, full):
@@ -192,7 +191,7 @@ def test_case_and_compounds_follow_the_volp():
     assert convert("O Setor é ÓTIMO.", "br_1971", "ao1990-br") == "O Setor é ÓTIMO."
     assert convert("O setor é ÓTIMO.", "br_1971", "ao1990-br") == "O setor é ÓTIMO."
     assert convert("o setor-chave", "br_1971", "ao1990-br") == "o setor-chave"
-    assert convert("O SECTOR É ÓPTIMO.", "etymological", "ao1990-br") == "O SECTOR É ÓPTIMO."
+    assert convert("O SECTOR É ÓPTIMO.", "etymological", "ao1990-br") == "O SECTOR É ÓTIMO."
 
 
 def test_the_volp_rule_is_the_volp_feature():
@@ -338,9 +337,10 @@ def _adds_the_consonant(bare, full):
 
 def test_a_listed_word_takes_its_row_form():
     """No derived form (a rejected form or a plural) overrides a row for every sentence."""
-    volp = get_lexicon().ao_br_volp
+    lex = get_lexicon()
+    volp = lex.ao_br_volp
     wrong = [row for row in ROWS if row["rows"] == "*" and row["pair"] == "one word"
-             and volp[row["token"]] != row["form"]]
+             and row["form"] not in lex._mute_cp and volp[row["token"]] != row["form"]]
     assert wrong == [], wrong
 
 
