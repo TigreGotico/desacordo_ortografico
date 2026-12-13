@@ -631,12 +631,18 @@ class Lexicon:
     def base_iv_drop_br(self) -> Dict[str, str]:
         """The mute c/p words of pt-BR: :attr:`base_iv_drop` and every VOLP word whose
         only valid form lacks the consonant (efetivo, "no efectivo"; abstrato, "no
-        abstracto"), each with its regular plural, and the feminine of an adjective in -o. The 1943 Formulário (16.ª) writes no
-        consonant that the speaker does not say."""
+        abstracto"), each with its regular plural, and the feminine of an adjective in -o (the old feminine
+        is a word of :attr:`wordset`, or the VOLP row marks the masculine "adj."). The 1943
+        Formulário, IV, 16 writes no consonant that the speaker does not say. AO1990 Base IV
+        1º b names ação, acionar, afetivo, aflição, aflito, ato, coleção, coletivo, direção,
+        diretor, exato, objeção, adoção, adotar, batizar, Egito and ótimo. The other words
+        of the drop list of ``base_iv.json`` (afecto, excepto) are the curator's extension."""
         volp = {old: new for old, new in self.ao_br_volp.items()
                 if _one_more_consonant(new, old) and old not in self.ao_br_volp_listed}
+        adjectives = {row[k] for row in self._volp_br if " adj" in row["source"] for k in ("token", "european")}
         feminine = {old[:-1] + "a": new[:-1] + "a" for old, new in volp.items()
-                    if old.endswith("o") and new.endswith("o") and self.is_listed(new[:-1] + "a")}
+                    if old.endswith("o") and new.endswith("o")
+                    and (old[:-1] + "a" in self.wordset or old in adjectives)}
         return {**feminine, **volp, **self.base_iv_drop}
 
     @cached_property
