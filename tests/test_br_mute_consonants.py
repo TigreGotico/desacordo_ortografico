@@ -45,4 +45,5 @@ def test_a_consonant_that_brazil_says_stays(word, features):
 def test_the_feminine_needs_a_word_or_an_adjective_row():
     table = get_lexicon().base_iv_drop_br
     assert "tecta" not in table and "adoçãa" not in table
+    assert "adjectivaçãa" not in table and "adjecçãa" not in table
     assert table["abstractiva"] == "abstrativa"
