@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.2.0a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.1.1a1...1.2.0a1)
+
+**Merged pull requests:**
+
+- feat: convert\_grammar moves clitics after the verb for pt-PT [\#234](https://github.com/TigreGotico/desacordo_ortografico/pull/234) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.1.1a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.1.0a1...1.1.1a1)
@@ -738,10 +746,6 @@
 ## [0.3.17a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.17a1) (2026-11-18)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.16a1...0.3.17a1)
-
-**Merged pull requests:**
-
-- fix: join paraquedas and paraquedista at AO1990 [\#80](https://github.com/TigreGotico/desacordo_ortografico/pull/80) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.16a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.16a1) (2026-11-17)
 
