@@ -145,6 +145,15 @@ The book names only some of these words and ends its lists with «etc.». The da
 'Ontem, vou deitar-me cedo.'
 ```
 
+The clitic *se* moves only before an infinitive on the list `se_infinitives` of the data file (*casar*, *lembrar*, *deitar*, *registrar*, *vestir*, *queixar* and other pronominal verbs). Otherwise *se* can be the conjunction, as in "Eu vou se puder.", where *puder* is a future subjunctive. Regular verbs have the same future subjunctive and infinitive, so only the list is safe. The other clitics are never conjunctions and move before any infinitive.
+
+```python
+>>> convert_grammar("Eu vou se puder.", "pt-BR", "pt-PT")
+'Eu vou se puder.'
+>>> convert_grammar("Eu vou se chegar a tempo.", "pt-BR", "pt-PT")
+'Eu vou se chegar a tempo.'
+```
+
 The rule does not change a gerund (*ia se escurecendo*), an auxiliary with a preposition (*precisa de se deitar*, *tem que me deitar*) or other auxiliaries (*começar a*, *acabar de*). A short list of nouns that end like an infinitive, such as *bar*, *lar* and *favor*, stays: *Ele vai nos bar* keeps *nos*.
 
 ### Sentence start

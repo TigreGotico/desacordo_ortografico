@@ -177,6 +177,7 @@ with open(os.path.join(os.path.dirname(__file__), "data", "grammar_clitic_placem
 
 _ATTRACTORS = frozenset(word for words in _CLITIC["attractors"].values() for word in words) - {"ou"}
 _NOT_INFINITIVES = frozenset(_CLITIC["not_infinitives"])
+_SE_INFINITIVES = frozenset(_CLITIC["se_infinitives"])
 _AUX_FORMS = [form for forms in _CLITIC["auxiliaries"].values() for form in forms]
 _INITIAL = _CLITIC["sentence_initial"]
 _PAUSE = re.compile(r"[.,;:?!—–()\"«»…\n]|\s-\s")
@@ -225,13 +226,18 @@ def _locution_enclisis(text: str) -> str:
     """Move a clitic from before the infinitive of a verbal locution to after it.
 
     ``deve se registrar`` gives ``deve registrar-se``. A word that calls for proclisis
-    in the same clause before the auxiliary keeps the clitic where it is.
+    in the same clause before the auxiliary keeps the clitic where it is. The clitic *se*
+    moves only before an infinitive on the list of pronominal verbs: after *vou se puder* the
+    *se* is the conjunction and *puder* is a future subjunctive, and the two forms of regular
+    verbs are the same.
     """
     slots = _slot_spans(text)
     pauses = [m.start() for m in _PAUSE.finditer(text) if not _in_slot(slots, m.start(), m.end())]
 
     def swap(match: re.Match) -> str:
         if _in_slot(slots, match.start(), match.end()) or match["inf"].lower() in _NOT_INFINITIVES:
+            return match.group(0)
+        if match["clitic"].lower() == "se" and match["inf"].lower() not in _SE_INFINITIVES:
             return match.group(0)
         if _attracts(*_clause_words_between(text, pauses, match.start(), match.end())):
             return match.group(0)

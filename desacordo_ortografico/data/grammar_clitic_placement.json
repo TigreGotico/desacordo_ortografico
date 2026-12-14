@@ -365,5 +365,40 @@
       "ríeis",
       "riam"
     ]
-  }
+  },
+  "se_infinitives": [
+    "acostumar",
+    "afastar",
+    "apaixonar",
+    "apresentar",
+    "aproximar",
+    "arrepender",
+    "atrasar",
+    "cansar",
+    "casar",
+    "chamar",
+    "conhecer",
+    "deitar",
+    "despedir",
+    "divertir",
+    "encontrar",
+    "enganar",
+    "esconder",
+    "esquecer",
+    "informar",
+    "inscrever",
+    "lembrar",
+    "levantar",
+    "machucar",
+    "mudar",
+    "preocupar",
+    "preparar",
+    "pôr",
+    "queixar",
+    "registar",
+    "registrar",
+    "sentar",
+    "sentir",
+    "vestir"
+  ]
 }
