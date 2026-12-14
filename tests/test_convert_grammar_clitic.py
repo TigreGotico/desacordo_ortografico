@@ -14,6 +14,9 @@ def to_pt(text):
         ("Você deve se registrar antes de sexta-feira.", "Você deve registrar-se antes de sexta-feira."),
         ("Você deve se registar antes de sexta-feira.", "Você deve registar-se antes de sexta-feira."),
         # one sentence per auxiliary
+        ("Ele vem se lembrar.", "Ele vem lembrar-se."),
+        ("Ele vai se casar com ela.", "Ele vai casar-se com ela."),
+        ("Ele vai se deitar e dormir.", "Ele vai deitar-se e dormir."),
         ("Eu posso me enganar.", "Eu posso enganar-me."),
         ("Ela quer te ver amanhã.", "Ela quer ver-te amanhã."),
         ("Ele vai se deitar cedo.", "Ele vai deitar-se cedo."),
@@ -74,6 +77,10 @@ def test_locution_enclisis(text, expected):
         "Ele vai se deitando.",
         "Eu tenho que me deitar.",
         # nouns that end like an infinitive
+        "Eu vou se encontrar tempo.",
+        "Vou se conhecer alguém lá.",
+        "Eu vou se sentir vontade.",
+        "Vou se encontrar alguém.",
         "Eu vou se puder.",
         "Eu vou se chegar a tempo.",
         "Ele vem se quiser.",
