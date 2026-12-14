@@ -145,7 +145,7 @@ The book names only some of these words and ends its lists with «etc.». The da
 'Ontem, vou deitar-me cedo.'
 ```
 
-The clitic *se* moves only before an infinitive on the list `se_infinitives` of the data file (*casar*, *lembrar*, *deitar*, *registrar*, *vestir*, *queixar* and other pronominal verbs). The word after the infinitive must also be the end of the clause, a preposition (*com*, *de*, *em*, *a*, *para* and so on), a short adverb (*cedo*, *já*, *hoje*, *aqui* and so on) or *e*, *ou*, *mas*, *que*, *quando* or *porque*. A bare object after the infinitive means that *se* is the conjunction. Otherwise *se* can be the conjunction, as in "Eu vou se puder.", where *puder* is a future subjunctive. Regular verbs have the same future subjunctive and infinitive, so only the list is safe. The other clitics are never conjunctions and move before any infinitive.
+The clitic *se* moves only before an infinitive on the list `se_infinitives` of the data file (*casar*, *lembrar*, *deitar*, *registrar*, *vestir*, *queixar* and other pronominal verbs). The word after the infinitive must also be the end of the clause, a preposition other than the bare *a* (*com*, *de*, *em*, *ao*, *para* and so on), because *a* can be the article of an object, a short adverb (*cedo*, *já*, *hoje*, *aqui* and so on) or *e*, *ou*, *mas*, *que*, *quando* or *porque*. A bare object after the infinitive means that *se* is the conjunction. Otherwise *se* can be the conjunction, as in "Eu vou se puder.", where *puder* is a future subjunctive. Regular verbs have the same future subjunctive and infinitive, so only the list is safe. The other clitics are never conjunctions and move before any infinitive.
 
 ```python
 >>> convert_grammar("Eu vou se puder.", "pt-BR", "pt-PT")
