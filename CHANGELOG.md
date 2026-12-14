@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.1.1a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.1.0a1...1.1.1a1)
+
+**Merged pull requests:**
+
+- fix: agree the adjective after a noun whose swap changes gender [\#233](https://github.com/TigreGotico/desacordo_ortografico/pull/233) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.1.0a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.0.1a1...1.1.0a1)
@@ -742,10 +750,6 @@
 ## [0.3.15a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.15a2) (2026-11-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.15a1...0.3.15a2)
-
-**Merged pull requests:**
-
-- test: modern text stays unchanged through convert\(\) [\#67](https://github.com/TigreGotico/desacordo_ortografico/pull/67) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.15a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.15a1) (2026-11-17)
 
