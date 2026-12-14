@@ -58,7 +58,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | [docs/orthographies.md](docs/orthographies.md) | The eight norms, their graph and the official source of each rule |
 | [docs/data.md](docs/data.md) | The JSON data files and the Hugging Face datasets |
 | [docs/vocabulary.md](docs/vocabulary.md) | `convert_vocabulary`: the pt-BR and pt-PT word and phrase swap and the words it never changes |
-| [docs/grammar.md](docs/grammar.md) | `convert_grammar`: the pt-BR to pt-PT swap of auxiliary *haver* for *ter* before a participle |
+| [docs/grammar.md](docs/grammar.md) | `convert_grammar`: the pt-BR to pt-PT swaps of auxiliary *haver* for *ter* before a participle and of *estar* + gerund for *estar a* + infinitive |
 | [docs/sources.md](docs/sources.md) | The saved official texts and the quote behind each conversion rule |
 | [docs/portal_benchmark.md](docs/portal_benchmark.md) | The scores of `convert()` on the ILTEC Portal word lists |
 

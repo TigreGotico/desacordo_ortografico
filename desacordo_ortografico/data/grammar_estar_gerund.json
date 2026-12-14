@@ -1,0 +1,47 @@
+{
+  "source": "Cunha & Cintra, Nova Gramática do Português Contemporâneo, p. 397 (aspect): «leio / estou lendo (ou estou a ler)»; «A perífrase de estar + gerúndio (ou infinitivo precedido da preposição a) ... estende-se a todos os modos e tempos do sistema verbal»; both forms exist and the book does not assign them to varieties. Santos, M. H. P. (2022), ELG 14, p. 21 fn 23, quoting Segura (2013: 136-137): the gerund construction «tem plena vitalidade nos dialetos do Alentejo, do Algarve, e também dos Açores e da Madeira», with occurrences also in northern Trás-os-Montes. Osório (2022), a book review (weak source): European Portuguese moved to a + infinitive, Brazilian keeps the gerund. The rule writes the standard European form. The quotations are as supplied by the owner and were not re-opened for this file.",
+  "estar_forms": [
+    "estar", "estares", "estarmos", "estardes", "estarem", "estando",
+    "estou", "estás", "está", "estamos", "estais", "estão",
+    "estava", "estavas", "estávamos", "estáveis", "estavam",
+    "estive", "estiveste", "esteve", "estivemos", "estivestes", "estiveram",
+    "estivera", "estiveras", "estivéramos", "estivéreis",
+    "estarei", "estarás", "estará", "estaremos", "estareis", "estarão",
+    "estaria", "estarias", "estaríamos", "estaríeis", "estariam",
+    "esteja", "estejas", "estejamos", "estejais", "estejam",
+    "estivesse", "estivesses", "estivéssemos", "estivésseis", "estivessem",
+    "estiver", "estiveres", "estivermos", "estiverdes", "estiverem",
+    "estai"
+  ],
+  "participle": "estado",
+  "perfect_auxiliaries": [
+    "tenho", "tens", "tem", "temos", "tendes", "têm",
+    "tinha", "tinhas", "tínhamos", "tínheis", "tinham",
+    "tive", "tiveste", "teve", "tivemos", "tivestes", "tiveram",
+    "tivera", "tiveras", "tivéramos", "tivéreis",
+    "tenha", "tenhas", "tenhamos", "tenhais", "tenham",
+    "tivesse", "tivesses", "tivéssemos", "tivésseis", "tivessem",
+    "tiver", "tiveres", "tivermos", "tiverdes", "tiverem",
+    "terei", "terás", "terá", "teremos", "tereis", "terão",
+    "teria", "terias", "teríamos", "teríeis", "teriam",
+    "ter", "tendo",
+    "hei", "hás", "há", "havemos", "haveis", "hão",
+    "havia", "havias", "havíamos", "havíeis", "haviam",
+    "houve", "houveste", "houvemos", "houvestes", "houveram",
+    "houvera", "houveras", "houvéramos", "houvéreis",
+    "haja", "hajas", "hajamos", "hajais", "hajam",
+    "houvesse", "houvesses", "houvéssemos", "houvésseis", "houvessem",
+    "houver", "houveres", "houvermos", "houverdes", "houverem",
+    "haverei", "haverás", "haverá", "haveremos", "havereis", "haverão",
+    "haveria", "haverias", "haveríamos", "haveríeis", "haveriam",
+    "haver", "havendo"
+  ],
+  "irregular_gerunds": {"pondo": "pôr"},
+  "compound_suffix": {"pondo": "por"},
+  "not_gerunds": [
+    "lindo", "findo",
+    "tremendo", "horrendo", "estupendo",
+    "brando", "blando", "nefando", "execrando", "venerando", "memorando",
+    "quando", "comando", "bando", "mando"
+  ]
+}
