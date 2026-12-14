@@ -48,11 +48,12 @@ _TO_MASCULINE = _DETERMINERS | _POSSESSIVES | _AGREEING
 _TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
 _CHANGING = {*_TO_MASCULINE, *_TO_MASCULINE.values()}
 _TOKEN = re.compile(r"\S+")
-# adjectives that follow a noun, as masculine singular forms; only these agree with a swapped noun
+# adjectives that follow a noun, as masculine singular forms; only these agree with a swapped noun.
+# A word with a form that is also a finite verb form (limpo, leva) is not listed.
 _ADJECTIVES_O = frozenset("""
     novo velho antigo moderno quebrado danificado aberto fechado ligado desligado pronto
-    pequeno bonito feio caro barato limpo sujo rápido lento claro escuro largo estreito
-    branco preto cheio vazio curto comprido grosso fino pesado leve cansado ocupado
+    pequeno bonito feio caro rápido claro escuro branco preto cheio comprido grosso
+    pesado cansado ocupado
     """.split())
 # adjectives with a masculine form in -or or -ês, which add -a or -esa in the feminine
 _ADJECTIVES_OR = frozenset({"trabalhador", "encantador", "vencedor", "criador"})

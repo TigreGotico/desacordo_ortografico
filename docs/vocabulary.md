@@ -74,7 +74,7 @@ The limits:
 
 - The adjective must be the next word on the same line. A comma, a conjunction or another word between the noun and the adjective ends the step.
 - Only adjectives on a fixed list change. The list holds the words with a regular -o/-a form, such as "novo", "quebrado" and "pequeno", a few words in -or (-ora) and a few in -ês (-esa). The singular and the plural change.
-- An adjective with one form for both genders ("grande", "verde", "feliz") and any other word stays as written. A verb after the noun stays as written, because a form such as "quebra" is not an adjective.
+- An adjective with one form for both genders ("grande", "verde", "feliz") and any other word stays as written. A verb after the noun stays as written. The list holds no word that has a form equal to a finite verb form: "limpo", "estreito" and "leve" are not listed, so "A tela limpa sozinha." gives "O ecrã limpa sozinha.".
 - The step does not read a word that is part of the agreement chain of a later noun.
 
 ## What is not converted
