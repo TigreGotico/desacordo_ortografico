@@ -112,13 +112,17 @@ _COMPOUND_SUFFIX = _ESTAR["compound_suffix"]
 _ENDINGS = {"ando": "ar", "endo": "er", "indo": "ir"}
 _PROGRESSIVE = re.compile(
     rf"(?<![\w-])(?P<aux>{_alternation(_ESTAR_FORMS)})(?![\w-])"
-    r"(?P<space>\s+)(?P<gerund>\w*(?:ando|endo|indo|ondo))(?![\w-])",
+    r"(?P<space>\s+)(?P<gerund>\w*(?:ando|endo|indo|ondo))(?![\w-])"
+    r"(?P<chain>(?:\s+(?:e|ou)\s+\w*(?:ando|endo|indo|ondo)(?![\w-]))*)",
     re.IGNORECASE,
 )
+_COORDINATED = re.compile(r"(?P<space>\s+)(?P<conj>e|ou)(?P<space2>\s+)(?P<gerund>\w+)", re.IGNORECASE)
 
 
 def _infinitive(gerund: str) -> str | None:
     """The infinitive of a gerund, or None when the word is not taken as a gerund."""
+    if gerund[0].isupper() and not gerund.isupper():
+        return None  # a proper name such as Fernando or Rolando
     word = gerund.lower()
     if word in _NOT_GERUNDS:
         return None
@@ -135,7 +139,9 @@ def _estar_gerund_to_a_infinitive(text: str) -> str:
     """Replace *estar* + gerund by *estar a* + infinitive.
 
     Only a gerund right after the form of *estar* converts. The participle *estado* converts
-    only after a form of *ter* or *haver*, because *estado* is also a noun.
+    only after a form of *ter* or *haver*, because *estado* is also a noun. A gerund in title
+    case is a proper name and stays. Each *e* or *ou* + gerund that follows a converted gerund
+    converts too, until the first word that is not a gerund.
     """
     slots = _slot_spans(text)
 
@@ -150,7 +156,17 @@ def _estar_gerund_to_a_infinitive(text: str) -> str:
                 return match.group(0)
         a = "A" if len(gerund) > 1 and gerund.isupper() else "a"
         space = match["space"]
-        return f"{aux}{space}{a}{space}{_keep_case(gerund, infinitive)}"
+        out = f"{aux}{space}{a}{space}{_keep_case(gerund, infinitive)}"
+        chain, offset, done = match["chain"], match.start("chain"), 0
+        for item in _COORDINATED.finditer(chain):
+            word = item["gerund"]
+            coordinated = _infinitive(word)
+            if coordinated is None or _in_slot(slots, offset + item.start("gerund"), offset + item.end("gerund")):
+                break
+            a = "A" if len(word) > 1 and word.isupper() else "a"
+            out += f"{item['space']}{item['conj']}{item['space2']}{a}{item['space2']}{_keep_case(word, coordinated)}"
+            done = item.end()
+        return out + chain[done:]
 
     return _PROGRESSIVE.sub(swap, text)
 

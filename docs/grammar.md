@@ -77,9 +77,17 @@ The rule changes a match when all of these hold:
 
 The infinitive comes from the ending: *-ando* gives *-ar*, *-endo* gives *-er*, *-indo* gives *-ir*. The gerund *pondo* gives *pôr*, and a compound gives *-por* with no accent: *compondo* gives *compor*, *dispondo* gives *dispor*. Other gerunds in *-ondo* never convert. The case of the gerund carries to the infinitive and to the word *a*: "ESTOU COMENDO" gives "ESTOU A COMER".
 
-The words *lindo*, *findo*, *tremendo*, *horrendo*, *estupendo*, *brando*, *blando*, *nefando*, *execrando*, *venerando*, *memorando*, *quando*, *comando*, *bando* and *mando* end like a gerund but are not gerunds. Words in *-undo* never match, and a word in *-ondo* other than *pondo* never converts, so *fundo*, *segundo*, *mundo*, *redondo*, *profundo* and *hediondo* stay as written.
+A gerund in title case is a proper name and stays as written: *Fernando*, *Armando*, *Orlando* and *Rolando*. A gerund in lower case or in capitals converts.
+
+A gerund that follows a converted gerund after *e* or *ou* converts too, and takes its own *a*: "Está comendo e bebendo." gives "Está a comer e a beber." The chain stops at the first word that is not a gerund.
+
+The words *lindo*, *findo*, *tremendo*, *horrendo*, *estupendo*, *brando*, *blando*, *nefando*, *execrando*, *venerando*, *memorando*, *quando*, *comando*, *bando*, *mando* and *remendo* end like a gerund but are not gerunds. Words in *-undo* never match, and a word in *-ondo* other than *pondo* never converts, so *fundo*, *segundo*, *mundo*, *redondo*, *profundo* and *hediondo* stay as written.
 
 ```python
+>>> convert_grammar("Entre os presentes estava Fernando Henrique Cardoso.", "pt-BR", "pt-PT")
+'Entre os presentes estava Fernando Henrique Cardoso.'
+>>> convert_grammar("Está comendo e bebendo.", "pt-BR", "pt-PT")
+'Está a comer e a beber.'
 >>> convert_grammar("A sopa está linda.", "pt-BR", "pt-PT")
 'A sopa está linda.'
 >>> convert_grammar("O poço está fundo.", "pt-BR", "pt-PT")
@@ -92,9 +100,11 @@ The words *lindo*, *findo*, *tremendo*, *horrendo*, *estupendo*, *brando*, *blan
 
 Cunha and Cintra (Nova Gramática do Português Contemporâneo, p. 397, on aspect) give both forms: «leio / estou lendo (ou estou a ler)». They write that the periphrasis of *estar* + gerund, or of the infinitive after the preposition *a*, «estende-se a todos os modos e tempos do sistema verbal». The book does not assign the two forms to varieties.
 
-Santos (2022, ELG 14, p. 21, footnote 23) quotes Segura (2013: 136-137). The gerund construction «tem plena vitalidade nos dialetos do Alentejo, do Algarve, e também dos Açores e da Madeira». It also occurs in northern Trás-os-Montes. Osório (2022), a book review and a weak source, states that European Portuguese moved to *a* + infinitive and that Brazilian Portuguese keeps the gerund.
+Santos (2022, ELG 14, p. 21, footnote 23) quotes Segura (2013: 136, cf. 137). The gerund construction «tem plena vitalidade nos dialetos do Alentejo, do Algarve, e também dos Açores e da Madeira». The footnote also names Viseu and northern Trás-os-Montes.
 
-The rule writes the standard European form. The gerund after *estar* is also correct in southern and island European Portuguese dialects. A text for a reader of those dialects needs no conversion. The data file `grammar_estar_gerund.json` repeats these sources in its `source` field. The page and footnote numbers come from the owner's notes. The text of the sources was not re-read when the rule was written.
+Petter, M. (2022), the afterword in Osório, P. (ed.), *Da Fonologia à Lexicografia: o Português de Angola*, p. 131, is a secondary source. It cites Barbosa (1999): «o emprego do gerúndio (estou falando…), em construções que o PE, num processo que se iniciou no final do século XVIII e se consolidou no século XX (Barbosa, 1999), passou a usar o infinitivo gerundivo (a+infinitivo: estou a falar)». European Portuguese changed from the gerund to *a* + infinitive between the late 18th and the 20th century. Brazilian Portuguese keeps the older gerund.
+
+The rule writes the standard European form. The gerund after *estar* is also correct in southern and island European Portuguese dialects. A text for a reader of those dialects needs no conversion. The data file `grammar_estar_gerund.json` repeats these sources in its `source` field.
 
 ## Frequency
 
@@ -154,6 +164,7 @@ The function leaves these progressive forms as written:
 - Other auxiliaries with a gerund: *andar*, *ficar*, *continuar*, *viver*. Example: *Ele anda comendo mal.*
 - The colloquial Brazilian forms *tô*, *tá* and *tava*.
 - A template slot, and a form of *estar* inside a slot.
+- Gerunds that a comma joins: "Estava lendo, escrevendo e pensando." gives "Estava a ler, escrevendo e pensando." Only *e* and *ou* extend the conversion.
 - Every text in the pt-PT to pt-BR direction, and any pair of equal lects.
 
 ```python

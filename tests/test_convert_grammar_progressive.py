@@ -81,6 +81,7 @@ def test_irregular_gerunds(text, expected):
         ("ESTOU COMENDO UMA MAÇÃ.", "ESTOU A COMER UMA MAÇÃ."),
         ("ELE ESTÁ PONDO A MESA.", "ELE ESTÁ A PÔR A MESA."),
         ("Está chovendo.", "Está a chover."),
+        ("ESTÁ CHOVENDO.", "ESTÁ A CHOVER."),
         ("Ele está   lendo.", "Ele está   a   ler."),
     ],
 )
@@ -123,6 +124,11 @@ def test_other_constructions_stay_as_written(text):
         "O filme está tremendo.",
         "O caso está findo.",
         "A casa está hedionda.",
+        "Entre os presentes estava Fernando Henrique Cardoso.",
+        "Entre os presentes estava Armando Silva.",
+        "Quem está Orlando visitando?",
+        "O que está Rolando?",
+        "Está remendo.",
         "Estou quando ele chegar.",
         "O Estado comendo muito.",
         "O estado vendo tudo.",
@@ -167,3 +173,21 @@ def test_both_rules_apply_in_one_sentence():
     assert to_pt("Ele havia sido avisado e estava comendo.") == "Ele tinha sido avisado e estava a comer."
     assert to_pt("Ele havia estado comendo.") == "Ele tinha estado a comer."
     assert to_pt("Nós havíamos estado trabalhando.") == "Nós tínhamos estado a trabalhar."
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Está comendo e bebendo.", "Está a comer e a beber."),
+        ("Estava lendo ou escrevendo.", "Estava a ler ou a escrever."),
+        ("Está comendo e bebendo e dormindo.", "Está a comer e a beber e a dormir."),
+        ("ESTÁ COMENDO E BEBENDO.", "ESTÁ A COMER E A BEBER."),
+        ("Está comendo e bebendo-o.", "Está a comer e bebendo-o."),
+        ("Está comendo e {bebendo}.", "Está a comer e {bebendo}."),
+        ("Está comendo e Fernando.", "Está a comer e Fernando."),
+        ("Estava lendo, escrevendo e pensando.", "Estava a ler, escrevendo e pensando."),
+        ("Come e bebendo.", "Come e bebendo."),
+    ],
+)
+def test_coordinated_gerunds(text, expected):
+    assert to_pt(text) == expected
