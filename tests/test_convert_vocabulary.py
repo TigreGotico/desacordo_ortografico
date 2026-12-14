@@ -150,8 +150,8 @@ def test_names_are_unchanged(text):
 @pytest.mark.parametrize(
     "text, source, target, expected",
     [
-        ("Banheiro ocupado.", "pt-BR", "pt-PT", "Casa de banho ocupado."),
-        ("BANHEIRO OCUPADO", "pt-BR", "pt-PT", "CASA DE BANHO OCUPADO"),
+        ("Banheiro ocupado.", "pt-BR", "pt-PT", "Casa de banho ocupada."),
+        ("BANHEIRO OCUPADO", "pt-BR", "pt-PT", "CASA DE BANHO OCUPADA"),
         ("A casa de banho está livre.", "pt-PT", "pt-BR", "O banheiro está livre."),
         ("Vou à casa de banho.", "pt-PT", "pt-BR", "Vou ao banheiro."),
         ("Venho da casa de banho.", "pt-PT", "pt-BR", "Venho do banheiro."),
@@ -170,7 +170,7 @@ def test_phrase_determiners_follow_the_gender_of_the_pair(text, source, target, 
     "text, expected",
     [
         ("Aviso: Ônibus atrasado.", "Aviso: Autocarro atrasado."),
-        ("Ele disse: Banheiro fechado.", "Ele disse: Casa de banho fechado."),
+        ("Ele disse: Banheiro fechado.", "Ele disse: Casa de banho fechada."),
         ("Use a tela/teclado.", "Use o ecrã/teclado."),
         ("Use a tela e/ou o ônibus.", "Use o ecrã e/ou o autocarro."),
     ],

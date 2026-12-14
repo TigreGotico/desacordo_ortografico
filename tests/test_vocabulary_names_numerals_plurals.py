@@ -13,7 +13,7 @@ NAME_ROWS = [
 
 # A sentence-initial pair word still converts when no capitalised word follows it.
 NAME_KEEP_ROWS = [
-    ("Tela quebrada não tem conserto.", "pt-BR", "pt-PT", "Ecrã quebrada não tem conserto."),
+    ("Tela quebrada não tem conserto.", "pt-BR", "pt-PT", "Ecrã quebrado não tem conserto."),
     ("Ônibus chega às oito.", "pt-BR", "pt-PT", "Autocarro chega às oito."),
     ("Tela. Silva chegou.", "pt-BR", "pt-PT", "Ecrã. Silva chegou."),
     ("Tela e Silva chegaram.", "pt-BR", "pt-PT", "Ecrã e Silva chegaram."),

@@ -57,6 +57,26 @@ see: `api.md`, `quickstart.md`, `index.md`
 'Vou tremer no comboio.'
 ```
 
+## Adjective agreement
+
+When a swap changes the gender of a noun, the adjective right after the noun follows. "A minha tela nova." gives "O meu ecrã novo.", and "As minhas telas novas." gives "Os meus ecrãs novos.". The genders come from the `pos` field of the pair. When the two forms have the same gender, nothing after the noun changes.
+
+```python
+>>> convert_vocabulary("A minha tela nova.", "pt-BR", "pt-PT")
+'O meu ecrã novo.'
+>>> convert_vocabulary("A tela grande quebrou.", "pt-BR", "pt-PT")
+'O ecrã grande quebrou.'
+>>> convert_vocabulary("O usuário novo chegou.", "pt-BR", "pt-PT")
+'O utilizador novo chegou.'
+```
+
+The limits:
+
+- The adjective must be the next word on the same line. A comma, a conjunction or another word between the noun and the adjective ends the step.
+- Only adjectives on a fixed list change. The list holds the words with a regular -o/-a form, such as "novo", "quebrado" and "pequeno", a few words in -or (-ora) and a few in -ês (-esa). The singular and the plural change.
+- An adjective with one form for both genders ("grande", "verde", "feliz") and any other word stays as written. A verb after the noun stays as written, because a form such as "quebra" is not an adjective.
+- The step does not read a word that is part of the agreement chain of a later noun.
+
 ## What is not converted
 
 The function leaves a word alone when it is part of a URL, an e-mail address, a file name, a hashtag or a handle. A word is in an address when its whitespace-delimited token has `/`, `@`, `#` or a dot followed by a letter.
@@ -78,7 +98,7 @@ A capitalised word that does not open a sentence is a name. The function leaves 
 >>> convert_vocabulary("O Sr. Rojão chegou.", "pt-BR", "pt-PT")
 'O Sr. Rojão chegou.'
 >>> convert_vocabulary("Banheiro ocupado.", "pt-BR", "pt-PT")
-'Casa de banho ocupado.'
+'Casa de banho ocupada.'
 >>> convert_vocabulary("Tela Silva abriu a porta.", "pt-BR", "pt-PT")
 'Tela Silva abriu a porta.'
 ```
@@ -113,7 +133,7 @@ A pair converts its plural only when both forms have a regular plural. "celular"
 
 ## Known limit
 
-Words that follow the noun and agree with it stay as written, such as adjectives and participles. "A tela quebrada" gives "O ecrã quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". An article before a coordinated pair keeps its form: "Vi a mesma ou outra tela." gives "Vi a mesmo ou outro ecrã.", where "a" should be "o" (issue #210). Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+An adjective that is not directly after the noun, or not on the list of the adjective step, stays as written: "A tela está quebrada" gives "O ecrã está quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". An article before a coordinated pair keeps its form: "Vi a mesma ou outra tela." gives "Vi a mesmo ou outro ecrã.", where "a" should be "o" (issue #210). Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 
@@ -142,7 +162,7 @@ When the two lects give the false friend different genders, the determiner and t
 'O salva-vidas da praia salvou a criança.'
 ```
 
-The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data. The adjective in "O banheiro está ocupado." stays "ocupado", as described in the known limit. The cue "praia" selects the lifeguard sense of "banheiro" in pt-PT, and "O banheiro está ocupado." without a cue keeps its bathroom sense.
+The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data. The adjective in "O banheiro está ocupado." stays "ocupado", because a verb stands between it and the noun. The cue "praia" selects the lifeguard sense of "banheiro" in pt-PT, and "O banheiro está ocupado." without a cue keeps its bathroom sense.
 
 ## Where the pairs come from
 

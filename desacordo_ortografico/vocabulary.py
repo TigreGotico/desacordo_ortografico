@@ -48,6 +48,35 @@ _TO_MASCULINE = _DETERMINERS | _POSSESSIVES | _AGREEING
 _TO_FEMININE = {m: f for f, m in _TO_MASCULINE.items()}
 _CHANGING = {*_TO_MASCULINE, *_TO_MASCULINE.values()}
 _TOKEN = re.compile(r"\S+")
+# adjectives that follow a noun, as masculine singular forms; only these agree with a swapped noun
+_ADJECTIVES_O = frozenset("""
+    novo velho antigo moderno quebrado danificado aberto fechado ligado desligado pronto
+    pequeno bonito feio caro barato limpo sujo rápido lento claro escuro largo estreito
+    branco preto cheio vazio curto comprido grosso fino pesado leve cansado ocupado
+    """.split())
+# adjectives with a masculine form in -or or -ês, which add -a or -esa in the feminine
+_ADJECTIVES_OR = frozenset({"trabalhador", "encantador", "vencedor", "criador"})
+_ADJECTIVES_ES = frozenset({"inglês", "francês", "português", "japonês", "chinês", "holandês"})
+
+
+def _agreement_forms() -> tuple[dict[str, str], dict[str, str]]:
+    """Maps from masculine to feminine adjective forms, singular and plural, and its inverse."""
+    to_feminine = {}
+    for stem in _ADJECTIVES_O:
+        to_feminine[stem] = stem[:-1] + "a"
+        to_feminine[stem + "s"] = stem[:-1] + "as"
+    for word in _ADJECTIVES_OR:
+        to_feminine[word] = word + "a"
+        to_feminine[word + "es"] = word + "as"
+    for word in _ADJECTIVES_ES:
+        to_feminine[word] = word[:-2] + "esa"
+        to_feminine[word[:-2] + "eses"] = word[:-2] + "esas"
+    return to_feminine, {f: m for m, f in to_feminine.items()}
+
+
+_ADJ_TO_FEMININE, _ADJ_TO_MASCULINE = _agreement_forms()
+# the word after a noun, on the same line
+_NEXT_WORD = re.compile(r"[ \t]+([^\W\d_]+)(?![\w-])")
 _GENDER_WORDS = {"m": "masculino", "f": "feminino"}
 # the agreement chain, read from the noun leftwards: post-determiners, one core determiner,
 # then a pre-determiner before a definite article or a partitive before "dos" or "das"
@@ -218,6 +247,23 @@ def _agree(pre: str, change: str | None) -> str:
     return pre[:cut] + _TOKEN.sub(move, pre[cut:])
 
 
+def _agree_adjective(text: str, end: int, change: str | None) -> tuple[int, int, str] | None:
+    """The adjective right after the noun that ends at `end`, as (start, end, form) in the new gender.
+
+    None when the gender stays, or when the next word is not a listed adjective.
+    """
+    if not change:
+        return None
+    match = _NEXT_WORD.match(text, end)
+    if not match:
+        return None
+    word = match.group(1)
+    form = (_ADJ_TO_MASCULINE if change == "to_masculine" else _ADJ_TO_FEMININE).get(word.lower())
+    if form is None:
+        return None
+    return match.start(1), match.end(1), _keep_case(word, form)
+
+
 def _head_genders(br: str, pt: str) -> tuple[str, str] | None:
     """(pt-BR gender, pt-PT gender) of the head word of each form, when they differ."""
     found = [_GENDER_WORDS.get(tugalex.TugaLexicon.get_noun_gender(form.split(" ", 1)[0]))
@@ -378,7 +424,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
     Only vocabulary changes: spelling and grammar stay as written. A false friend
     takes the equivalent of its sense in the sentence; without one it stays as written.
     When the two forms differ in gender, the determiner right before the word follows;
-    adjectives do not.
+    a listed adjective right after the word follows too; see `_agree_adjective`.
     """
     for lect in (source, target):
         if lect not in LECTS:
@@ -410,6 +456,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         change = None
         if {source_gender, target_gender} == {"m", "f"}:
             change = "to_masculine" if target_gender == "m" else "to_feminine"
+        adjective[:] = [_agree_adjective(text, match.end(), change)]
         return _agree(match["pre"], change) + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
@@ -424,9 +471,27 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         pre = match["pre"]
         plural = _plural_context(pre)
         if plural and key in invariable:
+            adjective[:] = [_agree_adjective(text, match.end(), change)]
             return _agree(pre, change) + _keep_case(match["word"], invariable[key])
         if not has_plural and plural:
             return match.group(0)
+        adjective[:] = [_agree_adjective(text, match.end(), change)]
         return _agree(pre, change) + _keep_case(match["word"], form)
 
-    return pattern.sub(swap, text)
+    adjective: list[tuple[int, int, str] | None] = []
+
+    def gap(start: int, end: int, agreed: tuple[int, int, str] | None) -> str:
+        """`text[start:end]`, with the adjective form of `agreed` when it lies inside."""
+        if agreed is None or agreed[0] >= end:
+            return text[start:end]
+        return text[start:agreed[0]] + agreed[2] + text[agreed[1]:end]
+
+    out, pos, agreed = [], 0, None
+    for match in pattern.finditer(text):
+        out.append(gap(pos, match.start(), agreed))
+        adjective.clear()
+        out.append(swap(match))
+        agreed = adjective[0] if adjective else None
+        pos = match.end()
+    out.append(gap(pos, len(text), agreed))
+    return "".join(out)
