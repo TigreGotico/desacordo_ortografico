@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.1.0a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.0.1a1...1.1.0a1)
+
+**Merged pull requests:**
+
+- feat: convert\_grammar turns estar + gerund into estar a + infinitive for pt-PT [\#232](https://github.com/TigreGotico/desacordo_ortografico/pull/232) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.0.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.0.1a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.0.0a1...1.0.1a1)
@@ -742,10 +750,6 @@
 ## [0.3.15a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.15a1) (2026-11-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.14a1...0.3.15a1)
-
-**Merged pull requests:**
-
-- fix: drop the 1971 differential circumflex of sôbre and the other 1943 14.ª words [\#66](https://github.com/TigreGotico/desacordo_ortografico/pull/66) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.14a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.14a1) (2026-11-17)
 
