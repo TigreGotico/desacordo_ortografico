@@ -1,7 +1,8 @@
 """Grammar conversion between pt-BR and pt-PT.
 
-Two rules: auxiliary *haver* to *ter* (``data/grammar_haver_ter.json``) and
-*estar* + gerund to *estar a* + infinitive (``data/grammar_estar_gerund.json``).
+Three rules: auxiliary *haver* to *ter* (``data/grammar_haver_ter.json``),
+*estar* + gerund to *estar a* + infinitive (``data/grammar_estar_gerund.json``) and
+clitic placement (``data/grammar_clitic_placement.json``).
 """
 import bisect
 import json
@@ -171,10 +172,108 @@ def _estar_gerund_to_a_infinitive(text: str) -> str:
     return _PROGRESSIVE.sub(swap, text)
 
 
+with open(os.path.join(os.path.dirname(__file__), "data", "grammar_clitic_placement.json"), encoding="utf-8") as _f:
+    _CLITIC = json.load(_f)
+
+_ATTRACTORS = frozenset(word for words in _CLITIC["attractors"].values() for word in words) - {"ou"}
+_NOT_INFINITIVES = frozenset(_CLITIC["not_infinitives"])
+_AUX_FORMS = [form for forms in _CLITIC["auxiliaries"].values() for form in forms]
+_INITIAL = _CLITIC["sentence_initial"]
+_PAUSE = re.compile(r"[.,;:?!—–()\"«»…\n]|\s-\s")
+_LOCUTION = re.compile(
+    rf"(?<![\w-])(?P<aux>{_alternation(_AUX_FORMS)})(?P<space>\s+)"
+    rf"(?P<clitic>{_alternation(_CLITIC['clitics'])})\s+(?P<inf>\w*(?:ar|er|ir|or|ôr))(?![\w-])",
+    re.IGNORECASE,
+)
+_SENTENCE_START = re.compile(
+    r"(?P<lead>\A[\s\"«“(—–-]*|(?<=[.!?…])[\"»”)]*\s[\s\"«“(—–-]*|(?<=\n)[ \t\"«“(—–-]*)"
+    rf"(?P<clitic>{_alternation(_INITIAL['clitics'] + ['se'])})\s+(?P<verb>[^\W\d_]\w*)(?![\w-])"
+    r"(?P<next>\s+\w+)?",
+    re.IGNORECASE,
+)
+
+
+def _clause_words_between(text: str, pauses: list[int], start: int, end: int) -> tuple[list[str], list[str]]:
+    """Lower case words of the clause that holds ``text[start:end]``, before and after it.
+
+    A template slot is not a word.
+    """
+    k = bisect.bisect_left(pauses, start)
+    clause_start = pauses[k - 1] + 1 if k else 0
+    clause_end = pauses[k] if k < len(pauses) else len(text)
+
+    def words(piece: str) -> list[str]:
+        return re.findall(r"\w+", _SLOT.sub(_MASK, piece).lower())
+
+    return words(text[clause_start:start]), words(text[end:clause_end])
+
+
+def _attracts(before: list[str], after: list[str]) -> bool:
+    """Whether a word that calls for a clitic before the verb stands in the clause.
+
+    `before` and `after` are the clause words before the auxiliary and after the clitic.
+    The correlative *ou ... ou* counts when the clause holds two *ou*.
+    """
+    return (before + after).count("ou") > 1 or any(word in _ATTRACTORS for word in before)
+
+
+def _case_clitic(reference: str, clitic: str) -> str:
+    return clitic.upper() if len(reference) > 1 and reference.isupper() else clitic.lower()
+
+
+def _locution_enclisis(text: str) -> str:
+    """Move a clitic from before the infinitive of a verbal locution to after it.
+
+    ``deve se registrar`` gives ``deve registrar-se``. A word that calls for proclisis
+    in the same clause before the auxiliary keeps the clitic where it is.
+    """
+    slots = _slot_spans(text)
+    pauses = [m.start() for m in _PAUSE.finditer(text) if not _in_slot(slots, m.start(), m.end())]
+
+    def swap(match: re.Match) -> str:
+        if _in_slot(slots, match.start(), match.end()) or match["inf"].lower() in _NOT_INFINITIVES:
+            return match.group(0)
+        if _attracts(*_clause_words_between(text, pauses, match.start(), match.end())):
+            return match.group(0)
+        inf, clitic = match["inf"], _case_clitic(match["inf"], match["clitic"])
+        return f"{match['aux']}{match['space']}{inf}-{clitic}"
+
+    return _LOCUTION.sub(swap, text)
+
+
+def _initial_enclisis(text: str) -> str:
+    """Put a sentence-initial clitic after the finite verb that follows it.
+
+    ``Me desculpe.`` gives ``Desculpe-me.`` A future or conditional verb stays, because
+    its clitic goes inside the verb. ``Se`` moves only before *trata* or *tratam* and
+    *de*, because ``se`` at the start of a sentence is mostly a conjunction.
+    """
+    slots = _slot_spans(text)
+    endings = tuple(_INITIAL["future_conditional_endings"])
+
+    def swap(match: re.Match) -> str:
+        clitic, verb = match["clitic"], match["verb"]
+        word = verb.lower()
+        keep = match.group(0)
+        if _in_slot(slots, match.start("clitic"), match.end("verb")) or word.endswith(endings):
+            return keep
+        if clitic.lower() == "se":
+            following = (match["next"] or "").strip().lower()
+            if word not in _INITIAL["se_verbs"] or following not in _INITIAL["se_verb_followed_by"]:
+                return keep
+        if not (verb[0].islower() or (len(clitic) > 1 and clitic.isupper())):
+            return keep  # a title-case word after the clitic is a name, as in *Te Deum*
+        moved = verb.upper() if len(clitic) > 1 and clitic.isupper() else verb[0].upper() + verb[1:]
+        return f"{match['lead']}{moved}-{_case_clitic(clitic, clitic)}{match['next'] or ''}"
+
+    return _SENTENCE_START.sub(swap, text)
+
+
 def convert_grammar(text: str, source: str, target: str) -> str:
-    """Convert two verb patterns from pt-BR to pt-PT.
+    """Convert three verb patterns from pt-BR to pt-PT.
 
     *Haver* before a past participle becomes *ter*. *Estar* + gerund becomes *estar a* + infinitive.
+    A clitic before the infinitive of a verbal locution, or at the start of a sentence, moves after the verb.
     The rules have one direction. Every other pair of lects returns the text unchanged.
     """
     for lect in (source, target):
@@ -182,4 +281,4 @@ def convert_grammar(text: str, source: str, target: str) -> str:
             raise ValueError(f"unknown lect {lect!r}: use one of {LECTS}")
     if (source, target) != ("pt-BR", "pt-PT"):
         return text
-    return _estar_gerund_to_a_infinitive(_haver_to_ter(text))
+    return _initial_enclisis(_locution_enclisis(_estar_gerund_to_a_infinitive(_haver_to_ter(text))))
