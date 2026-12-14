@@ -1,14 +1,14 @@
 # Grammar conversion
 
 <!-- agent-hint
-covers: how convert_grammar turns the pt-BR auxiliary haver before a past participle into ter, and estar + gerund into estar a + infinitive, for pt-PT, the cues that must hold, and the forms it leaves alone
-source: `desacordo_ortografico/grammar.py`, `desacordo_ortografico/data/grammar_haver_ter.json`, `desacordo_ortografico/data/grammar_estar_gerund.json`
+covers: how convert_grammar turns the pt-BR auxiliary haver before a past participle into ter, estar + gerund into estar a + infinitive, and a proclitic pronoun into an enclitic one, for pt-PT, the cues that must hold, and the forms it leaves alone
+source: `desacordo_ortografico/grammar.py`, `desacordo_ortografico/data/grammar_haver_ter.json`, `desacordo_ortografico/data/grammar_estar_gerund.json`, `desacordo_ortografico/data/grammar_clitic_placement.json`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/grammar.md > $d/g.txt && python -I -m doctest $d/g.txt
 see: `vocabulary.md`, `api.md`, `index.md`
 -->
 
-`convert_grammar` changes two verb patterns. It replaces the auxiliary *haver* by *ter* when a cue shows that *haver* is an auxiliary. It replaces *estar* + gerund by *estar a* + infinitive. It does not change vocabulary or spelling. For vocabulary, use `convert_vocabulary`. For spelling, use `convert`.
+`convert_grammar` changes three patterns. It replaces the auxiliary *haver* by *ter* when a cue shows that *haver* is an auxiliary. It replaces *estar* + gerund by *estar a* + infinitive. It moves an unstressed pronoun after the verb. It does not change vocabulary or spelling. For vocabulary, use `convert_vocabulary`. For spelling, use `convert`.
 
 ## Convert a text
 
@@ -105,6 +105,95 @@ Santos (2022, ELG 14, p. 21, footnote 23) quotes Segura (2013: 136, cf. 137). Th
 Petter, M. (2022), the afterword in Osório, P. (ed.), *Da Fonologia à Lexicografia: o Português de Angola*, p. 131, is a secondary source. It cites Barbosa (1999): «o emprego do gerúndio (estou falando…), em construções que o PE, num processo que se iniciou no final do século XVIII e se consolidou no século XX (Barbosa, 1999), passou a usar o infinitivo gerundivo (a+infinitivo: estou a falar)». European Portuguese changed from the gerund to *a* + infinitive between the late 18th and the 20th century. Brazilian Portuguese keeps the older gerund.
 
 The rule writes the standard European form. The gerund after *estar* is also correct in southern and island European Portuguese dialects. A text for a reader of those dialects needs no conversion. The data file `grammar_estar_gerund.json` repeats these sources in its `source` field.
+
+## The clitic rule
+
+Brazilian Portuguese puts the unstressed pronoun before the verb. European Portuguese puts it after the verb, unless a word calls for the pronoun before the verb. The rule covers the pronouns *me*, *te*, *se*, *nos*, *vos*, *lhe* and *lhes*. It does not cover *o*, *a*, *os* and *as*: they are also articles, and they change form after some verbs (*fazê-lo*). The rule has two parts.
+
+### Verbal locution
+
+An auxiliary, a clitic and an infinitive move to the auxiliary and the infinitive with the clitic after it. The auxiliary is a finite form of *dever*, *poder*, *querer*, *ir* or *vir*, with no preposition before the infinitive. The infinitive ends in *-ar*, *-er*, *-ir*, *-or* or *-ôr*. The spelling of the infinitive stays as written, so the rule works with the spelling of either norm.
+
+```python
+>>> convert_grammar("Você deve se registrar antes de sexta-feira.", "pt-BR", "pt-PT")
+'Você deve registrar-se antes de sexta-feira.'
+>>> convert_grammar("Eles vão me buscar à estação.", "pt-BR", "pt-PT")
+'Eles vão buscar-me à estação.'
+>>> convert_grammar("Ela quer te ver amanhã.", "pt-BR", "pt-PT")
+'Ela quer ver-te amanhã.'
+```
+
+The clitic stays before the auxiliary when a word that calls for proclisis stands in the same clause before the auxiliary. The clause starts after the last comma, semicolon, colon, dash, bracket or sentence end. A pause between the word and the verb ends its effect, so a text such as "Ontem, vou me deitar cedo." converts. These words keep the clitic where it is:
+
+- negative words: *não*, *nunca*, *jamais*, *ninguém*, *nada*, *nem*, *tampouco*, *nenhum*, *nenhuma*
+- interrogative and relative words: *que*, *quem*, *qual*, *quais*, *quanto* and its forms, *como*, *onde*, *quando*, *porque*, *porquê*
+- conjunctions: *se*, *embora*, *conforme*, *enquanto*, *caso*, *logo*, *conquanto*, *contanto*, *consoante*
+- adverbs: *bem*, *mal*, *ainda*, *já*, *sempre*, *só*, *talvez*, *também*, *até*, *apenas*
+- indefinites: *todo*, *tudo*, *alguém*, *outro*, *qualquer*, *ambos* and their forms
+- *ou* twice in the clause (*ou ... ou*)
+
+The book names only some of these words and ends its lists with «etc.». The data file lists the words that the rule uses: the book's examples and a short set of the same classes. The rule counts a word anywhere in the clause before the auxiliary, not only right before it. This keeps more clitics before the verb than the book requires, because a wrong conversion is worse than none.
+
+```python
+>>> convert_grammar("Você não deve se registrar.", "pt-BR", "pt-PT")
+'Você não deve se registrar.'
+>>> convert_grammar("Quem pode se lembrar?", "pt-BR", "pt-PT")
+'Quem pode se lembrar?'
+>>> convert_grammar("Todos devem se registrar.", "pt-BR", "pt-PT")
+'Todos devem se registrar.'
+>>> convert_grammar("Ontem, vou me deitar cedo.", "pt-BR", "pt-PT")
+'Ontem, vou deitar-me cedo.'
+```
+
+The clitic *se* moves only before an infinitive on the list `se_infinitives` of the data file (*casar*, *lembrar*, *deitar*, *registrar*, *vestir*, *queixar* and other pronominal verbs). The word after the infinitive must also be the end of the clause, a preposition other than the bare *a* (*com*, *de*, *em*, *ao*, *para* and so on), because *a* can be the article of an object, a short adverb (*cedo*, *já*, *hoje*, *aqui* and so on) or *e*, *ou*, *mas*, *que*, *quando* or *porque*. A bare object after the infinitive means that *se* is the conjunction. Otherwise *se* can be the conjunction, as in "Eu vou se puder.", where *puder* is a future subjunctive. Regular verbs have the same future subjunctive and infinitive, so only the list is safe. The other clitics are never conjunctions and move before any infinitive.
+
+```python
+>>> convert_grammar("Eu vou se puder.", "pt-BR", "pt-PT")
+'Eu vou se puder.'
+>>> convert_grammar("Eu vou se chegar a tempo.", "pt-BR", "pt-PT")
+'Eu vou se chegar a tempo.'
+>>> convert_grammar("Eu vou se encontrar tempo.", "pt-BR", "pt-PT")
+'Eu vou se encontrar tempo.'
+>>> convert_grammar("Ele vai se casar com ela.", "pt-BR", "pt-PT")
+'Ele vai casar-se com ela.'
+```
+
+The rule does not change a gerund (*ia se escurecendo*), an auxiliary with a preposition (*precisa de se deitar*, *tem que me deitar*) or other auxiliaries (*começar a*, *acabar de*). A short list of nouns that end like an infinitive, such as *bar*, *lar* and *favor*, stays: *Ele vai nos bar* keeps *nos*.
+
+### Sentence start
+
+A sentence that starts with a clitic and a finite verb gives the verb first and the clitic after it. The first word of the sentence keeps its capital letter.
+
+```python
+>>> convert_grammar("Me desculpe.", "pt-BR", "pt-PT")
+'Desculpe-me.'
+>>> convert_grammar("Lhe peço desculpa.", "pt-BR", "pt-PT")
+'Peço-lhe desculpa.'
+>>> convert_grammar("Se trata de um erro.", "pt-BR", "pt-PT")
+'Trata-se de um erro.'
+```
+
+Four limits apply:
+
+- The clitics are *me*, *te*, *lhe*, *lhes* and *vos*. *Nos* at the start of a sentence is usually the contraction *em os*, as in "Nos jardins", so it never moves.
+- *Se* moves only before *trata* or *tratam* and then *de*, *do*, *da*, *dos*, *das*, *dum* or *duma*. *Se* at the start of a sentence is mostly a conjunction ("Se puder, venha.", "Se você quiser, venha."), and a verb such as *chama* or *vê* does not tell the two apart.
+- A future or conditional verb stays, because its clitic goes inside the verb (*Me dirá* gives *Dir-me-á* in European Portuguese). The rule finds these verbs by their ending: *-rei*, *-rás*, *-rá*, *-remos*, *-reis*, *-rão*, *-ria*, *-rias*, *-ríamos*, *-ríeis*, *-riam*.
+- A word in title case after the clitic is a name (*Te Deum*) and stays.
+
+### Not converted
+
+The proclisis of a main clause with a subject and no attractor (*eu me sento*) stays as written. The book calls proclisis in main clauses a Brazilian preference, but a rule that moves it needs a parse of the clause, and a wrong guess changes the meaning of the text.
+
+### Sources
+
+Cunha and Cintra, Nova Gramática do Português Contemporâneo, «Colocação dos pronomes átonos», pp. 323-331:
+
+- p. 323: the book says that in the cultured language the usual position can be avoided, «sendo por vezes conflitantes, no particular, a norma portuguesa e a brasileira».
+- pp. 324-327: proclisis after negative words, interrogative words, exclamative and optative sentences, subordinate clauses, after «certos advérbios (bem, mal, ainda, já, sempre, só, talvez, etc.)» when «não há pausa que os separe», and with *ambos* and the indefinites «(todo, tudo, alguém, outro, qualquer, etc.)». With a pause, enclisis can occur.
+- pp. 328-330, verbal locutions: «Sempre a ênclise ao infinitivo ou ao gerúndio» (*O roupeiro veio interromper-me*; *Que poderá dizer-nos aquele rato de biblioteca?*). After a word that calls for proclisis, the pronoun goes before the auxiliary. Otherwise it can follow the auxiliary (*Vão-me buscar*). Those examples set the auxiliaries without a preposition: *vir*, *poder* and *ir*. The rule adds *dever* and *querer*, which take an infinitive in the same way.
+- pp. 330-331: «A colocação dos pronomes átonos no Brasil, principalmente no colóquio normal, difere da atual colocação portuguesa». a) A sentence can start with a clitic, «especialmente com a forma me» (*Me desculpe se falei demais*). b) Proclisis in absolute, main and coordinate clauses. c) «a próclise ao verbo principal nas locuções verbais» (*não posso te dizer mais*).
+
+The data file `grammar_clitic_placement.json` repeats these sources in its `source` field.
 
 ## Frequency
 

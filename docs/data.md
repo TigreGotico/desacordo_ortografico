@@ -28,6 +28,7 @@ This page lists the data files that ship in the wheel, says what each one holds,
 | `locution_names.json` | 38 AO1990 locutions with a proper noun in them, which keeps its capital (bálsamo do Canadá). Each row gives the form of the ILTEC Portal Novo Acordo list. `get_lexicon()` exposes them as `locution_names`, keyed by the lowercase form. |
 | `grammar_haver_ter.json` | The forms, cues, participles, clitics and pronouns that `convert_grammar` uses for the *haver* to *ter* swap. Its `source` field names the grammar sources. See [grammar.md](grammar.md). |
 | `grammar_estar_gerund.json` | The forms of *estar*, the perfect auxiliaries that allow *estado*, the irregular gerunds and the words that are not gerunds, for the *estar* + gerund to *estar a* + infinitive swap. Its `source` field names the grammar sources. See [grammar.md](grammar.md). |
+| `grammar_clitic_placement.json` | The auxiliaries, the words that keep a clitic before the verb, the nouns that end like an infinitive and the sentence-start lists for the clitic placement rule of `convert_grammar`. Its `source` field names the grammar sources. See [grammar.md](grammar.md). |
 | `detector_nb.json` | The shipped Naive Bayes model of `detect(method="nb")`. |
 | `detector_perceptron.json` | The shipped averaged perceptron of `detect(method="perceptron")`. |
 
