@@ -98,11 +98,15 @@ The words *lindo*, *findo*, *tremendo*, *horrendo*, *estupendo*, *brando*, *blan
 
 ### Sources and varieties
 
+Oliveira, Cunha and Gonçalves (2004, *Journal of Portuguese Linguistics* 3: 141-173), "Aspectual Verbs in European and Brazilian Portuguese", is the primary source for the variety split. On p. 149 they write that the aspectual verbs «co-occur with a + Inf in standard contemporary EP» and that «in BP we find that these aspectual verbs can appear with Gerund or with a + Inf». Note 13 on the same page adds: «in some southern dialects the Gerund construction is also available to some extent».
+
+Two corpus counts show the size of the split. On p. 151, for Brazilian Portuguese (NILC/S. Carlos corpus): «está / estão + Ger appears 24340 times, the corresponding construction with a + Inf comes out only 47 times». In note 15 on p. 153, for European Portuguese (Natura/Público corpus): «4372 occurrences of the infinitival construction with estar against 27 occurrences of the gerundive construction».
+
 Cunha and Cintra (Nova Gramática do Português Contemporâneo, p. 397, on aspect) give both forms: «leio / estou lendo (ou estou a ler)». They write that the periphrasis of *estar* + gerund, or of the infinitive after the preposition *a*, «estende-se a todos os modos e tempos do sistema verbal». The book does not assign the two forms to varieties.
 
 Santos (2022, ELG 14, p. 21, footnote 23) quotes Segura (2013: 136, cf. 137). The gerund construction «tem plena vitalidade nos dialetos do Alentejo, do Algarve, e também dos Açores e da Madeira». The footnote also names Viseu and northern Trás-os-Montes.
 
-Petter, M. (2022), the afterword in Osório, P. (ed.), *Da Fonologia à Lexicografia: o Português de Angola*, p. 131, is a secondary source. It cites Barbosa (1999): «o emprego do gerúndio (estou falando…), em construções que o PE, num processo que se iniciou no final do século XVIII e se consolidou no século XX (Barbosa, 1999), passou a usar o infinitivo gerundivo (a+infinitivo: estou a falar)». European Portuguese changed from the gerund to *a* + infinitive between the late 18th and the 20th century. Brazilian Portuguese keeps the older gerund.
+Petter, M. (2022), the afterword in Osório, P. (ed.), *Da Fonologia à Lexicografia: o Português de Angola*, p. 131, is a secondary source that supports the history. It cites Barbosa (1999): «o emprego do gerúndio (estou falando…), em construções que o PE, num processo que se iniciou no final do século XVIII e se consolidou no século XX (Barbosa, 1999), passou a usar o infinitivo gerundivo (a+infinitivo: estou a falar)». European Portuguese changed from the gerund to *a* + infinitive between the late 18th and the 20th century. Brazilian Portuguese keeps the older gerund.
 
 The rule writes the standard European form. The gerund after *estar* is also correct in southern and island European Portuguese dialects. A text for a reader of those dialects needs no conversion. The data file `grammar_estar_gerund.json` repeats these sources in its `source` field.
 
