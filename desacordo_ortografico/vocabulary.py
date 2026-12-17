@@ -321,7 +321,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     The gender change is "to_masculine", "to_feminine" or None. "keep_masculine" and
     "keep_feminine" mark a source word with both genders and a target with one: a chain
     of the other gender stays as written. The flag tells whether
-    the pair has a regular plural; a pair without one is left alone after a plural determiner,
+    the pair has a plural, regular or listed; a pair without one is left alone after a plural determiner,
     unless its source word is invariable: the invariable map then gives the target plural.
     The false friends map each singular and regular plural to its singular.
     """
@@ -460,7 +460,7 @@ def _keep_case(found: str, form: str) -> str:
 
 
 def convert_vocabulary(text: str, source: str, target: str) -> str:
-    """Replace words and phrases, singular and regular plural, of `source` by their `target` forms.
+    """Replace words and phrases, singular and plural, of `source` by their `target` forms.
 
     Only vocabulary changes: spelling and grammar stay as written. A false friend
     takes the equivalent of its sense in the sentence; without one it stays as written.
@@ -490,7 +490,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         if form is None:
             return match.group(0)
         if key != base:
-            form = _plural(form)
+            form = tugalex.false_friend_equivalent_plural(base, source, target, context) or _plural(form)
             if form is None:
                 return match.group(0)
         source_gender, target_gender = tugalex.false_friend_gender(base, source, target, context)
