@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.4.0a1) (2026-12-17)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.3.0a1...1.4.0a1)
+
+**Merged pull requests:**
+
+- feat: plurals of false friends with an irregular equivalent [\#238](https://github.com/TigreGotico/desacordo_ortografico/pull/238) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.3.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.3.0a1) (2026-12-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.2.0a2...1.3.0a1)
@@ -741,7 +749,6 @@
 - fix: give the VOLP forms of the concept\* words at ao1990-br [\#88](https://github.com/TigreGotico/desacordo_ortografico/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: keep the p of óptica in Brazilian spelling [\#87](https://github.com/TigreGotico/desacordo_ortografico/pull/87) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: drop the hyphen of hei-de, hás-de and heis-de at AO1990 [\#86](https://github.com/TigreGotico/desacordo_ortografico/pull/86) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: drop the 1971 circumflex in each part of a hyphenated word [\#85](https://github.com/TigreGotico/desacordo_ortografico/pull/85) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.18a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.18a2) (2026-11-18)
 
