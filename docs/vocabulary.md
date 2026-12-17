@@ -173,7 +173,7 @@ A false friend is a word that has a different sense in each lect. The function c
 2. Without a cue, the default sense of the source lect is chosen.
 3. The word takes the equivalent of the chosen sense. When that sense has no equivalent, the word stays as written.
 
-A false friend never goes through the pair table. Its plural takes the plural of its equivalent. The plural of a false friend is its regular -s plural, or for a word in -ão, its -ões, -ães or -ãos plural: "rojões" is the plural of "rojão". A plural of the equivalent is formed as described above. An equivalent with no regular plural leaves the word as written.
+A false friend never goes through the pair table. Its plural takes the plural of its equivalent. The plural of a false friend is its regular -s plural, or for a word in -ão, its -ões, -ães or -ãos plural: "rojões" is the plural of "rojão". The plural of the equivalent is the plural that `tugalex` stores for it, when it stores one: "pedestres" gives "peões", and "abacaxis" gives "ananases". Otherwise it is formed as described above. An equivalent with no plural of either kind leaves the word as written.
 
 When the two lects give the false friend different genders, the determiner and the possessive before it follow the gender of the equivalent, as for a pair. Adjectives do not follow. The determiner and possessive stay as written when the data gives a gender of "mf" or none on either side.
 
@@ -190,6 +190,16 @@ When the two lects give the false friend different genders, the determiner and t
 'Foi a lançar foguetes.'
 >>> convert_vocabulary("O banheiro da praia salvou a criança.", "pt-PT", "pt-BR")
 'O salva-vidas da praia salvou a criança.'
+>>> convert_vocabulary("Os pedestres esperam.", "pt-BR", "pt-PT")
+'Os peões esperam.'
+>>> convert_vocabulary("Comprei dois abacaxis.", "pt-BR", "pt-PT")
+'Comprei dois ananases.'
+>>> convert_vocabulary("As garotas chegaram.", "pt-BR", "pt-PT")
+'As raparigas chegaram.'
+>>> convert_vocabulary("As pedestres esperam.", "pt-BR", "pt-PT")
+'As pedestres esperam.'
+>>> convert_vocabulary("Faixa de pedestres.", "pt-BR", "pt-PT")
+'Passadeira.'
 ```
 
 The third sentence stays as written. Its cue "universidade" selects the pt-PT sense of "propina", and that sense has no pt-BR equivalent in the data. The adjective in "O banheiro está ocupado." stays "ocupado", because a verb stands between it and the noun. The cue "praia" selects the lifeguard sense of "banheiro" in pt-PT, and "O banheiro está ocupado." without a cue keeps its bathroom sense.
