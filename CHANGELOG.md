@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.3.0a1) (2026-12-17)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.2.0a2...1.3.0a1)
+
+**Merged pull requests:**
+
+- feat: irregular plurals and a common-gender guard in convert\_vocabulary [\#236](https://github.com/TigreGotico/desacordo_ortografico/pull/236) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.2.0a2](https://github.com/TigreGotico/desacordo_ortografico/tree/1.2.0a2) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.2.0a1...1.2.0a2)
@@ -738,10 +746,6 @@
 ## [0.3.18a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.18a2) (2026-11-18)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.18a1...0.3.18a2)
-
-**Merged pull requests:**
-
-- docs: sync README and docs with dev [\#84](https://github.com/TigreGotico/desacordo_ortografico/pull/84) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.18a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.18a1) (2026-11-18)
 
