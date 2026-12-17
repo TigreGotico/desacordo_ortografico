@@ -90,6 +90,10 @@ _PARTITIVES = {"um", "uma", "num", "numa", "dum", "duma", "nenhum", "nenhuma", "
 # cardinals with one form for both genders; they keep their form and do not end the chain
 _NUMERALS = {"três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze",
              "vinte", "trinta", "cem", "mil"}
+# adjectives with one form for both genders that stand before a noun; skipped like numerals
+_NEUTRAL_ADJECTIVES = {"melhor", "melhores", "pior", "piores", "maior", "maiores", "menor", "menores",
+                       "grande", "grandes", "jovem", "jovens", "principal", "principais",
+                       "excelente", "excelentes", "atual", "atuais", "actual", "actuais"}
 # a digit group such as 3, 1.000 or 10.000.000
 _DIGITS = re.compile(r"\d+(?:\.\d{3})*")
 # a count that takes the singular: "um ônibus", "1 ônibus"
@@ -177,7 +181,7 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
     A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. A pair
     ending in a numeral ("duas ou três") takes the core determiner before it. Otherwise
     the chain is the post-determiners, one core determiner, and one pre-determiner or partitive.
-    Numerals are skipped, so they neither belong to the chain nor end it.
+    Numerals and the adjectives of `_NEUTRAL_ADJECTIVES` are skipped, so they neither belong to the chain nor end it.
     """
     n = len(words)
     if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
@@ -187,7 +191,7 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
             return n - 3
         if _is_numeral(words[-1]):
             return n - 4 if n >= 4 and words[-4] in _CORE else n - 3
-    positions = [k for k, word in enumerate(words) if not _is_numeral(word)]
+    positions = [k for k, word in enumerate(words) if not (_is_numeral(word) or word in _NEUTRAL_ADJECTIVES)]
     start = _kept_chain_start([words[k] for k in positions], source_fem)
     return positions[start] if start < len(positions) else n
 
@@ -216,10 +220,15 @@ def _plural_context(pre: str) -> bool:
     """Whether the noun's own chain makes it plural.
 
     Read from the noun leftwards: a plural word or a numeral other than one makes it plural,
-    a singular determiner ends the chain. "ou" and "nem" join two counts.
+    a singular determiner ends the chain. "ou" and "nem" join two counts. A singular
+    adjective of `_NEUTRAL_ADJECTIVES` is skipped; a plural one makes the noun plural.
     """
     for word in reversed(_TOKEN.findall(pre.lower())):
         if word in ("ou", "nem"):
+            continue
+        if word in _NEUTRAL_ADJECTIVES:
+            if word.endswith("s"):
+                return True
             continue
         if _is_numeral(word):
             return word not in _SINGULAR_COUNTS
@@ -357,7 +366,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, "ou", "nem"}, key=len, reverse=True), r"\d+(?:\.\d{3})*"])
+    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, *_NEUTRAL_ADJECTIVES, "ou", "nem"}, key=len, reverse=True), r"\d+(?:\.\d{3})*"])
     pattern = re.compile(
         rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
