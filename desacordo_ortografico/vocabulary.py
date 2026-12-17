@@ -184,13 +184,17 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
     Numerals and the adjectives of `_NEUTRAL_ADJECTIVES` are skipped, so they neither belong to the chain nor end it.
     """
     n = len(words)
-    if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
-        return n - 4
-    if n >= 3 and words[-2] == "ou" and words[-3] in _CHANGING:
-        if words[-1] in _CHANGING:
-            return n - 3
-        if _is_numeral(words[-1]):
-            return n - 4 if n >= 4 and words[-4] in _CORE else n - 3
+    head = words
+    while head and head[-1] in _NEUTRAL_ADJECTIVES:
+        head = head[:-1]
+    m = len(head)
+    if m >= 4 and head[-4] == "nem" and head[-2] == "nem" and head[-3] in _CHANGING and head[-1] in _CHANGING:
+        return m - 4
+    if m >= 3 and head[-2] == "ou" and head[-3] in _CHANGING:
+        if head[-1] in _CHANGING:
+            return m - 3
+        if _is_numeral(head[-1]):
+            return m - 4 if m >= 4 and head[-4] in _CORE else m - 3
     positions = [k for k, word in enumerate(words) if not (_is_numeral(word) or word in _NEUTRAL_ADJECTIVES)]
     start = _kept_chain_start([words[k] for k in positions], source_fem)
     return positions[start] if start < len(positions) else n
@@ -220,15 +224,10 @@ def _plural_context(pre: str) -> bool:
     """Whether the noun's own chain makes it plural.
 
     Read from the noun leftwards: a plural word or a numeral other than one makes it plural,
-    a singular determiner ends the chain. "ou" and "nem" join two counts. A singular
-    adjective of `_NEUTRAL_ADJECTIVES` is skipped; a plural one makes the noun plural.
+    a singular determiner ends the chain. "ou" and "nem" join two counts.
     """
     for word in reversed(_TOKEN.findall(pre.lower())):
         if word in ("ou", "nem"):
-            continue
-        if word in _NEUTRAL_ADJECTIVES:
-            if word.endswith("s"):
-                return True
             continue
         if _is_numeral(word):
             return word not in _SINGULAR_COUNTS
@@ -236,14 +235,19 @@ def _plural_context(pre: str) -> bool:
     return False
 
 
-def _agree(pre: str, change: str | None) -> str:
+def _agree(pre: str, change: str | None, noun: str) -> str:
     """`pre` with its agreement chain moved to the gender that `change` names.
 
     Words before the chain keep their form, as in "Mesmo o time perdeu." and "Ela própria a tela consertou."
+    An adjective of `_NEUTRAL_ADJECTIVES` right before the noun with the other number is not
+    an adjective of the noun, so the chain stays: "Deu à jovem telas novas."
     """
     if not change or not pre:
         return pre
     tokens = list(_TOKEN.finditer(pre))
+    last = tokens[-1].group(0).lower()
+    if last in _NEUTRAL_ADJECTIVES and last.endswith("s") != noun.endswith("s"):
+        return pre
     start = _chain_start([t.group(0).lower() for t in tokens], change == "to_masculine")
     if start == len(tokens):
         return pre
@@ -500,7 +504,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         if {source_gender, target_gender} == {"m", "f"}:
             change = "to_masculine" if target_gender == "m" else "to_feminine"
         adjective[:] = [_agree_adjective(text, match.end(), change)]
-        return _agree(match["pre"], change) + _keep_case(match["word"], form)
+        return _agree(match["pre"], change, match["word"]) + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
         start, end = match.span("word")
@@ -519,11 +523,11 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         plural = _plural_context(pre)
         if plural and key in invariable:
             adjective[:] = [_agree_adjective(text, match.end(), change)]
-            return _agree(pre, change) + _keep_case(match["word"], invariable[key])
+            return _agree(pre, change, key) + _keep_case(match["word"], invariable[key])
         if not has_plural and plural:
             return match.group(0)
         adjective[:] = [_agree_adjective(text, match.end(), change)]
-        return _agree(pre, change) + _keep_case(match["word"], form)
+        return _agree(pre, change, key) + _keep_case(match["word"], form)
 
     adjective: list[tuple[int, int, str] | None] = []
 

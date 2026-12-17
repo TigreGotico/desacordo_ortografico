@@ -34,3 +34,27 @@ ROWS = [
 @pytest.mark.parametrize("text, lects, expected", ROWS)
 def test_adjective_before_noun(text, lects, expected):
     assert convert_vocabulary(text, *lects) == expected
+
+# A pair joined by "ou" or "nem" stays one chain when adjectives follow it.
+PAIRS = [
+    ("um ou outro grande time", BR_PT, "uma ou outra grande equipa"),
+    ("nem uma nem outra grande tela", BR_PT, "nem um nem outro grande ecrã"),
+    ("uma ou duas melhores telas", BR_PT, "um ou dois melhores ecrãs"),
+    ("os dois ou três maiores times", BR_PT, "as duas ou três maiores equipas"),
+    # an adjective with the other number than the noun is not an adjective of the noun
+    ("Deu à jovem telas novas.", BR_PT, "Deu à jovem ecrãs novos."),
+    ("Deu às jovens tela nova.", BR_PT, "Deu às jovens ecrã novo."),
+    ("Deu ao jovem ecrãs novos.", PT_BR, "Deu ao jovem telas novas."),
+    ("Entregou à jovem geladeira", BR_PT, "Entregou ao jovem frigorífico"),
+    ("As melhores guarda-redes", PT_BR, "As melhores guarda-redes"),
+    ("melhores guarda-redes", PT_BR, "melhores goleiros"),
+    # pedestre
+    ("A jovem pedestre caiu.", BR_PT, "A jovem pedestre caiu."),
+    ("Os melhores pedestres", BR_PT, "Os melhores peões"),
+    ("ruas pedestres", BR_PT, "ruas peões"),
+]
+
+
+@pytest.mark.parametrize("text, lects, expected", PAIRS)
+def test_pairs_and_number(text, lects, expected):
+    assert convert_vocabulary(text, *lects) == expected
