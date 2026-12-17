@@ -34,7 +34,8 @@ COMMON_GENDER = [
     ("Uma guarda-redes nova.", PT_BR, "Uma guarda-redes nova."),
     ("A carteirista fugiu.", PT_BR, "A punguista fugiu."),
     ("A punguista fugiu.", BR_PT, "A carteirista fugiu."),
-    ("A batedora fugiu.", BR_PT, "A batedora fugiu."),
+    ("Ela própria o guarda-redes viu.", PT_BR, "Ela própria o goleiro viu."),
+    ("Nenhuma guarda-redes.", PT_BR, "Nenhuma guarda-redes."),
     # "a" before the word reads as a feminine article, so the word stays
     ("Deu a bola a guarda-redes", PT_BR, "Deu a bola a guarda-redes"),
 ]
@@ -49,3 +50,21 @@ def test_common_gender_false_friend(monkeypatch):
     monkeypatch.setattr(tugalex, "false_friend_gender", lambda *args: ("mf", "m"))
     assert convert_vocabulary("A banheiro caiu.", *BR_PT) == "A banheiro caiu."
     assert convert_vocabulary("O banheiro caiu.", *BR_PT) == "O casa de banho caiu."
+
+
+# A false friend takes the plural that tugalex stores for its equivalent, then the regular plural.
+FALSE_FRIEND_PLURALS = [
+    ("Os pedestres esperam.", BR_PT, "Os peões esperam."),
+    ("Vi dois pedestres.", BR_PT, "Vi dois peões."),
+    ("Comprei dois abacaxis.", BR_PT, "Comprei dois ananases."),
+    ("As garotas chegaram.", BR_PT, "As raparigas chegaram."),
+    ("As pedestres esperam.", BR_PT, "As pedestres esperam."),
+    ("Vias pedestres.", BR_PT, "Vias pedestres."),
+    ("Faixa de pedestres.", BR_PT, "Passadeira."),
+    ("O pedestre atravessou.", BR_PT, "O peão atravessou."),
+]
+
+
+@pytest.mark.parametrize("text, lects, expected", FALSE_FRIEND_PLURALS)
+def test_false_friend_plural(text, lects, expected):
+    assert convert_vocabulary(text, *lects) == expected
