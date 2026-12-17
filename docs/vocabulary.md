@@ -38,6 +38,7 @@ see: `api.md`, `quickstart.md`, `index.md`
 - Two determiners joined by "ou" or by "nem ... nem" agree together when they stand directly before the noun: "um ou outro time" gives "uma ou outra equipa", and "nem uma nem outra tela" gives "nem um nem outro ecrã".
 - Without a core determiner, a pre-determiner or a partitive directly before the noun is the chain: "Toda tela quebrou." gives "Todo ecrã quebrou.".
 - A cardinal numeral with one form for both genders, such as "três", "quatro", "cem" or a digit, is skipped when the chain is read. It keeps its form: "Os três times chegaram." gives "As três equipas chegaram.", and "As 3 telas" gives "Os 3 ecrãs".
+- An adjective with one form for both genders that stands before a noun is skipped in the same way. The list is "melhor", "pior", "maior", "menor", "grande", "jovem", "principal", "excelente", "atual" and "actual", with their plurals. A plural one makes the noun plural: "As melhores telas" gives "Os melhores ecrãs", and "Os melhores guarda-redes" gives "Os melhores goleiros". A word of this list that is not before a noun does not join the chain: "Vi melhor a tela." gives "Vi melhor o ecrã.".
 - A word before the article keeps its form. "a outra" in "a outra a geladeira" keeps "outra", and "Ele comeu todo o bolo e viu a tela." gives "Ele comeu todo o bolo e viu o ecrã.": "todo" belongs to "bolo", not to "tela".
 
 ```python
@@ -47,6 +48,22 @@ see: `api.md`, `quickstart.md`, `index.md`
 'Toda a equipa chegou.'
 >>> convert_vocabulary("Mesmo o time perdeu.", "pt-BR", "pt-PT")
 'Mesmo a equipa perdeu.'
+>>> convert_vocabulary("A melhor tela.", "pt-BR", "pt-PT")
+'O melhor ecrã.'
+>>> convert_vocabulary("Os melhores guarda-redes.", "pt-PT", "pt-BR")
+'Os melhores goleiros.'
+>>> convert_vocabulary("Vi melhor a tela.", "pt-BR", "pt-PT")
+'Vi melhor o ecrã.'
+>>> convert_vocabulary("A bela tela.", "pt-BR", "pt-PT")
+'A bela ecrã.'
+>>> convert_vocabulary("Deu à jovem telas novas.", "pt-BR", "pt-PT")
+'Deu à jovem ecrãs novos.'
+>>> convert_vocabulary("Entregou à jovem geladeira", "pt-BR", "pt-PT")
+'Entregou ao jovem frigorífico'
+>>> convert_vocabulary("ruas pedestres", "pt-BR", "pt-PT")
+'ruas peões'
+>>> convert_vocabulary("um ou outro grande time", "pt-BR", "pt-PT")
+'uma ou outra grande equipa'
 >>> convert_vocabulary("Uma comprou a tela e a outra a geladeira.", "pt-BR", "pt-PT")
 'Uma comprou o ecrã e a outra o frigorífico.'
 >>> convert_vocabulary("Nem uma nem outra tela.", "pt-BR", "pt-PT")
@@ -163,7 +180,7 @@ A preposition "a" has the form of a feminine article, and the function does not 
 
 ## Known limit
 
-An adjective that is not directly after the noun, or not on the list of the adjective step, stays as written: "A tela está quebrada" gives "O ecrã está quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". An article before a coordinated pair keeps its form: "Vi a mesma ou outra tela." gives "Vi a mesmo ou outro ecrã.", where "a" should be "o" (issue #210). Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
+An adjective before the noun that is not in the list of the chain step ends the chain: "A bela tela" gives "A bela ecrã". An adjective of the chain list with the other number than the noun does not belong to the noun, so the chain stays: "Deu à jovem telas novas." gives "Deu à jovem ecrãs novos.". When the numbers match, the sentence is ambiguous: "jovem" can be a noun or an adjective, and "Entregou à jovem geladeira" gives "Entregou ao jovem frigorífico". The adjective "pedestre" after a noun that is not a cue converts as the person: "ruas pedestres" gives "ruas peões". An adjective that is not directly after the noun, or not on the list of the adjective step, stays as written: "A tela está quebrada" gives "O ecrã está quebrada". A preposition "a" before a noun changes as an article: "Vou a tela" gives "Vou o ecrã". The function does not tell the preposition from the article. A word that stands before an article and is not a pre-determiner keeps its form. "Mesmo o time perdeu" gives "Mesmo a equipa perdeu". An article before a coordinated pair keeps its form: "Vi a mesma ou outra tela." gives "Vi a mesmo ou outro ecrã.", where "a" should be "o" (issue #210). Check such a text by hand. When the data gives a false friend no single gender on one side, the determiner before it stays as written: "Comprei uma camisola nova." gives "Comprei uma suéter nova."
 
 ## False friends
 

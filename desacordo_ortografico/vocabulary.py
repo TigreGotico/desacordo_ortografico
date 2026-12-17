@@ -90,6 +90,10 @@ _PARTITIVES = {"um", "uma", "num", "numa", "dum", "duma", "nenhum", "nenhuma", "
 # cardinals with one form for both genders; they keep their form and do not end the chain
 _NUMERALS = {"três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze",
              "vinte", "trinta", "cem", "mil"}
+# adjectives with one form for both genders that stand before a noun; skipped like numerals
+_NEUTRAL_ADJECTIVES = {"melhor", "melhores", "pior", "piores", "maior", "maiores", "menor", "menores",
+                       "grande", "grandes", "jovem", "jovens", "principal", "principais",
+                       "excelente", "excelentes", "atual", "atuais", "actual", "actuais"}
 # a digit group such as 3, 1.000 or 10.000.000
 _DIGITS = re.compile(r"\d+(?:\.\d{3})*")
 # a count that takes the singular: "um ônibus", "1 ônibus"
@@ -177,17 +181,21 @@ def _chain_start(words: list[str], source_fem: bool) -> int:
     A coordinated pair ("um ou outro", "nem uma nem outra") is the whole chain. A pair
     ending in a numeral ("duas ou três") takes the core determiner before it. Otherwise
     the chain is the post-determiners, one core determiner, and one pre-determiner or partitive.
-    Numerals are skipped, so they neither belong to the chain nor end it.
+    Numerals and the adjectives of `_NEUTRAL_ADJECTIVES` are skipped, so they neither belong to the chain nor end it.
     """
     n = len(words)
-    if n >= 4 and words[-4] == "nem" and words[-2] == "nem" and words[-3] in _CHANGING and words[-1] in _CHANGING:
-        return n - 4
-    if n >= 3 and words[-2] == "ou" and words[-3] in _CHANGING:
-        if words[-1] in _CHANGING:
-            return n - 3
-        if _is_numeral(words[-1]):
-            return n - 4 if n >= 4 and words[-4] in _CORE else n - 3
-    positions = [k for k, word in enumerate(words) if not _is_numeral(word)]
+    head = words
+    while head and head[-1] in _NEUTRAL_ADJECTIVES:
+        head = head[:-1]
+    m = len(head)
+    if m >= 4 and head[-4] == "nem" and head[-2] == "nem" and head[-3] in _CHANGING and head[-1] in _CHANGING:
+        return m - 4
+    if m >= 3 and head[-2] == "ou" and head[-3] in _CHANGING:
+        if head[-1] in _CHANGING:
+            return m - 3
+        if _is_numeral(head[-1]):
+            return m - 4 if m >= 4 and head[-4] in _CORE else m - 3
+    positions = [k for k, word in enumerate(words) if not (_is_numeral(word) or word in _NEUTRAL_ADJECTIVES)]
     start = _kept_chain_start([words[k] for k in positions], source_fem)
     return positions[start] if start < len(positions) else n
 
@@ -227,14 +235,19 @@ def _plural_context(pre: str) -> bool:
     return False
 
 
-def _agree(pre: str, change: str | None) -> str:
+def _agree(pre: str, change: str | None, noun: str) -> str:
     """`pre` with its agreement chain moved to the gender that `change` names.
 
     Words before the chain keep their form, as in "Mesmo o time perdeu." and "Ela própria a tela consertou."
+    An adjective of `_NEUTRAL_ADJECTIVES` right before the noun whose number differs from its head is not
+    an adjective of the noun, so the chain stays: "Deu à jovem telas novas."
     """
     if not change or not pre:
         return pre
     tokens = list(_TOKEN.finditer(pre))
+    last = tokens[-1].group(0).lower()
+    if last in _NEUTRAL_ADJECTIVES and last.endswith("s") != noun.split()[0].lower().endswith("s"):
+        return pre
     start = _chain_start([t.group(0).lower() for t in tokens], change == "to_masculine")
     if start == len(tokens):
         return pre
@@ -357,7 +370,7 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
     for plural, entry in plurals.items():
         forms.setdefault(plural, entry)
     phrases = sorted({*forms, *friend_base}, key=len, reverse=True)
-    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, "ou", "nem"}, key=len, reverse=True), r"\d+(?:\.\d{3})*"])
+    chain = "|".join([*sorted({*_CHANGING, *_NUMERALS, *_NEUTRAL_ADJECTIVES, "ou", "nem"}, key=len, reverse=True), r"\d+(?:\.\d{3})*"])
     pattern = re.compile(
         rf"(?P<pre>(?:(?<![\w-])(?:{chain})\s+)*)"
         rf"(?<![\w-])(?P<word>{'|'.join(re.escape(p) for p in phrases)})(?![\w-])",
@@ -491,7 +504,7 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         if {source_gender, target_gender} == {"m", "f"}:
             change = "to_masculine" if target_gender == "m" else "to_feminine"
         adjective[:] = [_agree_adjective(text, match.end(), change)]
-        return _agree(match["pre"], change) + _keep_case(match["word"], form)
+        return _agree(match["pre"], change, match["word"]) + _keep_case(match["word"], form)
 
     def swap(match: re.Match) -> str:
         start, end = match.span("word")
@@ -510,11 +523,11 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         plural = _plural_context(pre)
         if plural and key in invariable:
             adjective[:] = [_agree_adjective(text, match.end(), change)]
-            return _agree(pre, change) + _keep_case(match["word"], invariable[key])
+            return _agree(pre, change, key) + _keep_case(match["word"], invariable[key])
         if not has_plural and plural:
             return match.group(0)
         adjective[:] = [_agree_adjective(text, match.end(), change)]
-        return _agree(pre, change) + _keep_case(match["word"], form)
+        return _agree(pre, change, key) + _keep_case(match["word"], form)
 
     adjective: list[tuple[int, int, str] | None] = []
 
