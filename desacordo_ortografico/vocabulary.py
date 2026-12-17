@@ -239,14 +239,14 @@ def _agree(pre: str, change: str | None, noun: str) -> str:
     """`pre` with its agreement chain moved to the gender that `change` names.
 
     Words before the chain keep their form, as in "Mesmo o time perdeu." and "Ela própria a tela consertou."
-    An adjective of `_NEUTRAL_ADJECTIVES` right before the noun with the other number is not
+    An adjective of `_NEUTRAL_ADJECTIVES` right before the noun whose number differs from its head is not
     an adjective of the noun, so the chain stays: "Deu à jovem telas novas."
     """
     if not change or not pre:
         return pre
     tokens = list(_TOKEN.finditer(pre))
     last = tokens[-1].group(0).lower()
-    if last in _NEUTRAL_ADJECTIVES and last.endswith("s") != noun.endswith("s"):
+    if last in _NEUTRAL_ADJECTIVES and last.endswith("s") != noun.split()[0].lower().endswith("s"):
         return pre
     start = _chain_start([t.group(0).lower() for t in tokens], change == "to_masculine")
     if start == len(tokens):

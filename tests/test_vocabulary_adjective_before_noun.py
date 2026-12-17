@@ -43,6 +43,11 @@ PAIRS = [
     ("os dois ou três maiores times", BR_PT, "as duas ou três maiores equipas"),
     # an adjective with the other number than the noun is not an adjective of the noun
     ("Deu à jovem telas novas.", BR_PT, "Deu à jovem ecrãs novos."),
+    ("Deu à jovem casas de banho.", PT_BR, "Deu à jovem banheiros."),
+    ("As melhores casas de banho.", PT_BR, "Os melhores banheiros."),
+    ("Uma das melhores casas de banho.", PT_BR, "Um dos melhores banheiros."),
+    ("AS MAIORES TELAS.", BR_PT, "OS MAIORES ECRÃS."),
+    ("DEU À JOVEM TELAS.", BR_PT, "DEU À JOVEM ECRÃS."),
     ("Deu às jovens tela nova.", BR_PT, "Deu às jovens ecrã novo."),
     ("Deu ao jovem ecrãs novos.", PT_BR, "Deu ao jovem telas novas."),
     ("Entregou à jovem geladeira", BR_PT, "Entregou ao jovem frigorífico"),
