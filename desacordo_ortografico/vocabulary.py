@@ -284,11 +284,34 @@ def _genders(pos: str) -> tuple[str, str] | None:
     return (found[0], found[1]) if found[0] and found[1] and found[0] != found[1] else None
 
 
+def _common_target(pos: str, side: int) -> str | None:
+    """Gender of the target word when the source word has both genders and the target has one.
+
+    The field reads "br / pt", as in "nome masculino / nome de dois géneros". `side` is 0
+    when pt-BR is the source.
+    """
+    parts = pos.split("/")
+    if len(parts) != 2:
+        return None
+    found = ["mf" if "dois géneros" in part else next((g for g in ("feminino", "masculino") if g in part), None)
+             for part in parts]
+    return found[1 - side] if found[side] == "mf" and found[1 - side] in ("feminino", "masculino") else None
+
+
+def _carries_other_gender(pre: str, target: str) -> bool:
+    """Whether the agreement chain in `pre` has a word of the gender that `target` ("m" or "f") excludes."""
+    words = [w.lower() for w in _TOKEN.findall(pre)]
+    other = _TO_MASCULINE if target == "m" else _TO_FEMININE
+    return any(w in other for w in words[_chain_start(words, target == "m"):])
+
+
 @lru_cache(maxsize=2)
 def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bool]], dict[str, str], dict[str, str]]:
     """Pattern of the source words, per word its target and the gender change, and the false friends.
 
-    The gender change is "to_masculine", "to_feminine" or None. The flag tells whether
+    The gender change is "to_masculine", "to_feminine" or None. "keep_masculine" and
+    "keep_feminine" mark a source word with both genders and a target with one: a chain
+    of the other gender stays as written. The flag tells whether
     the pair has a regular plural; a pair without one is left alone after a plural determiner,
     unless its source word is invariable: the invariable map then gives the target plural.
     The false friends map each singular and regular plural to its singular.
@@ -315,9 +338,17 @@ def _table(source: str) -> tuple[re.Pattern, dict[str, tuple[str, str | None, bo
         change = None
         if genders:
             change = "to_masculine" if genders[1 - side] == "masculino" else "to_feminine"
-        plural, plural_form = _plural(word), _plural(form)
+        elif target_gender := _common_target(pair["pos"], side):
+            change = "keep_masculine" if target_gender == "masculino" else "keep_feminine"
+        if "plural" in pair:
+            own, other = ("br", "pt") if side == 0 else ("pt", "br")
+            plural, plural_form = pair["plural"][own].lower(), pair["plural"][other].lower()
+        else:
+            plural, plural_form = _plural(word), _plural(form)
         forms[word] = (form, change, bool(plural and plural_form))
-        if plural and plural_form:
+        if plural == word and plural_form:
+            invariable[word] = plural_form
+        elif plural and plural_form:
             plurals[plural] = (plural_form, change, True)
         elif plural and _invariable_word(form):
             plurals[plural] = (form, change, True)
@@ -454,6 +485,8 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
             if form is None:
                 return match.group(0)
         source_gender, target_gender = tugalex.false_friend_gender(base, source, target, context)
+        if source_gender == "mf" and target_gender in ("m", "f") and _carries_other_gender(match["pre"], target_gender):
+            return match.group(0)
         change = None
         if {source_gender, target_gender} == {"m", "f"}:
             change = "to_masculine" if target_gender == "m" else "to_feminine"
@@ -470,6 +503,10 @@ def convert_vocabulary(text: str, source: str, target: str) -> str:
         key = match["word"].lower()
         form, change, has_plural = forms[key]
         pre = match["pre"]
+        if change in ("keep_masculine", "keep_feminine"):
+            if _carries_other_gender(pre, "m" if change == "keep_masculine" else "f"):
+                return match.group(0)
+            change = None
         plural = _plural_context(pre)
         if plural and key in invariable:
             adjective[:] = [_agree_adjective(text, match.end(), change)]

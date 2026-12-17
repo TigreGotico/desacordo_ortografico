@@ -50,7 +50,6 @@ MUST_STAY = [
     ("Ela viu o time e a tela.", "pt-BR", "pt-PT", "Ela viu a equipa e o ecrã."),
     ("Mesmo o time perdeu.", "pt-BR", "pt-PT", "Mesmo a equipa perdeu."),
     ("Segundo o time, a tela quebrou.", "pt-BR", "pt-PT", "Segundo a equipa, o ecrã quebrou."),
-    ("Os goleiros entraram.", "pt-BR", "pt-PT", "Os goleiros entraram."),
 ]
 
 # Each plural below converts because both forms now have a regular plural: -r adds -es,

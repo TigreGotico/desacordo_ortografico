@@ -120,7 +120,7 @@ A template slot holds a name that a caller fills later. The function leaves ever
 
 The regular plural of the first word of a form depends on its last letter. A vowel takes -s: "tela" gives "telas". The letters -r and -z take -es: "utilizador" gives "utilizadores". The letter -m takes -ns: "trem" gives "trens". A head in -l takes -ais after -a ("animal" gives "animais"), -óis after -o ("lençol" gives "lençóis") and -uis after -u ("azul" gives "azuis"). After -e, it takes -éis ("papel" gives "papéis") unless the word has a written accent, which then takes -eis ("telemóvel" gives "telemóveis"). A head in -il has no regular plural here. In a phrase, the first word takes the plural: "carteiras de motorista". The plural determiners and possessives swap with the gender as before: "as telas" gives "os ecrãs".
 
-A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares" and "telemóvel" has the plural "telemóveis", so "Comprei dois celulares." gives "Comprei dois telemóveis.". A form in -ão, a form in -il and a form with a hyphen have no regular plural here: "caminhão", "fácil" and "guarda-redes". After a plural determiner, such a word stays as written: "os caminhões" stays. A word in -s has one form for both numbers. It is plural when the chain before it has a plural word or a number other than one, and then it takes the plural of the other form: "Os ônibus chegaram." gives "Os autocarros chegaram.", and "O ônibus chegou." gives "O autocarro chegou.".
+A pair converts its plural only when both forms have a regular plural. "celular" has the plural "celulares" and "telemóvel" has the plural "telemóveis", so "Comprei dois celulares." gives "Comprei dois telemóveis.". A form in -ão, a form in -il and a form with a hyphen have no regular plural here: "fácil" and "guarda-redes". After a plural determiner, such a word stays as written, unless its pair lists the plural. A pair can list the plural of each form in the `plural` field of `tugalex`. The function then uses the listed plural in place of the regular one: "caminhões" gives "camiões", "cafés da manhã" gives "pequenos-almoços" and "goleiros" gives "guarda-redes". A word in -s has one form for both numbers. It is plural when the chain before it has a plural word or a number other than one, and then it takes the plural of the other form: "Os ônibus chegaram." gives "Os autocarros chegaram.", and "O ônibus chegou." gives "O autocarro chegou.".
 
 ```python
 >>> convert_vocabulary("Os usuários entraram.", "pt-BR", "pt-PT")
@@ -129,6 +129,36 @@ A pair converts its plural only when both forms have a regular plural. "celular"
 'Os comboios chegaram.'
 >>> convert_vocabulary("Comprei dois celulares.", "pt-BR", "pt-PT")
 'Comprei dois telemóveis.'
+```
+
+"guarda-redes" has one form for both numbers, so the determiner gives the number. Without a determiner, the word takes the singular.
+
+```python
+>>> convert_vocabulary("Os caminhões chegaram.", "pt-BR", "pt-PT")
+'Os camiões chegaram.'
+>>> convert_vocabulary("Os cafés da manhã são caros.", "pt-BR", "pt-PT")
+'Os pequenos-almoços são caros.'
+>>> convert_vocabulary("Os guarda-redes caíram.", "pt-PT", "pt-BR")
+'Os goleiros caíram.'
+>>> convert_vocabulary("O guarda-redes caiu.", "pt-PT", "pt-BR")
+'O goleiro caiu.'
+```
+
+## Words with both genders
+
+Some words have one form for both genders: "guarda-redes" in pt-PT is masculine or feminine, and "goleiro" in pt-BR is masculine only. When the source word has both genders, the target has one, and the determiners before the word have the other gender, the function leaves the word and the determiners as written. "A guarda-redes caiu." stays, and so do "As guarda-redes caíram." and "Uma guarda-redes nova.". The same holds for a false friend that the data marks with both genders on the source side. A pair with both genders on both sides converts as usual: "A punguista fugiu." gives "A carteirista fugiu.".
+
+A preposition "a" has the form of a feminine article, and the function does not tell them apart. "Deu a bola a guarda-redes" stays as written.
+
+```python
+>>> convert_vocabulary("A guarda-redes caiu.", "pt-PT", "pt-BR")
+'A guarda-redes caiu.'
+>>> convert_vocabulary("Uma guarda-redes nova.", "pt-PT", "pt-BR")
+'Uma guarda-redes nova.'
+>>> convert_vocabulary("A punguista fugiu.", "pt-BR", "pt-PT")
+'A carteirista fugiu.'
+>>> convert_vocabulary("Deu a bola a guarda-redes", "pt-PT", "pt-BR")
+'Deu a bola a guarda-redes'
 ```
 
 ## Known limit
