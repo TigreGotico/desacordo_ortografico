@@ -2,10 +2,10 @@
 
 <!-- agent-hint
 covers: every public name of the package with its signature and default, the detection markers and confidence table, and the known limits
-source: `desacordo_ortografico/__init__.py`, `desacordo_ortografico/convert.py:convert`, `desacordo_ortografico/detect.py:_CONFIDENCE`, `desacordo_ortografico/lexicon.py`, `desacordo_ortografico/cli.py`
+source: `desacordo_ortografico/__init__.py`, `desacordo_ortografico/convert.py:convert`, `desacordo_ortografico/detect.py:_CONFIDENCE`, `desacordo_ortografico/lexicon.py`, `desacordo_ortografico/cli.py`, `desacordo_ortografico/mwl.py`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/api.md > $d/a.txt && python -I -m doctest $d/a.txt
-see: `features.md`, `quickstart.md`, `orthographies.md`, `index.md`
+see: `features.md`, `quickstart.md`, `orthographies.md`, `mwl.md`, `index.md`
 -->
 
 This page lists the public names of `desacordo_ortografico` with their signatures and defaults. The conversion features have [their own page](features.md).
@@ -72,6 +72,16 @@ Each edge of the norm graph is an ordered list of feature steps. [Conversion fea
 ## `detect_sister(text) -> NotPortuguese | None`
 
 The guard alone, without the Portuguese classifier.
+
+## `mwl`
+
+The opt-in `desacordo_ortografico.mwl` module is not exported from the package top level. It provides:
+
+- `convert_mwl(text, source, target) -> str`: converts only `mwl-convencao-1999` to `mwl-adenda`. Every other pair, including any pair with `mwl-pre-convencao`, raises `ValueError`.
+- `detect_mwl(text) -> str | None`: returns `mwl-pre-convencao`, `mwl-convencao-1999`, `mwl-adenda`, or `None` when the text has no spelling evidence.
+- `label_mwl(text) -> list[tuple[str, str | None]]`: returns one `(sentence, label)` pair per sentence.
+
+All three functions normalize input to NFC. See [Mirandese spelling norms](mwl.md) for the conversion scope, examples, label rules, and sources.
 
 ## Detection markers (`method="rules"`)
 

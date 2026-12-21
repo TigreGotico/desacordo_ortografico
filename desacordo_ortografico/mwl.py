@@ -5,13 +5,17 @@ word rows in ``data/mwl.json``; a form without a row stays as written.  This is
 deliberate: the Convencao uses the circumflex for several different purposes,
 and removing it everywhere changes the pronunciation of some words.
 
-The label ids are the ones agreed with textnorm.  Pre-Convencao text is
-flag-only until each of its spelling patterns has a source.
+Use ``convert_mwl(text, CONVENCAO_1999, ADENDA)`` for the conversion,
+``detect_mwl(text)`` for one norm label, and ``label_mwl(text)`` for one label
+per sentence.  Input is NFC-normalized.  The label ids are the ones agreed
+with textnorm.  Pre-Convencao text is flag-only until each of its spelling
+patterns has a source.
 """
 from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -28,17 +32,20 @@ _ROWS = {row["form"]: row["value"] for row in _DATA["rows"]}
 _VALUES = frozenset(_ROWS.values())
 _SOURCES = tuple(_DATA["_sources"])
 
-# Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900):
-# these spellings occur in the pre-Convencao text.  They are evidence for
-# the flag, not conversion rules.  nuôsso is NOT in this set: the Convencao
-# writes it (possessive table, printed p. 33), so it labels Convencao 1999.
-_PRE_CONVENCAO_FORMS = frozenset({
-    "nôusso", "bôusso", "bitôsso", "fuòral", "suòlo", "fúran", "diêra",
-})
+# Leite de Vasconcellos, Estudos de philologia mirandesa, vol. 1 (1900),
+# printed p. 197 (PDF p. 221), section 21 d),
+# https://archive.org/details/estudosdephilolo01vascuoft:
+# "Accentuo com accento grave as vogaes atonas abertas" (sàdio, vèdor, corar).
+# This general rule is flag-only evidence; no word-specific pre-Convencao
+# list is used.  nuôsso is NOT pre-Convencao evidence: the Convencao
+# possessive table writes it, so it labels Convencao 1999.
 _GRAVE_ACCENTS = frozenset("àèìòù")
-# Ferreira, scrita.md line 409: after the Primeira Adenda no word carries a
-# circumflex, so a rising-diphthong circumflex labels the Convencao spelling.
-# Ambiguous words (mirandês, mirandés) carry no label: both norms write them.
+# Amadeu Ferreira, "Scrita i assentos", https://sendim.net/gramatica/scrita
+# (saved copy scrita.md line 409): "Apuis de la Purmeira Adenda a la Cumbençon
+# Ourtográfica de la Lhéngua Mirandesa nun hai palabras cun assento circunflexo".
+# A rising-diphthong circumflex therefore
+# labels the Convencao spelling.  Ambiguous words (mirandês, mirandés) carry
+# no label: both norms write them.
 _RISING_DIPHTHONGS = ("iê", "uô", "yê")
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?…])\s+|\n+")
 
@@ -54,6 +61,7 @@ def convert_mwl(text: str, source: str, target: str) -> str:
     Only ``mwl-convencao-1999`` to ``mwl-adenda`` is supported.  The
     pre-Convencao norm is flag-only, and every other pair is rejected.
     """
+    text = unicodedata.normalize("NFC", text)
     if source == PRE_CONVENCAO or target == PRE_CONVENCAO:
         raise ValueError("mwl-pre-convencao is flag-only; no conversion is supported")
     if source == CONVENCAO_1999 and target == ADENDA:
@@ -62,7 +70,7 @@ def convert_mwl(text: str, source: str, target: str) -> str:
 
 
 def _is_pre_convencao(word: str) -> bool:
-    return word in _PRE_CONVENCAO_FORMS or any(c in word for c in _GRAVE_ACCENTS)
+    return any(c in word for c in _GRAVE_ACCENTS)
 
 
 def _is_convencao_1999(word: str) -> bool:
@@ -80,6 +88,7 @@ def detect_mwl(text: str) -> Optional[str]:
     wins over Adenda evidence when a sentence contains both.  No evidence
     returns None rather than guessing a norm.
     """
+    text = unicodedata.normalize("NFC", text)
     tokens = [word.lower() for word in words(text)]
     if any(_is_pre_convencao(word) for word in tokens):
         return PRE_CONVENCAO
@@ -92,6 +101,7 @@ def detect_mwl(text: str) -> Optional[str]:
 
 def label_mwl(text: str) -> list[tuple[str, Optional[str]]]:
     """Return ``(sentence, label)`` pairs for the sentences in ``text``."""
+    text = unicodedata.normalize("NFC", text)
     return [
         (sentence, detect_mwl(sentence))
         for sentence in _SENTENCE_SPLIT.split(text.strip())

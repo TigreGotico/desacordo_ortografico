@@ -1,4 +1,5 @@
 import json
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -31,6 +32,11 @@ def test_conversion_preserves_case_and_punctuation():
     assert convert_mwl(
         "Tiêrra i puôrta. MUÔRTE! Muôrte?", CONVENCAO, ADENDA
     ) == "Tierra i puorta. MUORTE! Muorte?"
+
+
+def test_convert_mwl_normalizes_nfd_input():
+    text = unicodedata.normalize("NFD", "Tiêrra i puôrta. MUÔRTE!")
+    assert convert_mwl(text, CONVENCAO, ADENDA) == "Tierra i puorta. MUORTE!"
 
 
 @pytest.mark.parametrize(
@@ -105,6 +111,16 @@ def test_mwl_table_exists_and_every_row_has_boolean_curation_and_sources():
         assert set(row) == {"form", "value", "source", "curated"}
         assert isinstance(row["curated"], bool)
         assert row["form"] and row["value"]
-        assert "Convenção" in row["source"]
-        assert "scrita.md" in row["source"]
-        assert row["source"] in table["_sources"]
+        source = row["source"]
+        assert "Convenção" in source
+        assert row["form"] in source
+        assert row["value"] in source
+        assert "ISBN 972-96404-5-9" in source
+        assert (
+            "https://mirandadodouro.jfreguesia.com/images/stories/PDF/"
+            "convencaomirandes.pdf" in source
+        )
+        assert "https://sendim.net/gramatica/scrita" in source
+        assert "Apuis de la Purmeira Adenda" in source
+        assert "saved copy scrita.md line 409" in source
+        assert source in table["_sources"]

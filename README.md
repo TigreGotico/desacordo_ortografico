@@ -2,13 +2,13 @@
 
 <!-- agent-hint
 covers: what the package does, how to install it and the first detect and convert calls
-source: `desacordo_ortografico/__init__.py`, `desacordo_ortografico/convert.py:convert`, `desacordo_ortografico/detect.py:detect`
+source: `desacordo_ortografico/__init__.py`, `desacordo_ortografico/convert.py:convert`, `desacordo_ortografico/detect.py:detect`, `desacordo_ortografico/mwl.py`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' README.md > $d/r.txt && python -I -m doctest $d/r.txt
-see: `docs/index.md`, `docs/quickstart.md`, `AGENTS.md`
+see: `docs/index.md`, `docs/quickstart.md`, `docs/mwl.md`, `AGENTS.md`
 -->
 
-`desacordo_ortografico` converts Portuguese text between spelling norms: the pre-1911 etymological writing, the Reforma de 1911, the Brazilian norms of 1943 and 1971, the European norms of 1945 and 1973, and the Acordo Ortográfico de 1990 (AO1990) in its European and Brazilian forms. It also detects which norm a text follows, and it flags Mirandese, Galician and Barranquenho text instead of converting it.
+`desacordo_ortografico` converts Portuguese text between spelling norms: the pre-1911 etymological writing, the Reforma de 1911, the Brazilian norms of 1943 and 1971, the European norms of 1945 and 1973, and the Acordo Ortográfico de 1990 (AO1990) in its European and Brazilian forms. It also detects which norm a text follows. The Portuguese `detect()` and `convert()` calls flag Mirandese, Galician and Barranquenho text instead of converting it; the separate opt-in `mwl` module converts seven sourced Mirandese Convenção 1999 word rows to the Primeira Adenda (see [docs/mwl.md](docs/mwl.md)).
 
 Try it in your browser: [TigreGotico/desacordo_ortografico on Hugging Face](https://huggingface.co/spaces/TigreGotico/desacordo_ortografico).
 
