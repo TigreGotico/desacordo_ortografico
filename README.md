@@ -54,7 +54,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 |---|---|
 | [docs/quickstart.md](docs/quickstart.md) | Install, detection, conversion, the command line and the full result object, with real output |
 | [docs/api.md](docs/api.md) | Every public name, its signature and its default |
-| [docs/features.md](docs/features.md) | The 28 conversion features and what each one changes |
+| [docs/features.md](docs/features.md) | The 29 conversion features and what each one changes |
 | [docs/orthographies.md](docs/orthographies.md) | The eight norms, their graph and the official source of each rule |
 | [docs/data.md](docs/data.md) | The JSON data files and the Hugging Face datasets |
 | [docs/vocabulary.md](docs/vocabulary.md) | `convert_vocabulary`: the pt-BR and pt-PT word and phrase swap and the words it never changes |
