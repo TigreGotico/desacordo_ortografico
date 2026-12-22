@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.5.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.4.1a1...1.5.0a1)
+
+**Merged pull requests:**
+
+- feat: add Mirandese Convencao 1999 to Primeira Adenda converter and norm labels [\#239](https://github.com/TigreGotico/desacordo_ortografico/pull/239) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.1a1](https://github.com/TigreGotico/desacordo_ortografico/tree/1.4.1a1) (2026-12-17)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.4.0a1...1.4.1a1)
@@ -755,7 +763,6 @@
 - fix: derive the plural of a VOLP row whose quote notes the plural vowel [\#91](https://github.com/TigreGotico/desacordo_ortografico/pull/91) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: give the name Ester for pre-1911 Esther [\#90](https://github.com/TigreGotico/desacordo_ortografico/pull/90) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: give the VOLP forms of the concept\* words at ao1990-br [\#88](https://github.com/TigreGotico/desacordo_ortografico/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: keep the p of óptica in Brazilian spelling [\#87](https://github.com/TigreGotico/desacordo_ortografico/pull/87) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.18a2](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.18a2) (2026-11-18)
 
