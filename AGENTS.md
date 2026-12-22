@@ -40,7 +40,7 @@ Use uv, never pip. The `benchmark` extra adds `matplotlib` for the plot script. 
 
 1. Every row of `data/spelling.json` names its edge and its source, and its `curated` flag is a boolean. A test enforces both ([data.md](docs/data.md)).
 2. Data files are JSON, and the wheel ships `data/*.json` ([data.md](docs/data.md#files-in-the-wheel)).
-3. Each rule file lists its `_sources`, and each word row of the spelling table cites its source. A VOLP row with no source says so ([orthographies.md](docs/orthographies.md)).
+3. Each rule file lists its `_sources`, or names them in a `source` field (`grammar_*.json`), and each word row of the spelling table cites its source. A VOLP row with no source says so ([orthographies.md](docs/orthographies.md)).
 4. `convert()` reads the spelling table, not the tugalex lists. `tugalex` supplies the word list, and its floor is `>=2.4.9a1` in `pyproject.toml`.
 5. The package supports Python 3.11 and later.
 6. The Portuguese path flags Mirandese, Galician and Barranquenho and never converts them: `guard.py` returns a `NotPortuguese` flag for them ([quickstart.md](docs/quickstart.md)). The one exception is opt-in: `desacordo_ortografico.mwl` converts Mirandese between its own norms, from the Convenção of 1999 to the Primeira Adenda, and never to or from Portuguese ([mwl.md](docs/mwl.md)).

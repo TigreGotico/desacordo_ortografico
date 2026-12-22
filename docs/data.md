@@ -4,11 +4,11 @@
 covers: which JSON data file holds which rule or word table, how each row cites its source, and how the Hugging Face datasets are built
 source: `desacordo_ortografico/data/*.json`, `desacordo_ortografico/lexicon.py`, `benchmark/publish_hf.py`, `tools/mark_archaism_names.py`
 generated: no
-verify: diff <(ls desacordo_ortografico/data | LC_ALL=C sort) <(grep -o '^| `[a-z0-9_]*\.json`' docs/data.md | tr -d '|` ' | LC_ALL=C sort) && d=$(mktemp -d) && sed '/^```/d' docs/data.md > $d/x.txt && python -I -m doctest $d/x.txt
+verify: python -c 'import json; t=open("docs/data.md", encoding="utf-8").read(); p="desacordo_ortografico/data/"; n=len(json.load(open(p+"spelling.json", encoding="utf-8"))["rows"]); v=json.load(open(p+"volp_ao1990_br.json", encoding="utf-8")); c=json.load(open(p+"circumflex_backward.json", encoding="utf-8")); w=["The spelling table: %s rows" % format(n, ","), "| %s pt-BR spelling decisions" % format(len(v), ","), "%d rows toward `reforma_1911` and %d toward `etymological`" % (len(c["reforma_1911"]), len(c["etymological"]))]; bad=[x for x in w if x not in t]; assert not bad, bad' && diff <(ls desacordo_ortografico/data | LC_ALL=C sort) <(grep -o '^| `[a-z0-9_]*\.json`' docs/data.md | tr -d '|` ' | LC_ALL=C sort) && d=$(mktemp -d) && sed '/^```/d' docs/data.md > $d/x.txt && python -I -m doctest $d/x.txt
 see: `api.md`, `orthographies.md`, `index.md`
 -->
 
-This page lists the data files that ship in the wheel, says what each one holds, and describes the Hugging Face datasets that the repository builds from them. Every data file is JSON. Each rule file carries an `_about` note and a `_sources` list, and the word tables cite a source per row.
+This page lists the data files that ship in the wheel, says what each one holds, and describes the Hugging Face datasets that the repository builds from them. Every data file is JSON. Most rule files carry an `_about` note and a `_sources` list. The three `grammar_*.json` files have one `source` field, `volp_ao1990_br.json` is a plain list whose rows each have a `source`, and the two detector models cite no source. The word tables cite a source per row.
 
 ## Files in the wheel
 

@@ -4,11 +4,12 @@
 covers: the primary orthography texts that the rules cite, the paragraph that supports each conversion feature, the rules that no saved text supports, and the known errors of the Portal word lists
 source: `desacordo_ortografico/rules/`, `desacordo_ortografico/convert.py`, `desacordo_ortografico/data/*.json`
 generated: no
-verify: python3 -I -c 'import glob,html,os,re,sys; n=lambda s: re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",re.sub(r"<td>"," ",s)).replace("_",""))).strip(); t=[n(open(f,encoding="utf-8",errors="replace").read()) for f in glob.glob(os.path.join(sys.argv[2],"*")) if f.endswith((".html",".md",".txt",".wikitext"))]; q=re.findall("«([^»]+)»",open(sys.argv[1],encoding="utf-8").read()); m=[x for x in q if not any(n(x) in y for y in t)]; print(len(q),"quotes,",len(m),"not found"); sys.exit(1 if m else 0)' docs/sources.md "${PAPERS:-$HOME/Vault/TigreGotico/Papers/Languages/Portuguese/Orthography and Dictionaries}"
+verify: python -c 'import re,sys; from desacordo_ortografico import FEATURES; t=open("docs/sources.md",encoding="utf-8").read(); k=re.findall(r"^\| ((?:`[a-z0-9-]+`(?:, )?)+)",t,re.M); n=set(re.findall(r"`([a-z0-9-]+)`"," ".join(k)))|set(re.findall(r"^- `([a-z0-9-]+)`:",t,re.M)); print("unknown:",sorted(n-FEATURES),"missing:",sorted(FEATURES-n)); sys.exit(n!=FEATURES)'
 see: `orthographies.md`, `data.md`, `features.md`
+note: a quote must stay verbatim. Compare it with the official text that its row names before you change it
 -->
 
-This page lists the official texts that the conversion rules rest on. For each conversion feature, it gives the paragraph that supports the rule and a short verbatim quote. The files are in the papers library, in the folder `Languages/Portuguese/Orthography and Dictionaries/`.
+This page lists the official texts that the conversion rules rest on. For each conversion feature, it gives the paragraph that supports the rule and a short verbatim quote. The repository does not hold copies of the texts. A file name in the table below is the name of the saved copy that the citations in the code and the data use.
 
 ## The saved texts
 
@@ -94,6 +95,7 @@ The `1911-geminates` rule reduces `mm` and `nn` too. Clause VII keeps them where
 | `diphthong-accent` | AO1990 Base IX 3.º | «Não se acentuam graficamente os ditongos representados por ei e oi da sílaba tónica/tônica das palavras paroxítonas» |
 | `hiatus-accent`, êem | AO1990 Base IX 7.º | «Prescinde-se de acento circunflexo nas formas verbais paroxítonas que contêm um e tónico/tônico oral fechado em hiato com a terminação -em» |
 | `hiatus-accent`, ôo | AO1990 Base IX 8.º | «Prescinde-se igualmente do acento circunflexo para assinalar a vogal tónica/tonica fechada com a grafia o em palavras paroxítonas» |
+| `gu-qu-accent` | AO1990 Base X 7.º | «Os verbos arguir e redarguir prescindem do acento agudo na vogal tónica/tônica grafada u nas formas rizotónicas/rizotônicas» |
 | `months` | AO1990 Base XIX 1.º b) | «Nos nomes dos dias, meses, estações do ano: segunda-feira; outubro; primavera» |
 | `volp` | the VOLP entry of each row | |
 | the -ámos forms of -ar verbs | 1945 Base XVII and AO1990 Base IX 4.º | «É facultativo assinalar com acento agudo as formas verbais de pretérito perfeito do indicativo, do tipo amámos, louvámos» |
