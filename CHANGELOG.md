@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0a3](https://github.com/TigreGotico/desacordo_ortografico/tree/1.5.0a3) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.5.0a2...1.5.0a3)
+
+**Merged pull requests:**
+
+- docs: README, docs index, navigation and agent hints [\#241](https://github.com/TigreGotico/desacordo_ortografico/pull/241) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.0a2](https://github.com/TigreGotico/desacordo_ortografico/tree/1.5.0a2) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/1.5.0a1...1.5.0a2)
@@ -732,10 +740,6 @@
 ## [0.3.26a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.26a1) (2026-11-18)
 
 [Full Changelog](https://github.com/TigreGotico/desacordo_ortografico/compare/0.3.25a1...0.3.26a1)
-
-**Merged pull requests:**
-
-- fix: give para-quedas and its derivatives the accent of pára backward [\#89](https://github.com/TigreGotico/desacordo_ortografico/pull/89) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.3.25a1](https://github.com/TigreGotico/desacordo_ortografico/tree/0.3.25a1) (2026-11-18)
 
