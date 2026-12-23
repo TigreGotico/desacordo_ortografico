@@ -18,7 +18,7 @@ This page lists the data files that ship in the wheel, says what each one holds,
 | `volp_ao1990_br.json` | 1,822 pt-BR spelling decisions. Each row cites its source: 1,654 quote the ABL *Vocabulário Ortográfico da Língua Portuguesa* (VOLP), 66 cite Priberam, and 102 record that no source decides the word. |
 | `base_iv.json` | The AO1990 Base IV classification of consonant sequences: the keep, drop and dual lists. |
 | `differential_accents.json` | The differential accents that the AO1990 drops and keeps, and the accents that return backward. |
-| `accent_reform_1971_73.json` | The differential circumflex lists of the 1971 and 1973 mini-reforms, and the kept forms. `vocabulary_1943` has 128 entries of the ABL *Pequeno Vocabulário Ortográfico* of 1943, with 160 accented forms. Each one quotes the printed entry and gives its page in the public PDF. |
+| `accent_reform_1971_73.json` | The differential circumflex lists of the 1971 and 1973 mini-reforms, and the kept forms. `vocabulary_1943` has 130 entries of the ABL *Pequeno Vocabulário Ortográfico* of 1943, with 163 accented forms. The fields of an entry are `forms`, `pdf_page` (the page in the public PDF) and `entry` (the printed text). |
 | `lexicalized_hyphens.json` | The compounds that AO1990 Base XV 1º Obs. joins into one word. |
 | `hyphen_loanwords.json` | The hyphenated loanwords that the VOLP (pt-BR) and the *Vocabulário Ortográfico do Português* (VOP, pt-PT) mark as foreign. The prefix join leaves the rows of each variety as written: `mini-system` stays at ao1990-br and br_1971. |
 | `ptbr_divergences.json` | The PT/BR divergence pairs and the nasal-vowel alternation (`connosco` and `conosco`). |
