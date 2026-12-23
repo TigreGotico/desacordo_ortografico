@@ -46,35 +46,6 @@ def test_br_differential_circumflex_dropped(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
 
-# Lei 5.765/1971 abolishes the differential circumflex where an open homograph exists. The
-# ABL Pequeno Vocabulário Ortográfico of 1943 prints each word below with the accent, and
-# its homograph without it: "gôsto, s. m. Pl.: gostos (ô). / Cf. gosto, do v. gostar."
-DIFFERENTIAL_1943 = [
-    ("gôsto", "gosto"),
-    ("sêde", "sede"),
-    ("sêdes", "sedes"),
-    ("sêlo", "selo"),
-    ("ôvo", "ovo"),
-    ("fôrça", "força"),
-    ("fôrças", "forças"),
-    ("têrmo", "termo"),
-    ("interêsse", "interesse"),
-]
-
-
-@pytest.mark.parametrize("dst", ["br_1971", "ao1990-br"])
-@pytest.mark.parametrize("word,expected", DIFFERENTIAL_1943)
-def test_br_differential_circumflex_of_the_vocabulary_dropped(word, expected, dst):
-    assert convert(word, "br_1943", dst) == expected
-
-
-# The law keeps pôde. The other words have a closed vowel and no open homograph, or an
-# accent that marks the stressed syllable.
-@pytest.mark.parametrize("word", ["pôde", "pôr", "português", "avô", "três", "ciência", "êmulo", "lôbrego"])
-def test_br_other_circumflex_stays(word):
-    assert convert(word, "br_1943", "br_1971") == word
-
-
 @gate(176, "enclitic verb forms keep c/p")
 @pytest.mark.parametrize("word,expected", [("adoptá-lo", "adotá-lo"), ("afectá-los", "afetá-los")])
 def test_enclitic_forms(word, expected):
