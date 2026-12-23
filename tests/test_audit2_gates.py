@@ -41,7 +41,6 @@ def test_subtonic_grave_dropped_pt(word, expected, dst):
 # 1943 PVOLP OCR (abl-pequeno-vocabulario-ortografico-1943.ocr.txt): "acordar, v. Pres.
 # ind.: acordo ..." (line 3183) and "desacordar, v. Pres. ind.: desacordo ..." (line 26176).
 # The OCR loses the circumflex on some headwords.
-@gate(175, "differential circumflex kept on br_1943 -> br_1971 (open homograph in the PVOLP OCR)")
 @pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("desacôrdo", "desacordo")])
 def test_br_differential_circumflex_dropped(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected

@@ -818,15 +818,19 @@ class Lexicon:
     # --------------------------------------------------- 1971/73 differential
     @cached_property
     def accent_71_73_old2new(self) -> Dict[str, str]:
-        """The differential circumflex that 1971 drops: the rows of ``differential`` and of
-        ``forward_only``. The backward pass reads :attr:`accent_71_73_new2old`."""
-        rows = {**self._accent_71_73["differential"], **self._accent_71_73["forward_only"]}
+        """The differential circumflex that 1971 drops: the rows of ``differential``, of
+        ``forward_only`` and of ``vocabulary_1943``. The backward pass reads
+        :attr:`accent_71_73_new2old`."""
+        bare = str.maketrans("êô", "eo")
+        rows = {**self._accent_71_73["differential"], **self._accent_71_73["forward_only"],
+                **{form: form.translate(bare)
+                   for row in self._accent_71_73["vocabulary_1943"] for form in row["forms"]}}
         return {k.lower(): v.lower() for k, v in rows.items()}
 
     @cached_property
     def accent_71_73_new2old(self) -> Dict[str, str]:
-        """The ``differential`` rows inverted. A ``forward_only`` row has no inverse
-        (corte, deveras, colher, fora)."""
+        """The ``differential`` rows inverted. A ``forward_only`` or a
+        ``vocabulary_1943`` row has no inverse (corte, deveras, fora, gosto)."""
         return _invert({k.lower(): v.lower() for k, v in self._accent_71_73["differential"].items()})
 
 

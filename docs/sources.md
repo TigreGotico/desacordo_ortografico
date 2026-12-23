@@ -67,6 +67,7 @@ The `1911-geminates` rule reduces `mm` and `nn` too. Clause VII keeps them where
 | `subtonic-grave` toward br_1971 | Lei n.º 5.765, Art. 1.º | «o acento circunflexo e o grave com que se assinala a sílaba subtônica dos vocábulos derivados em que figura o sufixo» |
 | `differential-1971` | Lei n.º 5.765, Art. 1.º | «o acento circunflexo diferencial na letra "e" e na letra "o" da sílaba tônica das palavras homógrafas de outras em que são abertas a letra "e" e a letra "o", exceção feita da forma "pôde"» |
 | `differential-1971`, the word list | 1943, 43, 14.ª | «Emprega-se o acento circunflexo como diferencial» |
+| `differential-1971`, the vocabulary list | ABL, [Pequeno Vocabulário Ortográfico](https://upload.wikimedia.org/wikipedia/commons/4/4d/Pequeno_Vocabul%C3%A1rio_Ortogr%C3%A1fico_da_L%C3%ADngua_Portuguesa_%281943%29.pdf), 1943, PDF p. 747 | «gôsto, s. m. Pl.: gostos (ô). / Cf. gosto, do v. gostar.» |
 
 ### The PT/BR divergence
 
