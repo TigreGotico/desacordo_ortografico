@@ -36,12 +36,20 @@ def test_subtonic_grave_dropped_pt(word, expected, dst):
     assert convert(word, "pt_1945", dst) == expected
 
 
+# Formulário 1943 prints "de acôrdo com" and "desacôrdo"; Lei 5.765/1971 abolishes the
+# differential circumflex where an open homograph exists. The open homographs are in the
+# 1943 PVOLP OCR (abl-pequeno-vocabulario-ortografico-1943.ocr.txt): "acordar, v. Pres.
+# ind.: acordo ..." (line 3183) and "desacordar, v. Pres. ind.: desacordo ..." (line 26176).
+# The OCR loses the circumflex on some headwords.
+@pytest.mark.parametrize("word,expected", [("acôrdo", "acordo"), ("desacôrdo", "desacordo")])
+def test_br_differential_circumflex_dropped(word, expected):
+    assert convert(word, "br_1943", "br_1971") == expected
+
+
 # Lei 5.765/1971 abolishes the differential circumflex where an open homograph exists. The
 # ABL Pequeno Vocabulário Ortográfico of 1943 prints each word below with the accent, and
 # its homograph without it: "gôsto, s. m. Pl.: gostos (ô). / Cf. gosto, do v. gostar."
 DIFFERENTIAL_1943 = [
-    ("acôrdo", "acordo"),
-    ("desacôrdo", "desacordo"),
     ("gôsto", "gosto"),
     ("sêde", "sede"),
     ("sêdes", "sedes"),
@@ -56,7 +64,7 @@ DIFFERENTIAL_1943 = [
 
 @pytest.mark.parametrize("dst", ["br_1971", "ao1990-br"])
 @pytest.mark.parametrize("word,expected", DIFFERENTIAL_1943)
-def test_br_differential_circumflex_dropped(word, expected, dst):
+def test_br_differential_circumflex_of_the_vocabulary_dropped(word, expected, dst):
     assert convert(word, "br_1943", dst) == expected
 
 

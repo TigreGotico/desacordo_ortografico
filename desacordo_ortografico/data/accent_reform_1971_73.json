@@ -52,6 +52,9 @@
     "colhêres": "colheres",
     "fôra": "fora"
   },
+  "_subtonic_note": "Grave-accented subtonic vowels existed in pre-1971 spellings such as 'somente'<-'sòmente', 'sozinho'<-'sòzinho', 'cafezinho'<-'cafèzinho', 'unicamente'<-'ùnicamente'. Removal is a clean rule (strip grave accent on e/i/o/u, never on crasis 'a'/'as'), so no exhaustive list is stored.",
+  "_kept_differential": ["pôde", "pôr", "pélo", "pêlo", "pólo", "pára"],
+  "_kept_note": "Several differential accents survived 1971/73 and were only abolished by AO1990 (see differential_accents.json): pára, pélo/pêlo, pólo, pêra. The verbal/grammatical pairs pôde/pode and pôr/por survive AO1990 too.",
   "_vocabulary_1943_source": "ABL, Pequeno Vocabulário Ortográfico da Língua Portuguesa, Imprensa Nacional, 1943, https://upload.wikimedia.org/wikipedia/commons/4/4d/Pequeno_Vocabul%C3%A1rio_Ortogr%C3%A1fico_da_L%C3%ADngua_Portuguesa_%281943%29.pdf",
   "_vocabulary_1943_note": "Words that the ABL vocabulary of 1943 prints with the differential circumflex. 'forms' holds each form that the entry prints with the accent, 'entry' the printed entry, which also names the homograph without the accent (Cf.), and 'pdf_page' its page in the PDF file. A plural that the entry prints without the accent (acordos) is not a form. The bare form is the form without its circumflex. As with 'forward_only', the backward pass does not read these rows, because the bare form is also the homograph (gosto, noun or verb).",
   "vocabulary_1943": [
@@ -183,8 +186,5 @@
     {"forms": ["vêdo"], "pdf_page": 1339, "entry": "vêdo, s. m./Cf. vedo, do v. vedar."},
     {"forms": ["vêzo"], "pdf_page": 1346, "entry": "vêzo, s. m./Cf. vezo, do v. vezar."},
     {"forms": ["zêlo"], "pdf_page": 1367, "entry": "zêlo, s. m. Pl.: zelos (ê)./Cf. zelo, do v. zelar."}
-  ],
-  "_subtonic_note": "Grave-accented subtonic vowels existed in pre-1971 spellings such as 'somente'<-'sòmente', 'sozinho'<-'sòzinho', 'cafezinho'<-'cafèzinho', 'unicamente'<-'ùnicamente'. Removal is a clean rule (strip grave accent on e/i/o/u, never on crasis 'a'/'as'), so no exhaustive list is stored.",
-  "_kept_differential": ["pôde", "pôr", "pélo", "pêlo", "pólo", "pára"],
-  "_kept_note": "Several differential accents survived 1971/73 and were only abolished by AO1990 (see differential_accents.json): pára, pélo/pêlo, pólo, pêra. The verbal/grammatical pairs pôde/pode and pôr/por survive AO1990 too."
+  ]
 }
