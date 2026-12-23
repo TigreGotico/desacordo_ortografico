@@ -122,7 +122,7 @@ desacordo norms
 
 ## Known limits
 
-A verb form with a hyphenated pronoun loses its silent consonant toward AO1990, but it does not get it back toward an older norm. Issue [#243](https://github.com/TigreGotico/desacordo_ortografico/issues/243) tracks it.
+Toward AO1990, a verb form with a hyphenated pronoun converts as the same form does alone: `adoptou-o` gives `adotou-o`. Toward an older norm, it does not get the silent consonant back. Issue [#243](https://github.com/TigreGotico/desacordo_ortografico/issues/243) tracks it.
 
 ```python
 >>> from desacordo_ortografico import convert
