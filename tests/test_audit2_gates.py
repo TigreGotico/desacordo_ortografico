@@ -43,26 +43,22 @@ A_WORDS_1943 = [
 ]
 
 
-@gate(174, "grave a kept on -mente adverbs (Lei 5.765/1971)")
 @pytest.mark.parametrize("word,expected", A_WORDS)
 def test_subtonic_grave_dropped_br(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
 
-@gate(174, "grave a kept on -mente adverbs (1973 decree, saved on the 1945 Portal page)")
 @pytest.mark.parametrize("dst", ["pt_1973", "ao1990-pt"])
 @pytest.mark.parametrize("word,expected", A_WORDS)
 def test_subtonic_grave_dropped_pt(word, expected, dst):
     assert convert(word, "pt_1945", dst) == expected
 
 
-@gate(174, "grave a kept before a z-suffix (Lei 5.765/1971)")
 @pytest.mark.parametrize("word,expected", A_WORDS_1943)
 def test_subtonic_grave_dropped_before_z_suffix_br(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
 
-@gate(174, "grave a kept before a z-suffix (1973 decree)")
 @pytest.mark.parametrize("dst", ["pt_1973", "ao1990-pt"])
 @pytest.mark.parametrize("word,expected", A_WORDS_1945)
 def test_subtonic_grave_dropped_before_z_suffix_pt(word, expected, dst):

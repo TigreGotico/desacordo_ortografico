@@ -69,7 +69,7 @@ The word maps do most of the work, and the rules reach the words that no map hol
 - `differential-1971`, `nasal-vowel` and `ptbr-divergence` run on edges that none of the three routes crosses.
 - `base-iv` runs on the route to ao1990-pt, but the AO1990 word map already owns every listed word of the corpus, and the map decides first.
 - `differential-1945`, `grave-u` and `oxytone-em` run on the first route. Its candidates in the etymological words are pêlo, pêra and pôr, which Base XXII keeps, and crêem and lêem, whose hiatus êem stays. The words have no -êm or -êns oxytone and no qù or gù.
-- `subtonic-grave` runs on the first route, and the etymological words have no grave accent on e, i, o or u, the only letters it changes.
+- `subtonic-grave` runs on the first route, and the etymological words have no grave accent that it removes: none on e, i, o or u, and none on the a of a word in -mente or with a suffix in z.
 - `ao-map-locution` and `hyphen-lexical` find no row of their lists in the corpus words, and each word converts alone.
 
 The tests under `tests/` exercise each of them.
@@ -113,7 +113,7 @@ These features run on the `accent_1971` and `accent_1973` edges.
 
 | Feature | What it changes | Edges |
 | --- | --- | --- |
-| `subtonic-grave` | sòmente -> somente | accent_1973, accent_1971 |
+| `subtonic-grave` | sòmente -> somente, ràpidamente -> rapidamente | accent_1973, accent_1971 |
 | `differential-1971` | the 1971 differential circumflex list, from 1943 Formulário 14.ª (êle -> ele, sôbre -> sobre), in each part of a hyphenated word too (fêz-se -> fez-se) | accent_1971 |
 
 ### The PT/BR divergence
