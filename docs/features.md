@@ -180,9 +180,10 @@ The step drops the 1911 circumflex that the 1945 Acordo no longer writes (êle -
 
 ### `silent-cp`
 
-The step converts the regular plural of an AO1990 map word that drops a c/p (actos -> atos), and back (atos -> actos). Toward ao1990-pt it also converts two more kinds of word:
+The step converts the regular plural of an AO1990 map word that drops a c/p (actos -> atos), and back (atos -> actos). Toward ao1990-pt it also converts three more kinds of word:
 
 - each element of a compound that the map does not hold, before the prefix join (directores-gerais -> diretores-gerais)
+- a verb form that lost its final -r or -s before lo, la, los or las, as its full form does: adoptá-lo -> adotá-lo from adoptar (Base VIII 1.º b)), and adoptá-lo-ia -> adotá-lo-ia
 - the joined word, after the prefix join (electro-acústica -> eletroacústica). The dual multissectorial keeps its c.
 
 The step runs on every conversion to ao1990-pt.

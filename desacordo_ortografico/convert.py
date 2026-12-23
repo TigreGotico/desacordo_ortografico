@@ -365,7 +365,7 @@ class OrthographyConverter:
                     # (peixe-eléctricos), any other each element on its own (setor-chave)
                     whole = drop(w)
                     form = choose(w) or choose(whole) or (
-                        whole if whole != w else "-".join(map(element, w.split("-"))))
+                        whole if whole != w else tokens.map_elements(w, element))
                 else:
                     form = choose(w, not decided[i]) or w
                 # the joined word is one word, and the VOLP or a dual cell decides it

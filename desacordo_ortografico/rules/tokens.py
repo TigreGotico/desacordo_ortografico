@@ -228,3 +228,26 @@ def per_segment(word: str, fn: Callable[[str], str]) -> str:
     parts = _SEGMENT_PARTS.split(word)
     parts[::2] = [fn(p) for p in parts[::2]]
     return "".join(parts)
+
+
+#: The end of a verb form before lo, la, los or las, and the end of the full form. AO1990
+#: Base VIII 1.º b): the form loses its final -r, -s or -z, "adorá-lo(s) [de
+#: adorar-lo(s)]". Base XVII 1.º writes the same form in the tmesis (amá-lo-ei).
+_BEFORE_LO = (("á", "ar"), ("i", "ir"), ("mo", "mos"))
+
+
+def map_elements(word: str, fn: Callable[[str], str]) -> str:
+    """Apply ``fn`` to each element of a hyphenated word. An element that ``fn`` leaves as
+    written, before the pronoun lo, la, los or las, takes the change of its full verb form:
+    adoptá-lo -> adotá-lo, as adoptar -> adotar."""
+    parts = word.split("-")
+    out = [fn(p) for p in parts]
+    for i, pronoun in enumerate(parts[1:]):
+        if pronoun not in ("lo", "la", "los", "las") or out[i] != parts[i]:
+            continue
+        for cut, full in _BEFORE_LO:
+            if parts[i].endswith(cut):
+                form = fn(parts[i].removesuffix(cut) + full)
+                if form.endswith(full):
+                    out[i] = form.removesuffix(full) + cut
+    return "-".join(out)

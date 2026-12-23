@@ -45,7 +45,7 @@ Use uv, never pip. The `benchmark` extra adds `matplotlib` for the plot script. 
 5. The package supports Python 3.11 and later.
 6. The Portuguese path flags Mirandese, Galician and Barranquenho and never converts them: `guard.py` returns a `NotPortuguese` flag for them ([quickstart.md](docs/quickstart.md)). The one exception is opt-in: `desacordo_ortografico.mwl` converts Mirandese between its own norms, from the Convenção of 1999 to the Primeira Adenda, and never to or from Portuguese ([mwl.md](docs/mwl.md)).
 7. An edge that drops a silent consonant or an accent is lossy, and its `reversible_forward` or `reversible_backward` flag says so (`convert.py`).
-8. Issue #176 lists enclitic verb forms that keep the etymological consonant. Documentation never presents them as working ([api.md](docs/api.md#known-limits)).
+8. Issue #243 lists enclitic verb forms that do not regain the silent consonant toward an older norm. Documentation never presents them as working ([api.md](docs/api.md#known-limits)).
 
 ## Before you push
 

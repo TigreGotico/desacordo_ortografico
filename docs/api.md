@@ -122,12 +122,14 @@ desacordo norms
 
 ## Known limits
 
-Enclitic verb forms keep the etymological consonant, so the output keeps the p. Issue [#176](https://github.com/TigreGotico/desacordo_ortografico/issues/176) tracks it.
+A verb form with a hyphenated pronoun loses its silent consonant toward AO1990, but it does not get it back toward an older norm. Issue [#243](https://github.com/TigreGotico/desacordo_ortografico/issues/243) tracks it.
 
 ```python
 >>> from desacordo_ortografico import convert
 >>> convert("adoptá-lo", "pt_1973", "ao1990-pt")
-'adoptá-lo'
+'adotá-lo'
+>>> convert("adotá-lo", "ao1990-pt", "pt_1973")
+'adotá-lo'
 ```
 
 ---

@@ -64,14 +64,12 @@ ENCLITIC = [
 ]
 
 
-@gate(176, "enclitic verb forms keep c/p")
 @pytest.mark.parametrize("src", ["pt_1945", "pt_1973"])
 @pytest.mark.parametrize("word,expected", ENCLITIC)
 def test_enclitic_forms(word, expected, src):
     assert convert(word, src, "ao1990-pt") == expected
 
 
-@gate(176, "enclitic verb forms keep c/p")
 @pytest.mark.parametrize("word,expected", [("adoptá-lo", "adotá-lo"), ("projectá-la", "projetá-la")])
 def test_enclitic_forms_br(word, expected):
     assert convert(word, "pt_1973", "ao1990-br") == expected
