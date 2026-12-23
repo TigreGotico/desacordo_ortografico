@@ -54,7 +54,6 @@ DIFFERENTIAL_1943 = [
 ]
 
 
-@gate(175, "differential circumflex kept on br_1943 -> br_1971")
 @pytest.mark.parametrize("dst", ["br_1971", "ao1990-br"])
 @pytest.mark.parametrize("word,expected", DIFFERENTIAL_1943)
 def test_br_differential_circumflex_dropped(word, expected, dst):

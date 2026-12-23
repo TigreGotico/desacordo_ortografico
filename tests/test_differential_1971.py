@@ -17,8 +17,13 @@ Its OBSERVAÇÃO 2.ª adds enfêrmo, enfêrma, enfêrmas, colhêr and colhêres.
 only pôde, so each other word loses the circumflex on every route from a norm before
 1971 to br_1971 or ao1990-br.
 """
+import json
+import re
+from pathlib import Path
+
 import pytest
 
+import desacordo_ortografico
 from desacordo_ortografico import convert
 
 SOURCES = ("br_1943", "reforma_1911", "etymological")
@@ -125,3 +130,39 @@ HYPHENATED = [
 @pytest.mark.parametrize("word,bare", HYPHENATED)
 def test_circumflex_dropped_in_hyphenated_form(word, bare, src, dst):
     assert convert(word, src, dst) == bare
+
+
+_DATA = Path(desacordo_ortografico.__file__).parent / "data" / "accent_reform_1971_73.json"
+VOCABULARY_1943 = json.loads(_DATA.read_text(encoding="utf-8"))["vocabulary_1943"]
+
+
+@pytest.mark.parametrize("row", VOCABULARY_1943, ids=lambda row: row["forms"][0])
+def test_vocabulary_row_prints_both_homographs(row):
+    # the entry prints each accented form, and after "Cf." the homograph without the accent
+    printed, homographs = row["entry"].split("Cf.", 1)
+    assert set(row["forms"]) <= set(re.findall(r"\w+", printed))
+    assert row["forms"][0].translate(str.maketrans("êô", "eo")) in re.findall(r"\w+", homographs)
+
+
+@pytest.mark.parametrize("dst", TARGETS)
+def test_vocabulary_words_drop_the_circumflex(dst):
+    forms = [form for row in VOCABULARY_1943 for form in row["forms"]]
+    assert len(set(forms)) == len(forms)
+    kept = [form for form in forms if set("êô") & set(convert(form, "br_1943", dst))]
+    assert kept == []
+
+
+@pytest.mark.parametrize("src", TARGETS)
+@pytest.mark.parametrize("word", ["gosto", "acordo", "sede", "força", "termo"])
+def test_a_vocabulary_word_stays_bare_going_back(word, src):
+    assert convert(word, src, "br_1943") == word
+
+
+def test_vocabulary_words_in_a_sentence():
+    old = "O acôrdo de fôrças é um têrmo de interêsse; êle pôde matar a sêde."
+    new = "O acordo de forças é um termo de interesse; ele pôde matar a sede."
+    assert convert(old, "br_1943", "br_1971") == new
+
+
+def test_portugal_never_reads_the_vocabulary_of_1943():
+    assert convert("gôsto", "pt_1945", "pt_1973") == "gôsto"

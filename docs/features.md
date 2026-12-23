@@ -114,7 +114,7 @@ These features run on the `accent_1971` and `accent_1973` edges.
 | Feature | What it changes | Edges |
 | --- | --- | --- |
 | `subtonic-grave` | sòmente -> somente | accent_1973, accent_1971 |
-| `differential-1971` | the 1971 differential circumflex list, from 1943 Formulário 14.ª (êle -> ele, sôbre -> sobre), in each part of a hyphenated word too (fêz-se -> fez-se) | accent_1971 |
+| `differential-1971` | the 1971 differential circumflex list, from 1943 Formulário 14.ª (êle -> ele, sôbre -> sobre) and the ABL vocabulary of 1943 (gôsto -> gosto), in each part of a hyphenated word too (fêz-se -> fez-se) | accent_1971 |
 
 ### The PT/BR divergence
 
