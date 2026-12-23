@@ -47,10 +47,47 @@ def test_br_differential_circumflex_dropped(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
 
-@gate(176, "enclitic verb forms keep c/p")
-@pytest.mark.parametrize("word,expected", [("adoptá-lo", "adotá-lo"), ("afectá-los", "afetá-los")])
-def test_enclitic_forms(word, expected):
-    assert convert(word, "pt_1945", "ao1990-pt") == expected
+# AO1990 Base VIII 1.º b): "As formas verbais oxítonas, quando conjugadas com os pronomes
+# clíticos lo(s) ou la(s)" lose the final -r, -s or -z: "adorá-lo(s) [de adorar-lo(s)]",
+# "habita-la(s)-iam [de habitar-la(s)-iam]". Base XVII 1.º keeps the hyphens: "amá-lo-ei".
+# Each verb drops its mute consonant as its infinitive does (Base IV 1.º b).
+ENCLITIC = [
+    ("adoptá-lo", "adotá-lo"),
+    ("afectá-los", "afetá-los"),
+    ("projectá-la", "projetá-la"),
+    ("seleccioná-las", "selecioná-las"),
+    ("reflecti-lo", "refleti-lo"),
+    ("adoptá-lo-ia", "adotá-lo-ia"),
+    ("adoptá-lo-emos", "adotá-lo-emos"),
+    ("adoptámo-lo", "adotámo-lo"),
+    ("Adoptá-lo", "Adotá-lo"),
+]
+
+
+@pytest.mark.parametrize("src", ["pt_1945", "pt_1973"])
+@pytest.mark.parametrize("word,expected", ENCLITIC)
+def test_enclitic_forms(word, expected, src):
+    assert convert(word, src, "ao1990-pt") == expected
+
+
+@pytest.mark.parametrize("word,expected", [("adoptá-lo", "adotá-lo"), ("projectá-la", "projetá-la")])
+def test_enclitic_forms_br(word, expected):
+    assert convert(word, "pt_1973", "ao1990-br") == expected
+
+
+# Base IV 1.º a) keeps a pronounced consonant, 1.º c) leaves a dual as written, and the
+# older norm keeps every consonant.
+@pytest.mark.parametrize("word,src,dst", [
+    ("optá-lo", "pt_1973", "ao1990-pt"),
+    ("raptá-la", "pt_1973", "ao1990-pt"),
+    ("adaptá-los", "pt_1973", "ao1990-pt"),
+    ("contactá-lo", "pt_1973", "ao1990-pt"),
+    ("contatá-lo", "ao1990-br", "ao1990-pt"),
+    ("detectá-lo", "pt_1973", "ao1990-br"),
+    ("adoptá-lo", "pt_1945", "pt_1973"),
+])
+def test_enclitic_forms_that_stay(word, src, dst):
+    assert convert(word, src, dst) == word
 
 
 @pytest.mark.parametrize("text", ["The actual director of the factory", "El director actual de la sección"])
