@@ -22,18 +22,57 @@ A_WORDS = [
     ("àvidamente", "avidamente"),
 ]
 
+# 1945 Base XXIII prints each word: "màmente", and "os derivados em que entram sufixos
+# precedidos do infixo z e cujas formas básicas são também marcadas com acento agudo:
+# chàvenazinha, làbiozinho, [...] chàzada, [...] màzona"; its summary adds màzinha.
+A_WORDS_1945 = [
+    ("màmente", "mamente"),
+    ("chàvenazinha", "chavenazinha"),
+    ("làbiozinho", "labiozinho"),
+    ("chàzada", "chazada"),
+    ("màzona", "mazona"),
+    ("màzinha", "mazinha"),
+]
 
-@gate(174, "grave a kept on -mente adverbs (Lei 5.765/1971)")
+# Headwords of the ABL Pequeno Vocabulário Ortográfico of 1943.
+A_WORDS_1943 = [
+    ("chàzista", "chazista"),
+    ("araçàzal", "araçazal"),
+    ("maracujàzeiro", "maracujazeiro"),
+    ("sinhàzinha", "sinhazinha"),
+]
+
+
 @pytest.mark.parametrize("word,expected", A_WORDS)
 def test_subtonic_grave_dropped_br(word, expected):
     assert convert(word, "br_1943", "br_1971") == expected
 
 
-@gate(174, "grave a kept on -mente adverbs (1973 decree, saved on the 1945 Portal page)")
 @pytest.mark.parametrize("dst", ["pt_1973", "ao1990-pt"])
 @pytest.mark.parametrize("word,expected", A_WORDS)
 def test_subtonic_grave_dropped_pt(word, expected, dst):
     assert convert(word, "pt_1945", dst) == expected
+
+
+@pytest.mark.parametrize("word,expected", A_WORDS_1943)
+def test_subtonic_grave_dropped_before_z_suffix_br(word, expected):
+    assert convert(word, "br_1943", "br_1971") == expected
+
+
+@pytest.mark.parametrize("dst", ["pt_1973", "ao1990-pt"])
+@pytest.mark.parametrize("word,expected", A_WORDS_1945)
+def test_subtonic_grave_dropped_before_z_suffix_pt(word, expected, dst):
+    assert convert(word, "pt_1945", dst) == expected
+
+
+# Both laws abolish the grave of a derived word only. 1945 Base XXIV writes it on the
+# contractions (à, àquele, prà) and Base XXVI on the interjection àgora.
+@pytest.mark.parametrize("src,dst", [("br_1943", "br_1971"), ("pt_1945", "pt_1973"), ("pt_1945", "ao1990-pt")])
+@pytest.mark.parametrize("word", [
+    "à", "às", "àquele", "àquela", "àqueles", "àquelas", "àquilo", "àqueloutro", "prà", "pràs", "àgora", "à-vontade",
+])
+def test_grave_a_of_a_contraction_stays(word, src, dst):
+    assert convert(word, src, dst) == word
 
 
 # Formulário 1943 prints "de acôrdo com" and "desacôrdo"; Lei 5.765/1971 abolishes the
